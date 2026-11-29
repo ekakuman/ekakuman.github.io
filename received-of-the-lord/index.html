@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Received of the Lord</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650&family=Source+Sans+3:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: reverent, clear, a study tool
+   IDEA: a concordance grid: the Law, Prophets and Writings on the left, Jesus in the middle, the apostles on the right
+   PICTURE: the grid of marks; each topic opens a drawn fan of lines, Old Testament → Jesus → apostles
+   COLOUR and TYPE: the site's palette and fonts; slate-blue for what pointed ahead, rust for what was carried forward, olive for lived out
+   LAYOUT: grid left, reading panel right (sheet on phones; topic column first and sticky on phones) */
+:root{color-scheme:light dark;--bg:#f7f3ec;--card:#fffdf9;--ink:#2a2420;--muted:#6d6259;--line:#e3d9cc;--accent:#7a3e1d;--soft:#efe3d3;--lived:#4f6d2f;--ot:#35557a;--hl:#f3e4cf}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1715;--card:#24201d;--ink:#efe8df;--muted:#b3a89c;--line:#3a332d;--accent:#e0a37c;--soft:#2e2723;--lived:#a9c27e;--ot:#9cb8dc;--hl:#3a2d24}}
+:root[data-theme=light]{color-scheme:light;--bg:#f7f3ec;--card:#fffdf9;--ink:#2a2420;--muted:#6d6259;--line:#e3d9cc;--accent:#7a3e1d;--soft:#efe3d3;--lived:#4f6d2f;--ot:#35557a;--hl:#f3e4cf}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1a1715;--card:#24201d;--ink:#efe8df;--muted:#b3a89c;--line:#3a332d;--accent:#e0a37c;--soft:#2e2723;--lived:#a9c27e;--ot:#9cb8dc;--hl:#3a2d24}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3","Noto Sans Telugu",system-ui,sans-serif;overflow-x:clip}
+.te{font-family:"Noto Sans Telugu",sans-serif}
+a{color:var(--accent)}
+header{max-width:1280px;margin:0 auto;padding:32px 20px 8px}
+.back{font-size:15px;text-decoration:none}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(30px,5vw,46px);line-height:1.08;margin:12px 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0;max-width:72ch}
+.sub .te{color:var(--accent);font-weight:600}
+.verse{font-style:italic;color:var(--muted);font-size:15px;margin:10px 0 0}
+.bar{max-width:1280px;margin:0 auto;padding:12px 20px 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px}
+.search input{flex:1;font:inherit;font-size:16px;border:0;background:none;color:var(--ink);min-height:42px;outline:none}
+.search:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.search svg{flex:none;stroke:var(--muted)}
+.count{font-size:14px;color:var(--muted);white-space:nowrap}
+.chip{font:inherit;font-size:14.5px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sw{display:flex;align-items:center;gap:8px;font-size:14.5px;cursor:pointer;min-height:40px;margin-left:auto}
+.sw input{width:20px;height:20px;accent-color:var(--accent)}
+.legend{max-width:1280px;margin:0 auto;padding:4px 20px 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px 24px;font-size:14px;color:var(--muted)}
+.legend div{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.legend b{color:var(--ink);font-weight:600;width:100%}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend button{font:inherit;font-size:14px;color:var(--accent);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mk{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none}
+.mk.direct{background:var(--accent)}
+.mk.received{background:var(--accent);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--accent)}
+.mk.echo{border:2px dashed var(--accent);background:transparent}
+.mk.lived{background:var(--lived);border-radius:3px}
+.mk.ots{background:var(--ot);border-radius:3px;transform:rotate(45deg) scale(.85)}
+.mk.otr{border:2px dashed var(--ot);border-radius:3px;transform:rotate(45deg) scale(.85)}
+main{max-width:1280px;margin:0 auto;padding:6px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:22px;align-items:start}
+.grid{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:auto;max-height:calc(100vh - 24px);position:sticky;top:12px}
+table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
+thead th{position:sticky;background:var(--card);z-index:3;font-weight:600;font-size:13px;vertical-align:bottom;padding:6px 1px}
+thead tr.g th{top:0;height:30px;font-size:12px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:6px 2px}
+thead tr.g th.otg{color:var(--ot)}thead tr.g th.ntg{color:var(--accent)}
+thead tr.h th{top:30px;border-bottom:1px solid var(--line)}
+th.tcol{text-align:left;padding-left:12px;width:240px}
+th.acol{width:48px}
+th.div,td.div{border-left:2px solid var(--line)}
+.colh{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);background:none;border:0;cursor:pointer;padding:4px 1px;border-radius:8px;width:100%;line-height:1.2}
+.colh.o{color:var(--ot)}
+.colh .te{display:block;font-size:11px;color:var(--muted);font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.colh .ct{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.colh[aria-pressed=true]{background:var(--hl)}
+tr.cat td{background:var(--soft);font-family:Fraunces,Georgia,serif;font-size:16px;padding:8px 12px}
+tr.cat td .te{font-family:"Noto Sans Telugu",sans-serif;font-size:13px;color:var(--muted);margin-left:8px}
+tbody tr.t td{border-top:1px solid var(--line);background:var(--card)}
+tbody tr.t.sel td{background:var(--hl)}
+tbody tr.t.dim{opacity:.28}
+td.tc{position:relative}
+.row-btn{font:inherit;text-align:left;background:none;border:0;color:var(--ink);cursor:pointer;width:100%;padding:7px 8px 7px 12px;display:flex;gap:8px;align-items:baseline;min-height:40px}
+.row-btn .n{color:var(--muted);font-size:13px;width:24px;flex:none;text-align:right}
+.row-btn .tt{font-size:15px;line-height:1.3}
+td.c{text-align:center;padding:0}
+.cell{width:100%;min-height:40px;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;padding:0}
+.cell .mk{width:14px;height:14px}
+aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+aside h2{font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.15;margin:4px 0 6px;text-wrap:balance}
+aside h3{font-size:13px;color:var(--muted);font-weight:600;margin:18px 0 4px}
+aside h3.o{color:var(--ot)}aside h3.n{color:var(--accent)}
+.kick{font-size:13px;color:var(--muted)}
+.focus{color:var(--muted);margin:0 0 10px}
+.refbtn{font:inherit;font-size:14.5px;color:var(--accent);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:36px;text-align:left}
+.passage{background:var(--soft);border-radius:10px;padding:10px 14px;margin:6px 0 10px;font-size:15px;max-height:320px;overflow:auto}
+.passage p{margin:0 0 6px}
+.passage sup{color:var(--muted);font-size:11px;margin-right:3px}
+.passage .tel{font-family:"Noto Sans Telugu",sans-serif;color:var(--muted);font-size:14.5px}
+.passage .bk{font-size:12px;color:var(--muted);font-weight:600;margin:8px 0 2px}
+.lang{display:flex;gap:6px;margin:8px 0}
+.lang .chip{min-height:34px;font-size:13.5px;padding:4px 12px}
+.fan{width:100%;height:auto;display:block;margin:6px 0 2px}
+.fan text{font-family:"Source Sans 3","Noto Sans Telugu",sans-serif;fill:var(--ink)}
+.lk{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--bg)}
+.lk.dash{border-style:dashed}
+.lk .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lk .who{font-weight:600}
+.lk.otc .who{color:var(--ot)}
+.badge{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.badge.direct,.badge.received{background:var(--accent);color:var(--bg)}
+.badge.lived{background:var(--lived);color:var(--bg)}
+.badge.ot{background:var(--ot);color:var(--bg)}
+.lk .note{margin:6px 0 0;font-size:15px}
+.lk .why{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.msg{font-size:13px;color:var(--muted)}
+.empty,.hint{color:var(--muted);font-size:15px}
+.close{display:none}
+dl.kinds{margin:6px 0;font-size:15px}dl.kinds dt{font-weight:600;margin-top:8px}dl.kinds dd{margin:0;color:var(--muted)}
+footer{max-width:1280px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13.5px}
+@media(max-width:900px){
+ main{grid-template-columns:minmax(0,1fr)}
+ .grid{position:static;max-height:none}
+ aside{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:80vh;border-radius:18px 18px 0 0;z-index:10;box-shadow:0 -8px 30px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .25s}
+ aside.open{transform:none}
+ .close{display:block;position:sticky;top:-20px;margin:-20px -20px 8px;padding:10px 20px;background:var(--card);border:0;border-bottom:1px solid var(--line);width:calc(100% + 40px);text-align:right;font:inherit;color:var(--accent);cursor:pointer;min-height:44px;z-index:2}
+ .grid{overflow-x:auto;max-height:none}
+ table{width:auto}
+ th.tcol,td.tc{position:sticky;left:0;z-index:2}
+ thead th.tcol{z-index:4}
+ th.tcol{width:150px}
+ th.acol{width:34px}
+ .colh{font-size:10.5px;padding:4px 0}.colh .te,.colh .full{display:none}
+ .row-btn{padding:6px 4px 6px 8px;gap:5px}
+ .row-btn .n{width:18px;font-size:12px}
+ .row-btn .tt{font-size:13.5px}
+ .cell .mk{width:12px;height:12px}
+ td.tc{box-shadow:2px 0 0 var(--line)}
+}
+@media(max-width:600px){
+ header{padding-top:22px}
+ .legend{font-size:13px}.legend .long{display:none}
+ .sw{margin-left:0}
+}
+@media(min-width:901px){.colh .short{display:none}}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../">← All studies · <span class="te">అన్ని అధ్యయనములు</span></a>
+  <h1>Received of the Lord</h1>
+  <p class="sub"><span class="te">ప్రభువువలన పొందినది</span> · What the Law, the Prophets and the Writings pointed to; what Jesus did and taught on earth; and where His apostles carried it forward.</p>
+  <p class="verse">“All things must be fulfilled, which were written in the law of Moses, and in the prophets, and in the psalms, concerning me.” Luke 24:44 · “For I have received of the Lord that which also I delivered unto you.” 1 Corinthians 11:23 (KJV)</p>
+</header>
+
+<div class="bar">
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search words or passages (English or తెలుగు)" aria-label="Search"></label>
+  <span class="count" id="count"></span>
+</div>
+<div class="bar" role="group" aria-label="Filter topics">
+  <span id="cats"></span>
+  <label class="sw"><input type="checkbox" id="only"> Scripture-stated links only</label>
+</div>
+<div class="legend">
+  <div><b>Pointed to · Old Testament</b>
+    <span><i class="mk ots"></i>Stated<span class="long"> by the New Testament</span></span>
+    <span><i class="mk otr"></i>Our reading</span>
+    <button data-help="ot">Fulfilled, quoted, type, parallel, mystery</button></div>
+  <div><b>Carried forward · New Testament</b>
+    <span><i class="mk direct"></i>Direct</span>
+    <span><i class="mk received"></i>Received</span>
+    <span><i class="mk echo"></i>Echo<span class="long"> (our reading)</span></span>
+    <span><i class="mk lived"></i>Lived out<span class="long"> in Acts</span></span>
+    <button data-help="nt">What is an echo?</button></div>
+</div>
+
+<main>
+  <div class="grid" id="gridwrap"><table id="grid" aria-label="Old Testament, Jesus and the apostles"></table></div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<footer>Scripture: King James Version (public domain) and the Telugu Bible (BSI text). Divisions follow the order Jesus named in Luke 24:44 (Joshua–Kings with the Prophets; Daniel, Chronicles and Ruth with the Writings). Links marked “our reading” are not claims the text makes; turn on “Scripture-stated links only” to hide them. Topic numbers follow the worship message list. · <a href="../how-to-read/">How to read these studies</a></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPE={direct:'Direct',received:'Received',echo:'Echo',lived:'Lived out'};
+const KIND={fulfilled:'Fulfilled',quoted:'Quoted',type:'Type',parallel:'Parallel',mystery:'Mystery'};
+const DIVS=[{id:'law',name:'Law',te:'ధర్మశాస్త్రము',short:'Law'},{id:'prophets',name:'Prophets',te:'ప్రవక్తలు',short:'Pro'},{id:'writings',name:'Writings',te:'కీర్తనలు, గ్రంథములు',short:'Wri'}];
+const SHORT={peter:'Pet',james:'Jas',john:'John',jude:'Jude',hebrews:'Heb',paul:'Paul',acts:'Acts'};
+const BOOK={Gen:'Genesis',Exod:'Exodus',Lev:'Leviticus',Num:'Numbers',Deut:'Deuteronomy',Josh:'Joshua','1Sam':'1 Samuel','2Sam':'2 Samuel','1Kgs':'1 Kings','2Kgs':'2 Kings','1Chr':'1 Chronicles','2Chr':'2 Chronicles',Job:'Job',Ps:'Psalms',Prov:'Proverbs',Eccl:'Ecclesiastes',Song:'Song of Solomon',Isa:'Isaiah',Jer:'Jeremiah',Ezek:'Ezekiel',Dan:'Daniel',Hos:'Hosea',Joel:'Joel',Amos:'Amos',Jonah:'Jonah',Mic:'Micah',Zeph:'Zephaniah',Zech:'Zechariah',Mal:'Malachi',Matt:'Matthew',Mark:'Mark',Luke:'Luke',John:'John',Acts:'Acts',Rom:'Romans','1Cor':'1 Corinthians','2Cor':'2 Corinthians',Gal:'Galatians',Eph:'Ephesians',Phil:'Philippians',Col:'Colossians','1Thess':'1 Thessalonians','1Tim':'1 Timothy',Heb:'Hebrews',Jas:'James','1Pet':'1 Peter','2Pet':'2 Peter','1John':'1 John','2John':'2 John',Jude:'Jude',Rev:'Revelation'};
+let D,V={},IDX={},matches=null,state={cat:'all',only:false,topic:null,col:null,lang:'both',q:''};
+const panel=$('#panel');
+const narrow=()=>matchMedia('(max-width:900px)').matches;
+const showNT=l=>!(state.only&&l.type==='echo');
+const showOT=o=>!(state.only&&!o.s);
+const ntOf=n=>D.links.filter(l=>l.t===n&&showNT(l));
+const otOf=n=>D.ot.filter(o=>o.t===n&&showOT(o));
+
+function buildIndex(){
+  for(const t of D.topics){
+    const parts=[t.n,t.title,t.focus,t.ref];const vs=[...t.v];
+    for(const l of D.links.filter(l=>l.t===t.n)){parts.push(l.ref,l.note,l.who||'',D.apostles.find(a=>a.id===l.a).name);vs.push(...l.v)}
+    for(const o of D.ot.filter(o=>o.t===t.n)){parts.push(o.ref,o.note,o.nt||'',KIND[o.kind]);vs.push(...o.v)}
+    for(const k of vs){const v=V[k];if(v)parts.push(v[0],v[1])}
+    IDX[t.n]=parts.join(' \u0001 ').toLowerCase();
+  }
+}
+function runSearch(){
+  const q=state.q.trim().toLowerCase();
+  if(!q){matches=null;$('#count').textContent='';return}
+  const words=q.split(/\s+/).filter(Boolean);
+  matches=new Set(D.topics.filter(t=>words.every(w=>IDX[t.n].includes(w))).map(t=>t.n));
+  $('#count').textContent=`${matches.size} topic${matches.size===1?'':'s'}`;
+}
+function renderCats(){
+  const cats=[{id:'all',name:'All'}].concat(D.cats);
+  $('#cats').innerHTML=cats.map(c=>`<button class="chip" data-cat="${c.id}" aria-pressed="${state.cat===c.id}">${esc(c.name)}</button>`).join(' ');
+}
+function colHead(kind,obj,count){
+  const id=kind==='d'?'d-'+obj.id:'a-'+obj.id;
+  const full=kind==='d'?obj.name:(obj.id==='acts'?'Acts':obj.name);
+  const short=kind==='d'?obj.short:SHORT[obj.id];
+  return `<th class="acol${kind==='a'&&obj.id==='peter'?' div':''}" scope="col"><button class="colh${kind==='d'?' o':''}" data-col="${id}" aria-pressed="${state.col===id}" title="${esc(obj.name)}"><span class="full">${esc(full)}</span><span class="short">${esc(short)}</span><span class="te">${esc(obj.te)}</span><span class="ct">${count}</span></button></th>`;
+}
+function renderGrid(){
+  const nar=narrow(),ap=D.apostles;
+  const cnt=id=>id.startsWith('d-')?D.ot.filter(o=>o.d===id.slice(2)&&showOT(o)).length:D.links.filter(l=>l.a===id.slice(2)&&showNT(l)).length;
+  const tHead=`<th class="tcol" scope="col">Jesus <span class="te" style="color:var(--muted);font-weight:400">యేసు</span></th>`;
+  const otH=DIVS.map(d=>colHead('d',d,cnt('d-'+d.id))).join('');
+  const ntH=ap.map(a=>colHead('a',a,cnt('a-'+a.id))).join('');
+  const g1=`<th class="otg" colspan="3">Pointed to</th>`,g2=`<th class="ntg div" colspan="${ap.length}">Carried forward</th>`,gt=`<th class="tcol"></th>`;
+  let h=`<thead><tr class="g">${nar?gt+g1+g2:g1+gt+g2}</tr><tr class="h">${nar?tHead+otH+ntH:otH+tHead+ntH}</tr></thead><tbody>`;
+  const ncol=ap.length+4;
+  for(const c of D.cats){
+    if(state.cat!=='all'&&state.cat!==c.id)continue;
+    const ts=D.topics.filter(t=>t.cat===c.id&&(!matches||matches.has(t.n)));
+    if(!ts.length)continue;
+    h+=`<tr class="cat"><td colspan="${ncol}">${esc(c.name)}<span class="te">${esc(c.te)}</span></td></tr>`;
+    for(const t of ts){
+      const ls=ntOf(t.n),os=otOf(t.n);
+      let dim=false;
+      if(state.col){dim=state.col.startsWith('d-')?!os.some(o=>o.d===state.col.slice(2)):!ls.some(l=>l.a===state.col.slice(2))}
+      const tc=`<td class="tc"><button class="row-btn" data-t="${t.n}"><span class="n">${t.n}</span><span class="tt">${esc(t.title)}</span></button></td>`;
+      const oc=DIVS.map(d=>{const m=os.filter(o=>o.d===d.id);if(!m.length)return '<td class="c"></td>';
+        const st=m.some(o=>o.s);return `<td class="c"><button class="cell" data-t="${t.n}" aria-label="${esc(d.name)}: ${m.length} for ${esc(t.title)}"><i class="mk ${st?'ots':'otr'}"></i></button></td>`}).join('');
+      const nc=ap.map((a,i)=>{const m=ls.filter(l=>l.a===a.id);const dv=i===0?' div':'';if(!m.length)return `<td class="c${dv}"></td>`;
+        const best=['direct','received','lived','echo'].find(k=>m.some(l=>l.type===k));
+        return `<td class="c${dv}"><button class="cell" data-t="${t.n}" aria-label="${esc(a.name)}: ${m.length} for ${esc(t.title)}"><i class="mk ${best}"></i></button></td>`}).join('');
+      h+=`<tr class="t${state.topic===t.n?' sel':''}${dim?' dim':''}">${nar?tc+oc+nc:oc+tc+nc}</tr>`;
+    }
+  }
+  if(matches&&!matches.size)h+=`<tr><td colspan="${ncol}" style="padding:20px" class="hint">Nothing matches “${esc(state.q)}”.</td></tr>`;
+  $('#grid').innerHTML=h+'</tbody>';
+}
+function passage(keys){
+  if(!keys.length)return '';
+  let last='';
+  return `<div class="passage">`+keys.map(k=>{const v=V[k];if(!v)return '';const [b,c,n]=k.split('.');
+    const bk=b!==last?`<div class="bk">${esc(BOOK[b]||b)}</div>`:'';last=b;
+    const en=state.lang!=='te'?`<p><sup>${c}:${n}</sup>${esc(v[0])}</p>`:'';
+    const te=state.lang!=='en'?`<p class="tel">${state.lang==='te'?`<sup>${c}:${n}</sup>`:''}${esc(v[1])}</p>`:'';
+    return bk+en+te}).join('')+`</div>`;
+}
+function langBar(){return `<div class="lang" role="group" aria-label="Language">`+[['both','Both'],['en','KJV'],['te','తెలుగు']].map(([k,n])=>`<button class="chip" data-lang="${k}" aria-pressed="${state.lang===k}">${n}</button>`).join('')+`</div>`}
+const first=r=>{const s=r.split(';')[0].trim();return s.length>18?s.slice(0,17)+'…':s};
+function fan(os,ls){
+  const W=420,row=30,n=Math.max(os.length,ls.length,1),H=n*row+24,cx=W/2,cy=H/2;
+  const col={direct:'var(--accent)',received:'var(--accent)',echo:'var(--accent)',lived:'var(--lived)'};
+  let s=`<svg class="fan" viewBox="0 0 ${W} ${H}" role="img" aria-label="Lines from the Old Testament to Jesus, and from Jesus to the apostles">`;
+  const yAt=(i,len)=>cy+(i-(len-1)/2)*row;
+  os.forEach((o,i)=>{const y=yAt(i,os.length),dash=o.s?'':'stroke-dasharray="5 4"';
+    s+=`<path d="M128,${y} C165,${y} 160,${cy} ${cx-28},${cy}" fill="none" stroke="var(--ot)" stroke-width="${o.s?2.2:1.5}" ${dash}/>`+
+      `<rect x="117" y="${y-5}" width="10" height="10" transform="rotate(45 122 ${y})" fill="${o.s?'var(--ot)':'var(--card)'}" stroke="var(--ot)" stroke-width="1.6"/>`+
+      `<text x="110" y="${y+4}" font-size="12" text-anchor="end">${esc(first(o.ref))}</text>`});
+  ls.forEach((l,i)=>{const y=yAt(i,ls.length),a=D.apostles.find(a=>a.id===l.a),c=col[l.type];
+    s+=`<path d="M${cx+28},${cy} C260,${cy} 255,${y} 290,${y}" fill="none" stroke="${c}" stroke-width="${l.type==='echo'?1.5:2.2}" ${l.type==='echo'?'stroke-dasharray="5 4"':''}/>`+
+      `<circle cx="295" cy="${y}" r="5" fill="${l.type==='echo'?'var(--card)':c}" stroke="${c}" stroke-width="1.8"/>`+
+      `<text x="305" y="${y+4}" font-size="12"><tspan font-weight="600">${esc(l.who?l.who.split(' ')[0]:a.id==='acts'?'Acts':a.name)}</tspan> ${esc(first(l.ref))}</text>`});
+  s+=`<circle cx="${cx}" cy="${cy}" r="27" fill="var(--accent)"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--bg)">Jesus</text></svg>`;
+  return s;
+}
+let pid=0;
+function otCard(o,withTopic){
+  const d=DIVS.find(d=>d.id===o.d),t=D.topics.find(t=>t.n===o.t),id='p'+(pid++);
+  return `<div class="lk otc${o.s?'':' dash'}"><div class="hd"><span class="who">${esc(d.name)}</span><span class="badge ot">${KIND[o.kind]}</span><span class="badge">${o.s?'Stated':'Our reading'}</span></div>`+
+    (withTopic?`<div class="kick">Points to: <button class="refbtn" data-t="${t.n}">${t.n}. ${esc(t.title)}</button></div>`:'')+
+    `<p class="note">${esc(o.note)}</p>`+
+    (o.s?`<p class="why">Connected by Scripture itself in ${esc(o.nt)}.</p>`:`<p class="why">Our reading: the New Testament does not name this passage here.</p>`)+
+    `<button class="refbtn" data-open="${id}" aria-expanded="false">${esc(o.ref)}</button><div id="${id}" hidden>${passage(o.v)}</div></div>`;
+}
+function ntCard(l,withTopic){
+  const a=D.apostles.find(a=>a.id===l.a),t=D.topics.find(t=>t.n===l.t),id='p'+(pid++);
+  const why={direct:'The apostle names the Lord’s words, or witnesses His deed.',received:'The apostle says he received this and delivered it.',echo:'Echo, our reading: the same teaching appears, but the apostle does not cite the Lord here.',lived:'The disciples doing what they saw Him do.'}[l.type];
+  return `<div class="lk${l.type==='echo'?' dash':''}"><div class="hd"><span class="who">${esc(l.who?l.who:a.name)}</span><span class="badge ${l.type}">${TYPE[l.type]}</span>${l.msg?`<span class="msg">Message ${l.msg}</span>`:''}</div>`+
+    (withTopic?`<div class="kick">From Jesus: <button class="refbtn" data-t="${t.n}">${t.n}. ${esc(t.title)}</button></div>`:'')+
+    `<p class="note">${esc(l.note)}</p><p class="why">${why}</p><button class="refbtn" data-open="${id}" aria-expanded="false">${esc(l.ref)}</button><div id="${id}" hidden>${passage(l.v)}</div></div>`;
+}
+function showTopic(n){
+  const t=D.topics.find(t=>t.n===n);if(!t)return;
+  state.topic=n;
+  const order=D.apostles.map(a=>a.id),dorder=DIVS.map(d=>d.id);
+  const ls=ntOf(n).sort((a,b)=>order.indexOf(a.a)-order.indexOf(b.a));
+  const os=otOf(n).sort((a,b)=>dorder.indexOf(a.d)-dorder.indexOf(b.d)||(b.s-a.s));
+  const cat=D.cats.find(c=>c.id===t.cat);
+  panel.innerHTML=`<button class="close" data-close>Close</button><div class="kick">${t.n} · ${esc(cat.name)}</div><h2>${esc(t.title)}</h2><p class="focus">${esc(t.focus)}</p>`+
+    `<button class="refbtn" data-open="tp" aria-expanded="true">${esc(t.ref)}</button>${langBar()}<div id="tp">${passage(t.v)}</div>`+
+    (os.length||ls.length?fan(os,ls):'')+
+    `<h3 class="o">Pointed to · Law, Prophets, Writings</h3>`+(os.length?os.map(o=>otCard(o,false)).join(''):`<p class="empty">None recorded${state.only?' among the stated links':''}.</p>`)+
+    `<h3 class="n">Carried forward · the apostles</h3>`+(ls.length?ls.map(l=>ntCard(l,false)).join(''):`<p class="empty">None recorded${state.only?' among the stated links':''}.</p>`);
+  openPanel();renderGrid();setHash('t-'+n);
+}
+function showCol(id){
+  state.col=id;state.topic=null;
+  let head,cards;
+  if(id.startsWith('d-')){const d=DIVS.find(d=>d.id===id.slice(2));const os=D.ot.filter(o=>o.d===d.id&&showOT(o));
+    head=`<div class="kick">Old Testament</div><h2>The ${esc(d.name)} <span class="te" style="font-size:17px;color:var(--muted)">${esc(d.te)}</span></h2><p class="focus">${os.length} passages pointing to the works and words of Jesus.</p>`;cards=os.map(o=>otCard(o,true)).join('')}
+  else{const a=D.apostles.find(a=>a.id===id.slice(2));const ls=D.links.filter(l=>l.a===a.id&&showNT(l));
+    head=`<div class="kick">${esc(a.src)}</div><h2>${esc(a.name)} <span class="te" style="font-size:17px;color:var(--muted)">${esc(a.te)}</span></h2><p class="focus">${ls.length} links back to the works and words of Jesus.</p>`;cards=ls.map(l=>ntCard(l,true)).join('')}
+  panel.innerHTML=`<button class="close" data-close>Close</button>${head}<p class="hint">Rows without a link here are faded in the grid.</p>${langBar()}${cards}<p><button class="chip" data-clear>Show everything</button></p>`;
+  openPanel();renderGrid();setHash(id);
+}
+function help(which){
+  state.topic=null;
+  panel.innerHTML=`<button class="close" data-close>Close</button>`+(which==='ot'?
+  `<h2>How the Old Testament points to Him</h2><dl class="kinds"><dt>Fulfilled</dt><dd>The New Testament says this was fulfilled in Him.</dd><dt>Quoted</dt><dd>Jesus or the Gospel writer quotes the passage.</dd><dt>Type</dt><dd>A person, thing or event that pictures Him ahead of time, such as the passover lamb or the serpent on the pole.</dd><dt>Parallel</dt><dd>The same pattern, words or kind of event appears in both.</dd><dt>Mystery</dt><dd>Something hidden in the Old Testament and made plain in Christ, such as “they twain shall be one flesh” (Eph 5:32).</dd></dl><p class="hint">A filled diamond means the New Testament itself makes the connection, and the card names where. A dashed diamond is our reading. “Scripture-stated links only” hides the dashed ones.</p>`:
+  `<h2>Direct links and echoes</h2><dl class="kinds"><dt>Direct</dt><dd>The apostle names the Lord as the source (“not I, but the Lord”), or bears witness to His deed (“we were eyewitnesses”).</dd><dt>Received</dt><dd>The apostle says he received this and delivered it (1 Cor 15:3).</dd><dt>Echo</dt><dd>The same teaching, often in the same words, appears in the apostle's letter, but he does not say it came from Jesus. Echoes are our reading of the text. They are shown dashed and can be hidden.</dd><dt>Lived out</dt><dd>What the disciples did in Acts, following what they saw Him do.</dd></dl>`);
+  openPanel();
+}
+function intro(){
+  panel.innerHTML=`<button class="close" data-close>Close</button><h2>How to use this map</h2><p class="hint">Each row is a work or teaching of Jesus. On the left, the Law, the Prophets and the Writings that point to it. On the right, the apostles who carry it forward, with a last column for what the disciples did in Acts.</p><ul class="hint"><li>Tap a <b>row</b> or a <b>mark</b> to read the passage and see the lines through Jesus.</li><li>Tap a <b>column name</b> to follow one division or one apostle.</li><li><b>Search</b> finds words in the passages too, in English or Telugu.</li><li>Turn on <b>Scripture-stated links only</b> to hide links that are our reading.</li></ul><p class="hint">${D.topics.length} topics · ${D.ot.length} Old Testament links · ${D.links.length} New Testament links.</p>`;
+}
+function openPanel(){panel.classList.add('open');if(!narrow())panel.scrollTop=0}
+function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
+function route(){const h=location.hash.slice(1);if(h.startsWith('t-'))showTopic(+h.slice(2));else if(/^[ad]-/.test(h))showCol(h)}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.cat){state.cat=b.dataset.cat;renderCats();renderGrid();return}
+  if(b.dataset.help){help(b.dataset.help);return}
+  if(b.dataset.lang){state.lang=b.dataset.lang;state.topic?showTopic(state.topic):state.col&&showCol(state.col);return}
+  if(b.dataset.open){const p=document.getElementById(b.dataset.open);p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden);return}
+  if(b.hasAttribute('data-close')){panel.classList.remove('open');return}
+  if(b.hasAttribute('data-clear')){state.col=null;renderGrid();intro();setHash('map');return}
+  if(b.dataset.col){state.col===b.dataset.col?(state.col=null,renderGrid(),intro()):showCol(b.dataset.col);return}
+  if(b.dataset.t){state.col=null;showTopic(+b.dataset.t);return}
+});
+$('#only').addEventListener('change',e=>{state.only=e.target.checked;renderGrid();state.topic?showTopic(state.topic):state.col?showCol(state.col):intro()});
+let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{state.q=e.target.value;runSearch();renderGrid()},150)});
+let wasNarrow=null;addEventListener('resize',()=>{if(narrow()!==wasNarrow){wasNarrow=narrow();D&&renderGrid()}});
+addEventListener('hashchange',route);
+Promise.all([fetch('data.json').then(r=>r.json()),fetch('verses.json').then(r=>r.json())]).then(([d,v])=>{
+  D=d;V=v;wasNarrow=narrow();buildIndex();renderCats();renderGrid();intro();route();
+}).catch(()=>{$('#grid').innerHTML='<tbody><tr><td style="padding:20px">The data could not be loaded.</td></tr></tbody>'});
+}
+</script>
+</body>
+</html>
