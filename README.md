@@ -6,7 +6,7 @@ Bible studies (English + Telugu). Each study lives in its own folder and is list
 - `fullness-of-time/` · `shadow-and-substance/` · `kings-prophets-priests/` · `genealogies-to-christ/` · `life-of-isaac/` · `firstborn/` · `road-to-emmaus/`
 - `church-in-scripture/` · `churchtraditions/` · `family-yeilding/` · `things-above/` · `agape-love/` · `parenting-in-genesis/`
 - `angelsinscriptures/` · `camp-of-angels/` · `body-soul-spirit/`
-- `character-studies/`
+- `character-studies/` (163 characters in four tiers; full character studies stack under it, e.g. `character-studies/jacob/`. To add one, create its folder and add the character to `FULL` in `character-studies/index.html`, which shows it on the "Full studies" shelf and links it from the character's card)
 - `cross-references/` (chart data in `cross-references/data.json`)
 - `received-of-the-lord/` (Jesus' works and words linked to the Old Testament and the apostles; data in `received-of-the-lord/data.json`, text in `received-of-the-lord/verses.json`)
 - `places/` (journeys and places; Scripture layer vs human-knowledge layer; data in `places/places.json`, `places/basemap.json`, `places/verses/`)

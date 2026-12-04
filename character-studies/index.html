@@ -81,6 +81,15 @@ th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px soli
 th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--soft)}
 tr:last-child td{border-bottom:0}
 footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:40px}
+.shelf{margin:0 0 16px}
+.shelf h2{font-family:Fraunces,Georgia,serif;font-size:20px;margin:0 0 4px}
+.shelf .grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+a.full{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--l);border-radius:14px;padding:12px 16px}
+a.full:hover{border-color:var(--l)}
+a.full h3{font-family:Fraunces,Georgia,serif;font-size:18px;margin:0}
+a.full p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.b.s{background:transparent;border:1px solid var(--l);color:var(--l)}
+.golink{display:inline-block;margin-top:14px;font-weight:700;color:var(--l);text-decoration:none;border:1px solid var(--l);border-radius:999px;padding:6px 14px}
 </style>
 </head>
 <body>
@@ -96,6 +105,7 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;margin-top:40px}
 </div></nav>
 <main>
   <section class="view on" id="v-chars">
+    <div class="shelf" id="shelf"></div>
     <div class="tools">
       <input id="q" type="search" placeholder="Search a name, verse or theme (e.g. Joseph, Heb 11, repentance)" autocomplete="off">
       <div class="chips" id="tierChips"></div>
@@ -137,6 +147,9 @@ const TIERS={1:['Tier 1 · Major characters','Multi-chapter or book-length narra
 3:['Tier 3 · Supporting characters','One chapter or a key episode.'],
 4:['Tier 4 · Brief mentions','A few verses, but each carries a lesson.']};
 const st={q:'',tier:0,test:'',warn:false};
+// Full studies stacked under Character Studies: slug of the character -> page, title, one line
+const FULL={'jacob-israel':['jacob/','The Character and Life of Jacob','Genesis 25–50: four movements, sowing and reaping, God’s interventions, the sons’ blessings, prophecy'],
+ 'isaac':['../life-of-isaac/','Lessons from the Life of Isaac','Genesis 21–35: three stages, Isaac and Christ, Genesis themes, lessons']};
 const $=s=>document.querySelector(s);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function chips(){
@@ -149,6 +162,10 @@ function filtered(){
   return P.filter(p=>(!st.tier||p.t===st.tier)&&(!st.test||(st.test==='nt')===p.nt)&&(!st.warn||p.w)&&(!q||p.hay.includes(q)));
 }
 let shown=[];
+function shelf(){
+  $('#shelf').innerHTML='<h2>Full studies</h2><p class="tier-note">Characters with a complete study of their own. Tap to open.</p><div class="grid">'+
+    P.filter(p=>FULL[p.slug]).map(p=>{const f=FULL[p.slug];return `<a class="full" href="${f[0]}"><h3>${esc(f[1])}</h3><p>${esc(f[2])}</p></a>`;}).join('')+'</div>';
+}
 function render(){
   chips(); shown=filtered();
   $('#count').textContent=`${shown.length} of ${P.length} characters`;
@@ -159,7 +176,7 @@ function render(){
     h+=`<h2 class="tier">${TIERS[t][0]}</h2><p class="tier-note">${TIERS[t][1]}</p><div class="grid">`;
     for(const p of g){
       const line=(p.l[0]||p.p[0]||'').replace(/^• /,'');
-      h+=`<button class="card${p.w?' w':''}" data-i="${p.i}"><h3>${esc(p.n)}</h3><div class="refs">${esc(p.r)}</div>${line?`<p>${esc(line)}</p>`:''}<div class="badges"><span class="b">${p.nt?'NT':'OT'}</span>${p.w?'<span class="b w">Warning</span>':''}</div></button>`;
+      h+=`<button class="card${p.w?' w':''}" data-i="${p.i}"><h3>${esc(p.n)}</h3><div class="refs">${esc(p.r)}</div>${line?`<p>${esc(line)}</p>`:''}<div class="badges"><span class="b">${p.nt?'NT':'OT'}</span>${p.w?'<span class="b w">Warning</span>':''}${FULL[p.slug]?'<span class="b s">Full study</span>':''}</div></button>`;
     }
     h+='</div>';
   }
@@ -177,7 +194,7 @@ function open(i,push=true){
   $('#sheet').innerHTML=`<div class="top"><div><h2 id="dName">${esc(p.n)}</h2><p class="refs">${esc(p.r)}</p>
     <div class="badges"><span class="b">Tier ${p.t}</span><span class="b">${p.nt?'New Testament':'Old Testament'}</span>${p.w?'<span class="b w">Warning</span>':''}</div></div>
     <button class="x" id="close" aria-label="Close">&times;</button></div>
-    ${lens('p','Pleased the Lord',p.p)}${lens('c',p.t===4?'Christ link':'Reflects Christ',p.c)}${lens('f','Falls short',p.f)}${lens('l',p.t===4?'What it teaches':'Lesson',p.l)}
+    ${lens('p','Pleased the Lord',p.p)}${lens('c',p.t===4?'Christ link':'Reflects Christ',p.c)}${lens('f','Falls short',p.f)}${lens('l',p.t===4?'What it teaches':'Lesson',p.l)}${FULL[p.slug]?`<a class="golink" href="${FULL[p.slug][0]}">Open the full study &rarr;</a>`:''}
     <div class="nav2"><button id="prev" ${prev?'':'disabled'}>&larr; ${prev?esc(prev.n):''}</button><button id="next" ${next?'':'disabled'}>${next?esc(next.n):''} &rarr;</button></div>`;
   $('#prev').onclick=()=>prev&&open(prev.i); $('#next').onclick=()=>next&&open(next.i);
   $('#close').onclick=close;
@@ -200,6 +217,7 @@ document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));
   window.scrollTo(0,0);});
 $('#v-pat').innerHTML=DATA.patterns;
+shelf();
 render();
 function fromHash(){const h=location.hash.slice(1); if(h){const p=P.find(x=>x.slug===h); if(p) open(p.i,false);}}
 window.addEventListener('hashchange',fromHash); fromHash();
