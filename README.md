@@ -11,6 +11,7 @@ Bible studies (English + Telugu). Each study lives in its own folder and is list
 - `received-of-the-lord/` (Jesus' works and words linked to the Old Testament and the apostles; data in `received-of-the-lord/data.json`, text in `received-of-the-lord/verses.json`)
 - `places/` (journeys and places; Scripture layer vs human-knowledge layer; data in `places/places.json`, `places/basemap.json`, `places/verses/`)
 - `timeline/` (years from creation counted only from the text, with the two open readings; historians' dates as a separate layer; data in `timeline/timeline.json`)
+- `gospels/` (four Gospels in their own order; Scripture layer = shared wording found in the KJV text; human layer = reader-linked parallels; data in `gospels/gospels.json`, `gospels/texts.json`)
 - `prayers-promises/` · `thanksgiving/`
 - `how-to-read/` (public guide to how the studies are written; linked under the home page title)
 
