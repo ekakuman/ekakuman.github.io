@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Studies · పద అధ్యయనము</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Serif+Hebrew&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Scripture: where a word stands in the KJV and the Telugu text, counted from the text (solid, brown / green).
+   Human knowledge: the Hebrew and Greek words editors tagged behind the English (Strong's), and how often the two translations agree (dashed, blue). */
+:root{--bg:#f7f3ec;--card:#fffdf9;--ink:#2a2420;--muted:#6d6259;--line:#e3d9cc;--accent:#7a3e1d;--acc-soft:#ead9c9;--te:#2f7d5c;--te-soft:#d6ebe0;--hl:#c2410c;--hum:#2f679e;--hum-soft:#dbe7f3;
+  --s0:#2f679e;--s1:#6b5aa8;--s2:#2f8f8f;--s3:#a26a1d}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1715;--card:#24201d;--ink:#efe8df;--muted:#b3a89c;--line:#3a332d;--accent:#e0a37c;--acc-soft:#3b2d24;--te:#6fcf9f;--te-soft:#1f3329;--hl:#fb923c;--hum:#8dbbe8;--hum-soft:#1f2d3b;
+  --s0:#8dbbe8;--s1:#b3a3ec;--s2:#6fd0d0;--s3:#e5b56a}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3","Noto Sans Telugu",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1320px;margin:0 auto;padding:28px 18px 50px}
+a{color:var(--accent)}
+.te{font-family:"Noto Sans Telugu",sans-serif}
+.orig{font-family:"Noto Serif Hebrew","Noto Serif",serif;font-size:1.15em}
+.back{font-size:14px;text-decoration:none;color:var(--muted)}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,4.5vw,38px);margin:8px 0 0;line-height:1.15}
+h1 .te{display:block;font-size:.55em;color:var(--accent);font-weight:600;margin-top:4px}
+.sub{color:var(--muted);margin:8px 0 0;max-width:820px}
+.layers{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin:18px 0 12px}
+@media (max-width:900px){.layers{grid-template-columns:1fr}}
+.lay{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.lay b{display:block;font-size:15px}
+.lay.s{border-left:5px solid var(--accent)}.lay.s b{color:var(--accent)}
+.lay.h{border:1.5px dashed var(--hum);border-left:5px dashed var(--hum);background:var(--hum-soft)}.lay.h b{color:var(--hum)}
+.switch{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font-size:14.5px;user-select:none}
+.switch input{appearance:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;padding:0;border:0;min-height:0}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);transition:left .15s}
+.switch input:checked{background:var(--hum)}.switch input:checked::after{left:21px}
+.searchcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}
+.srow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.srow label{display:flex;flex-direction:column;gap:3px;font-size:13.5px;color:var(--muted)}
+input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 11px;min-height:42px;width:220px}
+input[type=text]:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button{font:inherit;font-size:14.5px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 11px;cursor:pointer;min-height:38px}
+button.go{background:var(--accent);color:var(--card);border-color:var(--accent);min-height:42px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.chips .lbl{font-size:13.5px;color:var(--muted);margin-right:2px}
+.chip{border-radius:16px;padding:4px 11px;min-height:32px;font-size:14px}
+.chip .te{color:var(--te);margin-left:4px}
+.forms{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:14px}
+.forms .t{font-size:13px;color:var(--muted);width:100%}
+.forms label{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:8px;padding:3px 8px;cursor:pointer;background:var(--bg)}
+.forms label.k{border-left:3px solid var(--accent)}.forms label.tl{border-left:3px solid var(--te)}
+.forms .n{color:var(--muted);font-size:12.5px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{border:0;border-radius:0;background:transparent}
+.seg button.on{background:var(--accent);color:var(--card)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.big{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,3vw,28px);line-height:1.2;margin:0}
+.summary{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 4px;font-size:14.5px}
+.summary b{font-size:20px;display:block;line-height:1.1}
+.summary .k b{color:var(--accent)}.summary .t b{color:var(--te)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 6px}
+#chart{position:relative;width:100%}
+#chart svg{display:block;width:100%}
+svg text{font-family:"Source Sans 3","Noto Sans Telugu",sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.vlist{margin-top:14px}
+.vlist h3,.panel h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 8px;font-weight:600}
+.v{padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.v .r{font-size:13px;font-weight:600;color:var(--accent)}
+.v .r .te{font-weight:400;color:var(--muted);margin-left:6px}
+.v p{margin:2px 0 0}.v p.tl{font-family:"Noto Sans Telugu",sans-serif;font-size:14.5px}
+.v mark{background:var(--acc-soft);color:inherit;border-radius:3px;padding:0 2px}
+.v p.tl mark{background:var(--te-soft)}
+.more{margin-top:10px}
+.panel{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:16px;max-height:calc(100vh - 32px);overflow:auto;position:sticky;top:16px}
+@media (max-width:1020px){.panel{position:static;max-height:none}}
+.panel h2{font-family:Fraunces,Georgia,serif;font-size:21px;margin:0;line-height:1.2}
+.humbox{border:1.5px dashed var(--hum);background:var(--hum-soft);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:14.5px}
+.humbox .h{color:var(--hum);font-weight:600}
+.sn{display:grid;grid-template-columns:1fr 70px;gap:4px 10px;align-items:center;padding:7px 0;border-top:1px dashed var(--hum);cursor:pointer}
+.sn:first-of-type{border-top:0}
+.sn .nm{font-size:14.5px}.sn .nm small{color:var(--muted)}
+.sn .bar{grid-column:1/3;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.sn .bar i{display:block;height:100%}
+.sn .c{text-align:right;font-size:13px;color:var(--muted)}
+.sn.on .nm{font-weight:600}
+.rend{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.rend span{font-size:13.5px;border:1px solid var(--hum);border-radius:8px;padding:1px 7px;background:var(--card)}
+.stat{font-size:14px;color:var(--muted);margin:6px 0 0}
+.help{font-size:14.5px;padding-left:18px}.help li{margin:0 0 6px}
+footer{color:var(--muted);font-size:13.5px;margin-top:24px;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← Bible Studies · బైబిలు అధ్యయనములు</a>
+<h1>Word Studies<span class="te">పద అధ్యయనము</span></h1>
+<p class="sub">Follow a word through the whole Bible, book by book and verse by verse, in the KJV and the Telugu Bible side by side. Every word form counted is listed, so you choose exactly what is included.</p>
+
+<div class="layers">
+  <div class="lay s"><b>Scripture · లేఖనము</b>Where the word stands in the text: every verse, counted book by book, in the KJV and in the Telugu.</div>
+  <div class="lay h"><b>Human knowledge · మానవ జ్ఞానము</b>The Hebrew and Greek words that editors tagged behind the English (Strong's numbers), how the KJV renders each, and how often the two translations agree.</div>
+  <label class="switch"><input type="checkbox" id="human" checked><span>Show human knowledge<br><span class="te" style="font-size:13px;color:var(--muted)">మానవ జ్ఞానము చూపుము</span></span></label>
+</div>
+
+<div class="searchcard">
+  <form class="srow" id="form">
+    <label>KJV word<input type="text" id="qk" placeholder="e.g. grace" autocomplete="off" spellcheck="false"></label>
+    <label>Telugu word<input type="text" id="qt" class="te" placeholder="ఉదా. కృప" autocomplete="off" spellcheck="false"></label>
+    <button class="go" type="submit">Search</button>
+  </form>
+  <div class="chips" id="chips"><span class="lbl">Try:</span></div>
+  <div class="forms" id="forms"></div>
+</div>
+
+<div class="layout">
+  <div class="card">
+    <div id="head"><p class="stat" id="loading">Loading the KJV and Telugu texts…</p></div>
+    <div class="ctl"><span class="seg" id="scale"><button data-v="raw" class="on">Verses</button><button data-v="rate">Per 1,000 verses</button></span></div>
+    <div id="chart"></div>
+    <div class="legend" id="legend"></div>
+    <div class="vlist" id="vlist"></div>
+  </div>
+  <aside class="panel" id="panel"></aside>
+</div>
+
+<footer>
+Scripture layer: King James Version (public domain) and the Bible Society of India's public-domain Telugu Bible (via godlytalias/Bible-Database). Counts are verses that contain at least one of the chosen forms; English matches whole words, Telugu matches any word that contains the Telugu you type, since Telugu joins endings to words.<br>
+Human layer: Strong's numbers as tagged in a KJV-with-Strong's edition (kaiserlik/kjv on GitHub); Hebrew and Greek words and transliterations from its Strong's lexicon (James Strong, 1890, public domain). “How the KJV renders it” is counted here from those tags. Agreement figures compare the two texts verse by verse.
+</footer>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SEC=[[0,4,"#b5562c"],[5,16,"#c98a2e"],[17,21,"#7f9637"],[22,26,"#2f8f73"],[27,38,"#2f7ea8"],[39,42,"#a23b5d"],[43,43,"#c4607a"],[44,56,"#6b5aa8"],[57,64,"#4b67b0"],[65,65,"#2e3d80"]];
+const st={human:true,scale:"raw",qk:"",qt:"",fk:new Set(),ft:new Set(),book:-1,filter:"all",shown:40,sn:null};
+let M,K,T,IX,LX,KW=null,TW=null,R=null;
+fetch("meta.json").then(r=>r.json()).then(m=>{M=m;chips();});
+Promise.all([fetch("kjv.json").then(r=>r.json()),fetch("telugu.json").then(r=>r.json())]).then(([k,t])=>{K=k;T=t;$("#loading").remove();ready();})
+  .catch(e=>{$("#loading").textContent="Could not load the texts ("+e+")";});
+function human(){if(IX)return Promise.resolve();return Promise.all([fetch("strongs-index.json").then(r=>r.json()),fetch("lexicon.json").then(r=>r.json())]).then(([i,l])=>{IX=i;LX=l;});}
+function css(v){return getComputedStyle(document.body).getPropertyValue(v).trim();}
+
+/* ---------- word lists (built once from the texts) ---------- */
+const EW=/[A-Za-z]+(?:['’][A-Za-z]+)?/g;
+function kjvWords(){if(KW)return KW;KW=new Map();K.forEach(b=>b.forEach(c=>c.forEach(v=>{for(const m of v.matchAll(EW)){const w=m[0].toLowerCase();KW.set(w,(KW.get(w)||0)+1);}})));return KW;}
+function teWords(){if(TW)return TW;TW=new Map();T.forEach(b=>b.forEach(c=>c.forEach(v=>{v.split(/[\s,.;:!?()“”"'‘’\-–—]+/).forEach(w=>{if(w)TW.set(w,(TW.get(w)||0)+1);});})));return TW;}
+function kjvForms(q){q=q.toLowerCase();const out=[];kjvWords().forEach((n,w)=>{if(w.startsWith(q))out.push([w,n]);});return out.sort((a,b)=>a[0].length-b[0].length||b[1]-a[1]).slice(0,40);}
+function teForms(q){const out=[];teWords().forEach((n,w)=>{if(w.includes(q))out.push([w,n]);});return out.sort((a,b)=>b[1]-a[1]).slice(0,30);}
+
+/* ---------- init ---------- */
+function chips(){const C=$("#chips");M.pairs.filter(p=>p.pct>=50).forEach(p=>{const b=document.createElement("button");b.className="chip";b.type="button";b.innerHTML=`${esc(p.en)}<span class="te">${esc(p.te)}</span>`;
+  b.onclick=()=>{$("#qk").value=p.en;$("#qt").value=p.te;search(p.forms);};C.appendChild(b);});}
+function ready(){
+  $("#form").onsubmit=e=>{e.preventDefault();search();};
+  document.querySelectorAll("#scale button").forEach(b=>b.onclick=()=>{st.scale=b.dataset.v;document.querySelectorAll("#scale button").forEach(x=>x.classList.toggle("on",x===b));chart();});
+  $("#human").onchange=e=>{st.human=e.target.checked;(st.human?human():Promise.resolve()).then(()=>{chart();panel();});};
+  new ResizeObserver(()=>chart()).observe($("#chart"));
+  matchMedia("(prefers-color-scheme:dark)").addEventListener("change",chart);
+  const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^([a-z]+)(?:-(.+))?$/i);
+  if(m){$("#qk").value=m[1];$("#qt").value=m[2]||"";const p=M&&M.pairs.find(p=>p.en===m[1].toLowerCase());search(p?p.forms:null);}
+  else{const p=M.pairs[0];$("#qk").value=p.en;$("#qt").value=p.te;search(p.forms);}
+}
+function search(preset){st.qk=$("#qk").value.trim().toLowerCase();st.qt=$("#qt").value.trim();st.book=-1;st.shown=40;st.sn=null;st.filter="all";
+  st.fk=new Set();st.ft=new Set();
+  if(st.qk){const fs=kjvForms(st.qk);fs.forEach(([w])=>{if(preset?preset.includes(w):w===st.qk)st.fk.add(w);});if(!st.fk.size&&fs.length)st.fk.add(fs[0][0]);}
+  if(st.qt){teForms(st.qt).forEach(([w])=>st.ft.add(w));}
+  const h=`#${st.qk}${st.qt?"-"+st.qt:""}`;if(location.hash!==h)history.replaceState(null,"",h);
+  forms();run();}
+function forms(){const F=$("#forms");let h="";
+  if(st.qk){const fs=kjvForms(st.qk);h+=`<span class="t">KJV forms that begin with “${esc(st.qk)}” (tick the ones to count):</span>`+(fs.length?fs.map(([w,n])=>`<label class="k"><input type="checkbox" data-k="${esc(w)}" ${st.fk.has(w)?"checked":""}>${esc(w)} <span class="n">${n}</span></label>`).join(""):`<span class="stat">No KJV word begins with “${esc(st.qk)}”.</span>`);}
+  if(st.qt){const fs=teForms(st.qt);h+=`<span class="t">Telugu words that contain “<span class="te">${esc(st.qt)}</span>” (most common first):</span>`+(fs.length?fs.map(([w,n])=>`<label class="tl"><input type="checkbox" data-t="${esc(w)}" ${st.ft.has(w)?"checked":""}><span class="te">${esc(w)}</span> <span class="n">${n}</span></label>`).join(""):`<span class="stat">No Telugu word contains this.</span>`);
+    if(fs.length===30)h+=`<span class="t">Only the 30 most common forms are listed. Rarer forms that contain it are always counted.</span>`;}
+  F.innerHTML=h;
+  // keep the list short until asked: first 8 of each language
+  ["label.k","label.tl"].forEach(sel=>{const ls=[...F.querySelectorAll(sel)];if(ls.length>8){ls.slice(8).forEach(l=>l.hidden=true);
+    const bt=document.createElement("button");bt.type="button";bt.textContent=`Show all ${ls.length} forms`;bt.style.cssText="min-height:30px;padding:2px 10px;font-size:13px";
+    bt.onclick=()=>{ls.forEach(l=>l.hidden=false);bt.remove();};ls[7].after(bt);}});
+  F.querySelectorAll("[data-k]").forEach(c=>c.onchange=()=>{c.checked?st.fk.add(c.dataset.k):st.fk.delete(c.dataset.k);run();});
+  F.querySelectorAll("[data-t]").forEach(c=>c.onchange=()=>{c.checked?st.ft.add(c.dataset.t):st.ft.delete(c.dataset.t);run();});}
+
+/* ---------- counting (Scripture layer) ---------- */
+function run(){const ks=[...st.fk],rk=ks.length?new RegExp(`\\b(${ks.map(w=>w.replace(/[’']/g,"['’]")).join("|")})\\b`,"i"):null;
+  const top=teTop(),tHas=v=>!!st.qt&&v.includes(st.qt)&&v.split(/[\s,.;:!?()“”"'‘’\-–—]+/).some(w=>w.includes(st.qt)&&(st.ft.has(w)||!top.has(w)));
+  const R0={k:new Array(66).fill(0),t:new Array(66).fill(0),both:0,konly:0,tonly:0,hits:[],nk:0,nt:0,first:null,last:null};
+  K.forEach((b,bi)=>b.forEach((c,ci)=>c.forEach((v,vi)=>{const hk=rk?rk.test(v):false,ht=tHas(T[bi][ci][vi]);
+    if(hk){R0.k[bi]++;R0.nk++;if(!R0.first)R0.first=[bi,ci,vi];R0.last=[bi,ci,vi];}if(ht){R0.t[bi]++;R0.nt++;}
+    if(hk&&ht)R0.both++;else if(hk)R0.konly++;else if(ht)R0.tonly++;
+    if(hk||ht)R0.hits.push([bi,ci,vi,hk,ht]);})));
+  R=R0;R.rk=rk;head();chart();list();(st.human?human():Promise.resolve()).then(()=>{chart();panel();});}
+let _top=null,_topq=null;function teTop(){if(_topq!==st.qt){_top=new Set(teForms(st.qt).map(f=>f[0]));_topq=st.qt;}return _top;}
+const ref=(b,c,v,l)=>`${l==="te"?M.books[b][2]:M.books[b][1]} ${c+1}:${v+1}`;
+function head(){const H=$("#head");const kb=R.k.filter(n=>n).length,tb=R.t.filter(n=>n).length;
+  const top=R.k.map((n,i)=>[n/M.books[i][3]*1000,i,n]).filter(x=>x[2]>=3).sort((a,b)=>b[0]-a[0])[0];
+  H.innerHTML=`<p class="big">${st.qk?`“${esc(st.qk)}”`:""}${st.qk&&st.qt?" · ":""}${st.qt?`<span class="te" style="color:var(--te)">${esc(st.qt)}</span>`:""}</p>
+  <div class="summary">${st.qk?`<span class="k"><b>${R.nk.toLocaleString()}</b>KJV verses, in ${kb} books</span>`:""}${st.qt?`<span class="t"><b>${R.nt.toLocaleString()}</b>Telugu verses, in ${tb} books</span>`:""}
+  ${R.first?`<span><b style="font-size:16px">${esc(ref(...R.first))}</b>first in the KJV</span><span><b style="font-size:16px">${esc(ref(...R.last))}</b>last</span>`:""}
+  ${top?`<span><b style="font-size:16px">${esc(M.books[top[1]][1])}</b>most often, for its length</span>`:""}</div>`;}
+
+/* ---------- chart ---------- */
+function chart(){if(!R)return;const W=$("#chart").clientWidth;if(!W)return;const small=W<620,H=small?190:230,pb=small?52:46,pt=10,pl=small?26:34,pr=6;
+  const val=(arr,i)=>st.scale==="rate"?arr[i]/M.books[i][3]*1000:arr[i];
+  const both=st.qk&&st.qt,mx=Math.max(1,...R.k.map((_,i)=>Math.max(st.qk?val(R.k,i):0,st.qt?val(R.t,i):0)));
+  const bw=(W-pl-pr)/66,y=v=>pt+(H-pt-pb)*(1-v/mx),acc=css("--accent"),te=css("--te"),mut=css("--muted"),ink=css("--ink"),hl=css("--hl");
+  let s="";const step=niceStep(mx/4);for(let t=0;t<=mx;t+=step){s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="${css("--line")}"/><text x="${pl-4}" y="${y(t)+4}" font-size="10.5" fill="${mut}" text-anchor="end">${st.scale==="rate"?Math.round(t*10)/10:t}</text>`;}
+  // stacked by Strong's when human knowledge is on
+  const snBook=st.human&&IX&&st.qk?strongsByBook():null;
+  for(let i=0;i<66;i++){const x=pl+i*bw,w=both?bw*.42:bw*.78,sel=st.book===i;
+    if(st.qk){const v=val(R.k,i);s+=`<rect x="${x+bw*.08}" y="${y(v)}" width="${w}" height="${H-pb-y(v)}" fill="${sel?hl:acc}" opacity="${st.book>=0&&!sel?.45:.9}"/>`;}
+    if(st.qt){const v=val(R.t,i);s+=`<rect x="${x+bw*.08+(both?w+bw*.04:0)}" y="${y(v)}" width="${w}" height="${H-pb-y(v)}" fill="${sel?hl:te}" opacity="${st.book>=0&&!sel?.45:.85}"/>`;}
+    if(snBook){let acc0=0;const tot=snBook.tot[i]||0,v=val(R.k,i);if(tot&&v){snBook.top.forEach((sn,k)=>{const n=snBook.by[sn][i]||0;if(!n)return;const h=(H-pb-y(v))*n/tot;
+      s+=`<rect x="${x+bw*.08}" y="${y(v)+acc0}" width="${w}" height="${h}" fill="${css("--s"+k)}" opacity=".9"/>`;acc0+=h;});}}
+    s+=`<rect x="${x}" y="${pt}" width="${bw}" height="${H-pt}" fill="transparent" data-b="${i}" style="cursor:pointer"><title>${esc(M.books[i][1])}: ${R.k[i]} KJV, ${R.t[i]} Telugu verses</title></rect>`;}
+  SEC.forEach(([a,b,c])=>{s+=`<rect x="${pl+a*bw}" y="${H-pb+3}" width="${(b-a+1)*bw-1}" height="4" fill="${c}"/>`;});
+  let last=-99;M.books.forEach((bk,i)=>{const x=pl+(i+.5)*bw;if(x-last<(small?14:11)&&st.book!==i)return;last=x;
+    s+=`<text transform="translate(${x},${H-pb+12}) rotate(60)" font-size="${small?9.5:10}" fill="${st.book===i?hl:ink}">${esc(bk[0])}</text>`;});
+  $("#chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Verses by book">${s}</svg>`;
+  $("#chart svg").querySelectorAll("[data-b]").forEach(r=>r.onclick=()=>{const b=+r.dataset.b;st.book=st.book===b?-1:b;st.shown=40;chart();list();});
+  $("#legend").innerHTML=(st.qk?(snBook?snBook.top.map((sn,k)=>`<span><i style="background:var(--s${k})"></i>KJV, behind it ${esc(sn)} ${esc((LX[sn]||[])[1]||"")}</span>`).join("")+(snBook.other?`<span><i style="background:var(--accent)"></i>KJV, other or untagged</span>`:""):`<span><i style="background:var(--accent)"></i>KJV verses</span>`):"")+
+   (st.qt?`<span><i style="background:var(--te)"></i>Telugu verses</span>`:"")+`<span>Tap a book to list its verses.</span>`;}
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r||1))),m=r/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p;}
+function strongsByBook(){const by={},tot={};[...st.fk].forEach(w=>(IX[w]||[]).forEach(([sn,bs])=>{by[sn]=by[sn]||{};bs.forEach(([b,n])=>{by[sn][b]=(by[sn][b]||0)+n;tot[b]=(tot[b]||0)+n;});}));
+  const ranked=Object.keys(by).sort((a,b)=>sum(by[b])-sum(by[a]));return {by,tot,top:ranked.slice(0,4),other:ranked.length>4};}
+const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+
+/* ---------- verses ---------- */
+function mark(v,rx){return rx?esc(v).replace(new RegExp(rx.source,"gi"),m=>`<mark>${m}</mark>`):esc(v);}
+function markT(v){if(!st.qt)return esc(v);return esc(v).split(/(\s+)/).map(w=>w.includes(st.qt)?`<mark>${w}</mark>`:w).join("");}
+function list(){const L=$("#vlist");let hits=R.hits;if(st.book>=0)hits=hits.filter(h=>h[0]===st.book);
+  if(st.filter==="konly")hits=hits.filter(h=>h[3]&&!h[4]);else if(st.filter==="tonly")hits=hits.filter(h=>h[4]&&!h[3]);else if(st.filter==="both")hits=hits.filter(h=>h[3]&&h[4]);
+  const f=st.qk&&st.qt?`<span class="seg" id="vf" style="margin-left:8px">${[["all","All"],["both","In both"],["konly","KJV only"],["tonly","Telugu only"]].map(([v,t])=>`<button data-v="${v}" class="${st.filter===v?"on":""}">${t}</button>`).join("")}</span>`:"";
+  L.innerHTML=`<h3>${st.book>=0?esc(M.books[st.book][1])+" · ":""}${hits.length.toLocaleString()} verse${hits.length===1?"":"s"}${st.book>=0?` <button id="allb" style="min-height:28px;padding:2px 8px;font-size:13px">all books</button>`:""}</h3>${f}
+  ${hits.slice(0,st.shown).map(([b,c,v])=>`<div class="v"><div class="r">${esc(ref(b,c,v))}<span class="te">${esc(ref(b,c,v,"te"))}</span></div><p>${mark(K[b][c][v],R.rk)}</p>${T[b][c][v]?`<p class="tl">${markT(T[b][c][v])}</p>`:""}</div>`).join("")}
+  ${hits.length>st.shown?`<p class="more"><button id="more">Show ${Math.min(40,hits.length-st.shown)} more</button></p>`:""}`;
+  const mo=$("#more");if(mo)mo.onclick=()=>{st.shown+=40;list();};const ab=$("#allb");if(ab)ab.onclick=()=>{st.book=-1;chart();list();};
+  L.querySelectorAll("#vf button").forEach(b=>b.onclick=()=>{st.filter=b.dataset.v;st.shown=40;list();});}
+
+/* ---------- panel: human knowledge ---------- */
+function renderings(sn){const out=[];Object.entries(IX).forEach(([w,list])=>list.forEach(([s,bs])=>{if(s===sn)out.push([w,bs.reduce((a,x)=>a+x[1],0)]);}));return out.sort((a,b)=>b[1]-a[1]);}
+function panel(){const P=$("#panel");if(!R)return;
+  if(!st.human){P.innerHTML=`<h2>Scripture only<span class="te" style="display:block;font-size:15px;color:var(--accent)">లేఖనము మాత్రమే</span></h2>
+    <ul class="help"><li>The chart counts verses that contain the forms you ticked, in each of the 66 books.</li><li>Tap a book to list its verses, with the words highlighted in both languages.</li>
+    <li>Use <b>KJV only</b> and <b>Telugu only</b> to find verses where one translation uses the word and the other does not.</li><li>Switch on human knowledge to see the Hebrew and Greek words behind the English.</li></ul>`;return;}
+  if(!IX){P.innerHTML=`<p class="stat">Loading the Strong's tags…</p>`;return;}
+  let h=`<h2>Behind the English<span class="te" style="display:block;font-size:15px;color:var(--hum)">ఆంగ్ల పదము వెనుక</span></h2>`;
+  if(st.qk&&st.fk.size){const agg={};[...st.fk].forEach(w=>(IX[w]||[]).forEach(([sn,bs])=>{const n=bs.reduce((a,x)=>a+x[1],0);agg[sn]=(agg[sn]||0)+n;}));
+    const rows=Object.entries(agg).sort((a,b)=>b[1]-a[1]),tot=rows.reduce((a,x)=>a+x[1],0),mx=rows.length?rows[0][1]:1;
+    h+=`<div class="humbox"><span class="h">Human knowledge:</span> editors tagged ${tot.toLocaleString()} uses of ${[...st.fk].map(w=>`“${esc(w)}”`).join(", ")} with ${rows.length} different Hebrew or Greek word${rows.length===1?"":"s"}. Tap one to see every English word the KJV uses for it.</div>
+    <div style="margin-top:6px">${rows.slice(0,14).map(([sn,n],k)=>{const l=LX[sn]||["","",""];const on=st.sn===sn;
+      return `<div class="sn${on?" on":""}" data-sn="${sn}"><span class="nm"><span class="orig">${esc(l[0])}</span> <i>${esc(l[1])}</i> <small>${esc(sn)} · ${sn[0]==="H"?"Hebrew":"Greek"}${l[2]?" "+esc(l[2]):""}</small></span><span class="c">${n}×</span>
+      <span class="bar"><i style="width:${100*n/mx}%;background:${k<4?`var(--s${k})`:"var(--hum)"}"></i></span>
+      ${on?`<span style="grid-column:1/3"><span class="stat">How the KJV renders ${esc(sn)}:</span><span class="rend">${renderings(sn).slice(0,16).map(([w,n])=>`<span>${esc(w)} ${n}</span>`).join("")}</span></span>`:""}</div>`;}).join("")}</div>
+    ${rows.length>14?`<p class="stat">and ${rows.length-14} more, used only a few times each.</p>`:""}`;}
+  if(st.qk&&st.qt){const p=Math.round(100*R.both/Math.max(1,R.nk));
+    h+=`<h3 style="color:var(--hum)">The two translations</h3><div class="humbox">In <b>${R.both}</b> of the ${R.nk} KJV verses (${p}%), the Telugu also has “<span class="te">${esc(st.qt)}</span>”. <b>${R.konly}</b> verses have it only in the KJV, and <b>${R.tonly}</b> only in the Telugu. Translators choose words differently; use the filters above the verse list to read the differences.</div>`;}
+  if(!st.qk)h+=`<p class="stat">Search a KJV word to see the Hebrew and Greek behind it.</p>`;
+  P.innerHTML=h;P.querySelectorAll("[data-sn]").forEach(d=>d.onclick=()=>{st.sn=st.sn===d.dataset.sn?null:d.dataset.sn;panel();});}
+}
+</script>
+</body>
+</html>
