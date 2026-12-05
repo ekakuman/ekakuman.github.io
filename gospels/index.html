@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Four Gospels Side by Side · నాలుగు సువార్తలు</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Scripture: each Gospel in its own order; links only where the text itself shares a run of words (solid, brown).
+   Human knowledge: verse links chosen by OpenBible readers (dashed, blue), switchable. */
+:root{--bg:#f7f3ec;--card:#fffdf9;--ink:#2a2420;--muted:#6d6259;--line:#e3d9cc;--accent:#7a3e1d;--acc-soft:#ead9c9;--hl:#c2410c;--hum:#2f679e;--hum-soft:#dbe7f3;
+  --g0:#a23b5d;--g1:#c98a2e;--g2:#2f8f73;--g3:#4b67b0}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1715;--card:#24201d;--ink:#efe8df;--muted:#b3a89c;--line:#3a332d;--accent:#e0a37c;--acc-soft:#3b2d24;--hl:#fb923c;--hum:#8dbbe8;--hum-soft:#1f2d3b;
+  --g0:#e07a9a;--g1:#e7b45e;--g2:#5cc3a2;--g3:#8aa4e8}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3","Noto Sans Telugu",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1320px;margin:0 auto;padding:28px 18px 50px}
+a{color:var(--accent)}
+.te{font-family:"Noto Sans Telugu",sans-serif}
+.back{font-size:14px;text-decoration:none;color:var(--muted)}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,4.5vw,38px);margin:8px 0 0;line-height:1.15}
+h1 .te{display:block;font-size:.55em;color:var(--accent);font-weight:600;margin-top:4px}
+.sub{color:var(--muted);margin:8px 0 0;max-width:820px}
+.layers{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin:18px 0 12px}
+@media (max-width:900px){.layers{grid-template-columns:1fr}}
+.lay{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.lay b{display:block;font-size:15px}
+.lay.s{border-left:5px solid var(--accent)}.lay.s b{color:var(--accent)}
+.lay.h{border:1.5px dashed var(--hum);border-left:5px dashed var(--hum);background:var(--hum-soft)}.lay.h b{color:var(--hum)}
+.switch{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font-size:14.5px;user-select:none}
+.switch input{appearance:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);transition:left .15s}
+.switch input:checked{background:var(--hum)}.switch input:checked::after{left:21px}
+.switch input:focus-visible{outline:2px solid var(--hum);outline-offset:2px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 12px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{border:0;border-radius:0;background:transparent}
+.seg button.on{background:var(--accent);color:var(--card)}
+button,input{font:inherit;font-size:14.5px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 11px;min-height:38px}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#find{width:170px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.figcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;position:relative}
+#fig svg{display:block;width:100%;touch-action:pan-y}
+svg text{font-family:"Source Sans 3","Noto Sans Telugu",sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);padding:8px 6px 2px;border-top:1px solid var(--line);margin-top:6px}
+.legend .k{display:inline-flex;align-items:center;gap:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:16px;max-height:calc(100vh - 32px);overflow:auto;position:sticky;top:16px}
+@media (max-width:1020px){.panel{position:static;max-height:none}}
+.panel h2{font-family:Fraunces,Georgia,serif;font-size:22px;margin:0;line-height:1.2}
+.panel h2 .te{display:block;font-size:15px;color:var(--accent);font-weight:600}
+.panel h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 8px;font-weight:600}
+.panel h3 .te{text-transform:none;letter-spacing:0;margin-left:6px}
+.stat{font-size:14px;color:var(--muted);margin:6px 0 0}
+.vt{font-size:14.5px;margin:0 0 8px;padding:8px 10px;border-left:4px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0}
+.vt .r{font-size:13px;font-weight:600;margin-bottom:2px;display:flex;justify-content:space-between;gap:8px}
+.vt .r a{cursor:pointer;text-decoration:none}
+.vt p{margin:0}.vt p+p{margin-top:5px}.vt .tl{font-family:"Noto Sans Telugu",sans-serif;font-size:14px}
+.vt mark{background:var(--acc-soft);color:inherit;border-radius:3px;padding:0 1px}
+.vt.h{border-left:4px dashed var(--hum);background:var(--hum-soft)}
+.n{font-weight:400;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.bars .row{display:grid;grid-template-columns:80px 1fr 90px;gap:8px;align-items:center;font-size:14px;margin:0 0 6px}
+.bars .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bars .bar i{display:block;height:100%}
+.help{font-size:14.5px;padding-left:18px}.help li{margin:0 0 6px}
+footer{color:var(--muted);font-size:13.5px;margin-top:24px;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← Bible Studies · బైబిలు అధ్యయనములు</a>
+<h1>The Four Gospels Side by Side<span class="te">నాలుగు సువార్తలు ప్రక్క ప్రక్కన</span></h1>
+<p class="sub">Each column is one Gospel, every verse in its own order from top to bottom. A band joins two passages where the Gospels use the same run of words. Where bands cross, the Gospels tell things in a different order.</p>
+
+<div class="layers">
+  <div class="lay s"><b>Scripture · లేఖనము</b>Each Gospel in its own order. Bands only where two Gospels share at least seven words in the same sequence (KJV). The text decides, not an editor.</div>
+  <div class="lay h"><b>Human knowledge · మానవ జ్ఞానము</b>Passages readers link as parallels (OpenBible.info), including ones that share no wording, such as many in John.</div>
+  <label class="switch"><input type="checkbox" id="human" checked><span>Show human knowledge<br><span class="te" style="font-size:13px;color:var(--muted)">మానవ జ్ఞానము చూపుము</span></span></label>
+</div>
+
+<div class="toolbar">
+  <span class="seg" id="pairs"><button data-v="all" class="on">All</button><button data-v="0-1">Matthew–Mark</button><button data-v="0-2">Matthew–Luke</button><button data-v="1-2">Mark–Luke</button><button data-v="3">With John</button></span>
+  <input id="find" placeholder="e.g. Mark 4, Luke 15:11" aria-label="Go to a verse">
+  <span class="seg" id="lang" style="margin-left:auto"><button data-v="both" class="on">KJV + తెలుగు</button><button data-v="en">KJV</button><button data-v="te">తెలుగు</button></span>
+</div>
+
+<div class="layout">
+  <div class="figcard"><div id="fig">Loading…</div><div class="legend" id="legend"></div></div>
+  <aside class="panel" id="panel"></aside>
+</div>
+
+<footer>
+Scripture layer: King James Version (public domain), compared word by word: two verses are joined when they share at least seven words in the same order, made of four-word phrases that appear in no more than six Gospel verses (so stock phrases like “and he said unto them” do not count). Shared wording is a fact of the text; it does not by itself mean the same event. Telugu: Bible Society of India's public-domain Telugu Bible (via godlytalias/Bible-Database).<br>
+Human layer: <a href="https://www.openbible.info/labs/cross-references/">OpenBible.info</a> cross references (CC-BY), each verse's strongest reader link into each other Gospel, with at least five votes.
+</footer>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={human:true,pair:"all",lang:"both",sel:null,hover:null};
+let D,TX,G={};
+Promise.all([fetch("gospels.json").then(r=>r.json()),fetch("texts.json").then(r=>r.json())]).then(([d,t])=>{D=d;TX=t;init();})
+ .catch(e=>{$("#fig").textContent="Could not load the data ("+e+")";});
+const GC=i=>css("--g"+i);
+function css(v){return getComputedStyle(document.body).getPropertyValue(v).trim();}
+
+function init(){
+  D.vstart=D.gospels.map(g=>{const a=[0];g.chapters.forEach(n=>a.push(a[a.length-1]+n));return a;});
+  D.linkBy=D.gospels.map(()=>new Map());D.links.forEach(l=>{add(D.linkBy[l[0]],l[1],[l[2],l[3],l[4]]);add(D.linkBy[l[2]],l[3],[l[0],l[1],l[4]]);});
+  D.humBy=D.gospels.map(()=>new Map());D.human.forEach(l=>{add(D.humBy[l[0]],l[1],[l[2],l[3],l[4]]);add(D.humBy[l[2]],l[3],[l[0],l[1],l[4]]);});
+  D.uniq=D.unique.map(u=>new Set(u));
+  seg("#pairs",v=>{st.pair=v;draw();});seg("#lang",v=>{st.lang=v;panel();});
+  $("#human").onchange=e=>{st.human=e.target.checked;draw();panel();};
+  $("#find").addEventListener("keydown",e=>{if(e.key==="Enter")find(e.target.value);});
+  new ResizeObserver(()=>draw()).observe($("#fig"));
+  matchMedia("(prefers-color-scheme:dark)").addEventListener("change",draw);
+  window.addEventListener("hashchange",fromHash);fromHash();draw();panel();
+}
+function add(m,k,v){if(!m.has(k))m.set(k,[]);m.get(k).push(v);}
+function seg(id,fn){document.querySelectorAll(id+" button").forEach(b=>b.onclick=()=>{document.querySelectorAll(id+" button").forEach(x=>x.classList.toggle("on",x===b));fn(b.dataset.v);});}
+const cv=(g,i)=>{const vs=D.vstart[g];let c=0;while(vs[c+1]<=i)c++;return [c+1,i-vs[c]+1];};
+const ref=(g,i,l)=>{const [c,v]=cv(g,i);return `${l==="te"?D.gospels[g].te:D.gospels[g].en} ${c}:${v}`;};
+function pairOn(a,b){const p=st.pair;if(p==="all")return true;if(p==="3")return a===3||b===3;const [x,y]=p.split("-").map(Number);return (a===x&&b===y)||(a===y&&b===x);}
+
+/* ---------- drawing ---------- */
+function draw(){if(!D)return;const W=$("#fig").clientWidth;if(!W)return;
+  const small=W<620,top=46,H=Math.max(560,Math.min(1200,Math.round(W*1.05))),bot=top+H,colW=small?14:20,margin=small?34:70;
+  const xs=[0,1,2,3].map(i=>margin+i*(W-2*margin)/3),maxN=Math.max(...D.gospels.map(g=>g.n)),py=H/maxN;
+  const Y=(g,i)=>top+i*py;G={xs,Y,py,top,colW,small};
+  const C={ink:css("--ink"),mut:css("--muted"),line:css("--line"),acc:css("--accent"),hum:css("--hum"),hl:css("--hl"),card:css("--card")};
+  let s="";const sel=st.sel;
+  // ribbons (Scripture): bands between the two columns, drawn as curves
+  const edge=(g,side)=>xs[g]+(side>0?colW/2:-colW/2);
+  const band=(g1,a0,a1,g2,b0,b1,fill,op)=>{const x1=edge(g1,1),x2=edge(g2,-1),ya0=Y(g1,a0),ya1=Y(g1,a1+1),yb0=Y(g2,b0),yb1=Y(g2,b1+1),m=(x1+x2)/2;
+    const far=g2-g1>1,cy=far?-(g2-g1-1)*0:0;
+    return `<path d="M${x1} ${ya0} C ${m} ${ya0+cy}, ${m} ${yb0+cy}, ${x2} ${yb0} L ${x2} ${yb1} C ${m} ${yb1+cy}, ${m} ${ya1+cy}, ${x1} ${ya1} Z" fill="${fill}" opacity="${op}"/>`;};
+  const selG=sel?sel[0]:-1,selV=sel?sel[1]:-1;
+  D.runs.forEach(([g1,a0,a1,g2,b0,b1,sc])=>{if(!pairOn(g1,g2))return;const hit=sel&&((g1===selG&&selV>=a0&&selV<=a1)||(g2===selG&&selV>=b0&&selV<=b1));
+    const far=g2-g1>1;s+=band(g1,a0,a1,g2,b0,b1,hit?C.hl:GC(g1),hit?.85:(sel?.12:(far?.22:.38)));});
+  // human links
+  if(st.human){D.human.forEach(([g1,v1,g2,v2,w])=>{if(!pairOn(g1,g2))return;const hit=sel&&((g1===selG&&v1===selV)||(g2===selG&&v2===selV));
+    if(sel&&!hit)return;s+=`<line x1="${edge(g1,1)}" y1="${Y(g1,v1+.5)}" x2="${edge(g2,-1)}" y2="${Y(g2,v2+.5)}" stroke="${C.hum}" stroke-width="${hit?2:.7}" stroke-dasharray="${hit?"5 3":"2 3"}" opacity="${hit?.95:.35}"/>`;});}
+  // columns: linked verses darker, verses with no shared wording lighter
+  D.gospels.forEach((g,gi)=>{const x=xs[gi]-colW/2;
+    s+=`<text x="${xs[gi]}" y="18" text-anchor="middle" font-size="${small?13:15}" font-weight="600" fill="${GC(gi)}">${esc(small?g.en.slice(0,4):g.en)}</text><text x="${xs[gi]}" y="34" text-anchor="middle" font-size="11.5" fill="${C.mut}" class="te">${esc(small?"":g.te)}</text>`;
+    s+=`<rect x="${x}" y="${top}" width="${colW}" height="${g.n*py}" fill="${GC(gi)}" opacity=".18" rx="3"/>`;
+    let runStart=-1;for(let i=0;i<=g.n;i++){const lk=i<g.n&&!D.uniq[gi].has(i);if(lk&&runStart<0)runStart=i;if(!lk&&runStart>=0){s+=`<rect x="${x}" y="${Y(gi,runStart)}" width="${colW}" height="${(i-runStart)*py}" fill="${GC(gi)}" opacity=".8"/>`;runStart=-1;}}
+    // chapter ticks
+    const step=small?(gi===3||gi===1?4:5):(g.chapters.length>24?2:1);
+    D.vstart[gi].slice(0,-1).forEach((v,c)=>{s+=`<line x1="${x-3}" y1="${Y(gi,v)}" x2="${x}" y2="${Y(gi,v)}" stroke="${C.mut}"/>`;if((c+1)%step===0||c===0)s+=`<text x="${x-5}" y="${Y(gi,v)+4}" font-size="10" fill="${C.mut}" text-anchor="end">${c+1}</text>`;});
+    s+=`<rect x="${x-6}" y="${top}" width="${colW+12}" height="${g.n*py}" fill="transparent" data-g="${gi}" style="cursor:pointer"/>`;});
+  // selection / hover marks
+  [sel,st.hover].forEach((m,k)=>{if(!m)return;const [g,i]=m;s+=`<rect x="${xs[g]-colW/2-4}" y="${Y(g,i)-1}" width="${colW+8}" height="${Math.max(3,py)+2}" fill="none" stroke="${k?C.ink:C.hl}" stroke-width="${k?1:2}" pointer-events="none"/>`;
+    if(k)s+=`<text x="${xs[g]+(g===3?-colW:colW)}" y="${Y(g,i)+4}" font-size="12" fill="${C.ink}" text-anchor="${g===3?"end":"start"}" stroke="${C.card}" stroke-width="3" paint-order="stroke" pointer-events="none">${esc(ref(g,i))}</text>`;});
+  $("#fig").innerHTML=`<svg viewBox="0 0 ${W} ${bot+12}" height="${bot+12}" role="img" aria-label="Four Gospels with bands where they share wording">${s}</svg>`;
+  const svg=$("#fig svg");
+  const pick=e=>{const t=e.target.closest("[data-g]");if(!t)return null;const g=+t.dataset.g,r=svg.getBoundingClientRect(),y=(e.clientY-r.top)*(svg.viewBox.baseVal.height/r.height);
+    const i=Math.max(0,Math.min(D.gospels[g].n-1,Math.floor((y-top)/py)));return [g,i];};
+  svg.onpointermove=e=>{const p=pick(e);const k=p?p.join():"";if(k!==(st.hover||[]).join()){st.hover=p;clearTimeout(svg._t);svg._t=setTimeout(draw,20);}};
+  svg.onpointerleave=()=>{st.hover=null;draw();};
+  svg.onclick=e=>{const p=pick(e);if(p){st.sel=p;draw();panel();setHash();}};
+  legend();}
+function legend(){$("#legend").innerHTML=`<span class="k"><svg width="24" height="12"><rect width="24" height="12" rx="3" fill="var(--g0)" opacity=".4"/></svg>shared run of words (Scripture)</span>
+  <span class="k"><svg width="10" height="16"><rect width="10" height="16" fill="var(--g0)" opacity=".8"/></svg>verses that share wording</span>
+  <span class="k"><svg width="10" height="16"><rect width="10" height="16" fill="var(--g0)" opacity=".2"/></svg>verses with wording of their own</span>`+
+  (st.human?`<span class="k"><svg width="24" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="var(--hum)" stroke-width="1.5" stroke-dasharray="3 3"/></svg>reader-linked parallel (human)</span>`:"");}
+
+/* ---------- panel ---------- */
+const WORD=/[a-z]+(?:['’][a-z]+)?/g;
+function sharedMarks(a,b){const N=D.n,ta=[...a.toLowerCase().matchAll(WORD)],tb=b.toLowerCase().match(WORD)||[];const gb=new Set();
+  for(let j=0;j+N<=tb.length;j++)gb.add(tb.slice(j,j+N).join(" "));const on=new Set();
+  for(let j=0;j+N<=ta.length;j++){if(gb.has(ta.slice(j,j+N).map(m=>m[0]).join(" ")))for(let k=j;k<j+N;k++)on.add(k);}
+  let out="",last=0;ta.forEach((m,k)=>{if(on.has(k)){const s=m.index,e=s+m[0].length;out+=esc(a.slice(last,s))+`<mark>${esc(a.slice(s,e))}</mark>`;last=e;}});
+  return out+esc(a.slice(last));}
+function vcard(g,i,other,cls,extra){const t=TX[g][i];const k=other?sharedMarks(t[0],other):esc(t[0]);
+  return `<div class="vt ${cls||""}" style="border-left-color:${cls?"":GC(g)}"><div class="r"><a data-go="${g}-${i}" style="color:${GC(g)}">${esc(ref(g,i))}</a><span class="n">${extra||""}</span></div>
+  ${st.lang!=="te"?`<p>${k}</p>`:""}${st.lang!=="en"&&t[1]?`<p class="tl">${esc(t[1])}</p>`:""}</div>`;}
+function panel(){if(!D)return;const P=$("#panel"),sel=st.sel;let h="";
+  if(!sel){const rows=D.gospels.map((g,gi)=>{const sh=g.n-D.unique[gi].length;return `<div class="row"><span style="color:${GC(gi)};font-weight:600">${esc(g.en)}</span><span class="bar"><i style="width:${100*sh/g.n}%;background:${GC(gi)}"></i></span><span class="n">${sh} of ${g.n} verses</span></div>`;}).join("");
+    h=`<h2>How to read this<span class="te">దీనిని ఎలా చదువవలెను</span></h2>
+    <ul class="help"><li>Each column is a Gospel, top to bottom in its own order, with chapter numbers at the side.</li>
+    <li>A <b>band</b> joins two passages that share at least seven words in a row. Where bands cross, one Gospel tells it earlier than another.</li>
+    <li><b>Tap any verse</b> to read it beside the passages that share its words. The shared words are highlighted.</li>
+    <li>Shared wording is what the text shows. Whether two passages tell the <i>same event</i> is a judgment; switch on human knowledge to see readers' parallels.</li></ul>
+    <h3>Verses that share wording with another Gospel<span class="te">ఇతర సువార్తతో ఒకే మాటలు</span></h3><div class="bars">${rows}</div>
+    <p class="stat">John stands mostly on its own: only ${D.gospels[3].n-D.unique[3].length} of its ${D.gospels[3].n} verses share a run of seven words with the other three.</p>`;}
+  else{const [g,i]=sel,t=TX[g][i],par=(D.linkBy[g].get(i)||[]).filter(([g2])=>pairOn(g,g2)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    const hum=(D.humBy[g].get(i)||[]).filter(([g2])=>pairOn(g,g2));
+    h=`<h2>${esc(ref(g,i))}<span class="te">${esc(ref(g,i,"te"))}</span></h2>
+    <div style="margin-top:10px">${vcard(g,i,null)}</div>
+    <h3>Shares wording with<span class="te">ఒకే మాటలు గలవి</span></h3>
+    ${par.length?par.map(([g2,v2,sc])=>vcard(g2,v2,TX[g][i][0],"",`${sc} words in common`)).join(""):`<p class="stat">No run of seven words is shared with ${st.pair==="all"?"another Gospel":"the Gospel shown"}. This wording is ${esc(D.gospels[g].en)}'s own.</p>`}
+    ${st.human?`<h3 style="color:var(--hum)">Readers' parallels (human knowledge)</h3>${hum.length?hum.map(([g2,v2,w])=>vcard(g2,v2,null,"h",`${w} reader votes`)).join(""):`<p class="stat">Readers give no strong link from this verse into another Gospel.</p>`}`:""}
+    <p style="margin-top:12px"><button id="prev">← Previous verse</button> <button id="next">Next verse →</button></p>`;}
+  P.innerHTML=h;
+  P.querySelectorAll("[data-go]").forEach(a=>a.onclick=()=>{st.sel=a.dataset.go.split("-").map(Number);draw();panel();setHash();P.scrollTop=0;});
+  const pv=$("#prev"),nx=$("#next");if(pv)pv.onclick=()=>step(-1);if(nx)nx.onclick=()=>step(1);}
+function step(d){const [g,i]=st.sel;const j=Math.max(0,Math.min(D.gospels[g].n-1,i+d));st.sel=[g,j];draw();panel();setHash();}
+const AL={mt:0,matt:0,matthew:0,mk:1,mar:1,mark:1,lk:2,luk:2,luke:2,jn:3,joh:3,john:3};
+function find(q){const m=q.trim().toLowerCase().match(/^([a-z]+)\.?\s*(\d+)(?::(\d+))?$/);if(!m||AL[m[1]]==null)return;const g=AL[m[1]],c=+m[2],v=m[3]?+m[3]:1;
+  const vs=D.vstart[g];if(c<1||c>=vs.length)return;st.sel=[g,Math.min(vs[c]-1,vs[c-1]+v-1)];draw();panel();setHash();}
+function setHash(){if(!st.sel)return;const [c,v]=cv(...st.sel);const h=`#${D.gospels[st.sel[0]].o}-${c}-${v}`;if(location.hash!==h)history.replaceState(null,"",h);}
+function fromHash(){const m=location.hash.match(/^#(Matt|Mark|Luke|John)-(\d+)-(\d+)$/);if(!m||!D)return;find(`${m[1]} ${m[2]}:${m[3]}`);}
+}
+</script>
+</body>
+</html>
