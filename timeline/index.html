@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timeline of Scripture · లేఖన కాలక్రమము</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Two layers, never mixed. Scripture: years counted only from the Bible's own numbers (solid, brown).
+   Human knowledge: BC/AD dates from historians and Ussher (dashed, blue), switchable. */
+:root{--bg:#f7f3ec;--card:#fffdf9;--ink:#2a2420;--muted:#6d6259;--line:#e3d9cc;--accent:#7a3e1d;--acc-soft:#ead9c9;--hl:#c2410c;--hum:#2f679e;--hum-soft:#dbe7f3}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1715;--card:#24201d;--ink:#efe8df;--muted:#b3a89c;--line:#3a332d;--accent:#e0a37c;--acc-soft:#3b2d24;--hl:#fb923c;--hum:#8dbbe8;--hum-soft:#1f2d3b}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3","Noto Sans Telugu",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1320px;margin:0 auto;padding:28px 18px 50px}
+a{color:var(--accent)}
+.te{font-family:"Noto Sans Telugu",sans-serif}
+.back{font-size:14px;text-decoration:none;color:var(--muted)}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,4.5vw,38px);margin:8px 0 0;line-height:1.15}
+h1 .te{display:block;font-size:.55em;color:var(--accent);font-weight:600;margin-top:4px}
+.sub{color:var(--muted);margin:8px 0 0;max-width:820px}
+.layers{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin:18px 0 12px}
+@media (max-width:900px){.layers{grid-template-columns:1fr}}
+.lay{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.lay b{display:block;font-size:15px}
+.lay.s{border-left:5px solid var(--accent)}.lay.s b{color:var(--accent)}
+.lay.h{border:1.5px dashed var(--hum);border-left:5px dashed var(--hum);background:var(--hum-soft)}.lay.h b{color:var(--hum)}
+.switch{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font-size:14.5px;user-select:none}
+.switch input{appearance:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);transition:left .15s}
+.switch input:checked{background:var(--hum)}.switch input:checked::after{left:21px}
+.switch input:focus-visible{outline:2px solid var(--hum);outline-offset:2px}
+.readings{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+@media (max-width:760px){.readings{grid-template-columns:1fr}}
+.rd{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:10px 14px}
+.rd .q{font-weight:600;font-size:15px}.rd .q .te{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.rd .why{font-size:13.5px;color:var(--muted);margin-top:6px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card);margin-top:6px}
+.seg button{border:0;border-radius:0;background:transparent}
+.seg button.on{background:var(--accent);color:var(--card)}
+button,select{font:inherit;font-size:14.5px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 11px;cursor:pointer;min-height:38px}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 10px}
+.toolbar .era.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.toolbar .lbl{font-size:14px;color:var(--muted);margin-right:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+@media (max-width:1020px){.layout{grid-template-columns:1fr}}
+.figcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 4px;position:relative}
+#readout{font-size:13.5px;color:var(--muted);padding:2px 6px 6px;min-height:26px}
+#readout b{color:var(--ink)}
+#fig{position:relative;width:100%}
+#fig svg{display:block;width:100%;touch-action:pan-y}
+svg text{font-family:"Source Sans 3","Noto Sans Telugu",sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);padding:6px 6px 4px;border-top:1px solid var(--line)}
+.legend .k{display:inline-flex;align-items:center;gap:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:14px;padding:16px;max-height:calc(100vh - 32px);overflow:auto;position:sticky;top:16px}
+@media (max-width:1020px){.panel{position:static;max-height:none}}
+.panel h2{font-family:Fraunces,Georgia,serif;font-size:22px;margin:0;line-height:1.2}
+.panel h2 .te{display:block;font-size:15px;color:var(--accent);font-weight:600}
+.panel h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 8px;font-weight:600}
+.stat{font-size:14px;color:var(--muted);margin:6px 0 0}
+.calc{font-size:14.5px;margin:8px 0 0;padding:8px 10px;background:var(--acc-soft);border-radius:8px}
+.vt{font-size:14.5px;margin:0 0 8px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0}
+.vt .r{font-size:12.5px;color:var(--accent);font-weight:600;margin-bottom:2px}
+.vt p{margin:0}.vt p+p{margin-top:5px}.vt .tl{font-family:"Noto Sans Telugu",sans-serif;font-size:14px}
+.vt mark{background:transparent;color:var(--accent);font-weight:600}
+.humbox{border:1.5px dashed var(--hum);background:var(--hum-soft);border-radius:9px;padding:8px 10px;font-size:14px;margin-top:10px}
+.humbox .h{color:var(--hum);font-weight:600}
+.humbox ul{margin:4px 0 0;padding-left:18px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:0 7px;border-radius:9px;border:1.5px solid var(--hum);color:var(--hum);margin-right:4px;white-space:nowrap}
+.chip.firm{background:var(--hum);color:var(--card)}.chip.debated{border-style:dashed}
+.help{font-size:14.5px;padding-left:18px}.help li{margin:0 0 6px}
+footer{color:var(--muted);font-size:13.5px;margin-top:24px;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← Bible Studies · బైబిలు అధ్యయనములు</a>
+<h1>Timeline of Scripture<span class="te">లేఖన కాలక్రమము</span></h1>
+<p class="sub">The top band counts years using only numbers the Bible itself gives: ages, lifespans, reigns and stated intervals, each tied to its verse. Where the text gives no number, the count stops. The dates in BC and AD come from historians, and are shown separately.</p>
+
+<div class="layers">
+  <div class="lay s"><b>Scripture · లేఖనము</b>Years from creation, counted only from the text: “Adam lived an hundred and thirty years”. Every number has its verse.</div>
+  <div class="lay h"><b>Human knowledge · మానవ జ్ఞానము</b>BC and AD dates. Ussher's 1650 chronology, and modern dates tied to records outside the Bible, marked by how sure they are.</div>
+  <label class="switch"><input type="checkbox" id="human" checked><span>Show human knowledge<br><span class="te" style="font-size:13px;color:var(--muted)">మానవ జ్ఞానము చూపుము</span></span></label>
+</div>
+
+<div class="readings" id="readings"></div>
+
+<div class="toolbar" id="eras"><span class="lbl">Show:</span></div>
+
+<div class="layout">
+  <div class="figcard">
+    <div id="readout"></div>
+    <div id="fig"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <aside class="panel" id="panel"></aside>
+</div>
+
+<footer>
+Scripture layer: King James Version (public domain) and the Bible Society of India's public-domain Telugu Bible (via godlytalias/Bible-Database). Every number on the top band is checked against the wording of its KJV verse when the data is built.<br>
+Human layer: Ussher's <i>Annals of the World</i> (1650), as printed in the margins of older English Bibles; E. R. Thiele, <i>The Mysterious Numbers of the Hebrew Kings</i>; the Kurkh Monolith and Black Obelisk of Shalmaneser III; the Babylonian (Nebuchadnezzar) and Nabonidus Chronicles; the Delphi (Gallio) inscription. Ranges and “debated” marks follow the scholarly literature.
+</footer>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st={human:true,terah:70,sojourn:290,era:"all",sel:null,hover:null};
+let T,G={};
+fetch("timeline.json").then(r=>r.json()).then(d=>{T=d;init();}).catch(e=>{$("#fig").textContent="Could not load timeline.json ("+e+")";});
+
+/* ---------- the count: Scripture only ---------- */
+function bases(r){const B=T.fixed.terah+r.terah,E=B+r.sojourn+430,S=E+479-3;return {A:0,B,E,S};}
+const cur=()=>bases(st);
+function allB(){const out=[];[70,130].forEach(t=>[T.fixed.entry_b,75].forEach(s=>out.push(bases({terah:t,sojourn:s}))));return out;}
+const at=(base,off,b)=>(b||cur())[base]+off;
+const yr=y=>Number.isInteger(y)?String(y):(Math.floor(y)+"½");
+function alive(y){const b=cur();return T.people.filter(p=>{const s=at(p.base,p.born,b);return y>=s&&y<s+p.life;});}
+function reignAt(y){const S=cur().S;return T.reigns.find(r=>y>=S+r.start&&y<S+r.start+r.years);}
+
+/* ---------- eras ---------- */
+const ERAS=[["all","Whole span"],["pre","Creation to the flood"],["post","Flood to Abram"],["pat","Abram to Egypt"],["exo","Exodus to Solomon"],["kin","Kings of Judah"],["nt","New Testament"]];
+function eraRange(){const b=cur(),F=T.fixed.flood,end=b.S+T.fixed.fall_s+80;
+  return {all:[[-40,end],[-4100,90]],pre:[[-30,F+70],[-4100,-2250]],post:[[F-140,b.B+230],[-2450,-1800]],pat:[[b.B-40,b.E+40],[-2250,-1400]],
+    exo:[[b.E-130,b.S+70],[-1700,-900]],kin:[[b.S-90,end],[-1100,-500]],nt:[null,[-12,60]]}[st.era];}
+
+/* ---------- init ---------- */
+function init(){
+  const R=$("#readings");
+  R.innerHTML=T.readings.map(r=>`<div class="rd"><div class="q">${esc(r.en)}<span class="te">${esc(r.te)}</span></div>
+    <div class="seg" data-r="${r.id}">${r.opts.map(o=>`<button data-v="${o.v}">${esc(o.en)}</button>`).join("")}</div><div class="why" id="why-${r.id}"></div></div>`).join("");
+  R.querySelectorAll(".seg").forEach(sg=>sg.querySelectorAll("button").forEach(b=>b.onclick=()=>{st[sg.dataset.r]=+b.dataset.v;draw();panel();syncR();}));
+  const E=$("#eras");ERAS.forEach(([id,en])=>{const b=document.createElement("button");b.className="era";b.dataset.e=id;b.textContent=en;b.onclick=()=>{st.era=id;draw();syncR();};E.appendChild(b);});
+  $("#human").onchange=e=>{st.human=e.target.checked;draw();panel();};
+  new ResizeObserver(()=>draw()).observe($("#fig"));
+  matchMedia("(prefers-color-scheme:dark)").addEventListener("change",draw);
+  syncR();draw();panel();
+}
+function syncR(){
+  T.readings.forEach(r=>{const v=st[r.id];document.querySelectorAll(`.seg[data-r="${r.id}"] button`).forEach(b=>b.classList.toggle("on",+b.dataset.v===v));
+    const o=r.opts.find(o=>o.v===v);$("#why-"+r.id).innerHTML=esc(o.why)+" "+o.cites.map(c=>`<a href="#" data-v="${c[0]}">${esc(T.verses[c[0]][2])}</a>`).join(", ");});
+  document.querySelectorAll("#readings [data-v]").forEach(a=>a.onclick=e=>{e.preventDefault();st.sel={kind:"verse",o:a.dataset.v};panel();});
+  document.querySelectorAll(".era").forEach(b=>b.classList.toggle("on",b.dataset.e===st.era));
+}
+function css(v){return getComputedStyle(document.body).getPropertyValue(v).trim();}
+
+/* ---------- drawing ---------- */
+function draw(){if(!T)return;const W=$("#fig").clientWidth;if(!W)return;
+  const C={acc:css("--accent"),soft:css("--acc-soft"),ink:css("--ink"),mut:css("--muted"),line:css("--line"),hum:css("--hum"),hs:css("--hum-soft"),card:css("--card"),hl:css("--hl")};
+  const small=W<620,rh=small?17:19,pad=small?8:14,er=eraRange();
+  let svg="",y=0;
+  if(st.era==="nt"){[svg,y]=drawNT(W,C,small);}
+  else{
+    const [s0,s1]=er[0],X=v=>pad+(v-s0)/(s1-s0)*(W-2*pad);G={X,s0,s1,pad,W};
+    const b=cur(),bs=allB();
+    // axis
+    y=22;svg+=`<text x="${pad}" y="13" font-size="12" fill="${C.acc}" font-weight="600">Scripture: years from creation, counted from the text</text>`;
+    const step=niceStep((s1-s0)/(small?5:9));
+    for(let t=Math.ceil(s0/step)*step;t<=s1;t+=step){const x=X(t);svg+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+4}" stroke="${C.mut}"/><text x="${x}" y="${y+16}" font-size="11" fill="${C.mut}" text-anchor="middle">${t}</text>`;}
+    y+=24;const gridTop=y;
+    // events band (two label levels)
+    const evs=T.events.map(e=>({e,x:X(at(e.base,e.at,b)),xs:bs.map(B=>X(at(e.base,e.at,B)))})).filter(o=>o.x>=pad-1&&o.x<=W-pad+1);
+    const evH=52;let lvl=[-1e9,-1e9,-1e9];
+    evs.forEach(o=>{const w=o.e.en.length*(small?5.8:6.4);o.lx=Math.min(Math.max(o.x,pad+w/2),W-pad-w/2);let L=lvl.findIndex(r=>o.lx-w/2>r+6);o.L=L;if(L>=0)lvl[L]=o.lx+w/2;});
+    evs.forEach(o=>{const mn=Math.min(...o.xs),mx=Math.max(...o.xs),sel=st.sel&&st.sel.kind==="event"&&st.sel.id===o.e.id;
+      if(mx-mn>2)svg+=`<line x1="${mn}" y1="${y+evH-4}" x2="${mx}" y2="${y+evH-4}" stroke="${C.acc}" stroke-width="5" opacity=".18" stroke-linecap="round"><title>Range across the two readings</title></line>`;
+      const L=o.L<0?2:o.L;
+      svg+=`<g data-ev="${o.e.id}" style="cursor:pointer">${o.L>=0||sel?`<text x="${o.lx}" y="${y+12+L*14}" font-size="${small?11:12}" text-anchor="middle" fill="${sel?C.hl:C.acc}" font-weight="600" stroke="${C.card}" stroke-width="3" paint-order="stroke">${esc(o.e.en)}</text>`:""}
+      <line x1="${o.x}" y1="${y+16+L*14}" x2="${o.x}" y2="EVLB" stroke="${sel?C.hl:C.acc}" stroke-width="${sel?2:1.2}" opacity=".55"/><title>${esc(o.e.en)}</title></g>`;});
+    y+=evH;
+    // people rows
+    const rows=T.people.map(p=>({p,s:at(p.base,p.born,b)})).map(o=>({...o,e:o.s+o.p.life})).filter(o=>o.e>s0&&o.s<s1).sort((a,b)=>a.s-b.s);
+    rows.forEach(o=>{const x1=Math.max(pad,X(o.s)),x2=Math.min(W-pad,X(o.e)),sel=st.sel&&st.sel.kind==="person"&&st.sel.id===o.p.id,hov=st.hover!=null&&st.hover>=o.s&&st.hover<o.e;
+      const lab=o.p.en+(small?"":` (${o.p.life})`),tw=lab.length*6.4,inside=x2-x1>tw+8,leftOut=!inside&&x2+5+tw>W-pad&&x1-5-tw>pad;
+      svg+=`<g data-p="${o.p.id}" style="cursor:pointer"><rect x="${x1}" y="${y+2}" width="${Math.max(2,x2-x1)}" height="${rh-4}" rx="4" fill="${sel?C.hl:C.acc}" opacity="${hov||sel?.95:.72}"/>
+      <text x="${inside?x1+6:leftOut?x1-5:x2+5}" ${leftOut?'text-anchor="end"':""} y="${y+rh/2+4}" font-size="${small?11.5:12.5}" fill="${inside?C.card:C.ink}" ${inside?"":`stroke="${C.card}" stroke-width="3" paint-order="stroke"`}>${esc(lab)}</text></g>`;y+=rh;});
+    // reigns row
+    const S=b.S;const rv=T.reigns.filter(r=>S+r.start+r.years>s0&&S+r.start<s1);
+    if(rv.length){y+=4;svg+=`<text x="${pad}" y="${y+11}" font-size="11.5" fill="${C.mut}">Kings of Judah, reigns end to end (the text does not say which overlapped)</text>`;y+=16;
+      rv.forEach((r,i)=>{const x1=Math.max(pad,X(S+r.start)),x2=Math.min(W-pad,X(S+r.start+r.years)),sel=st.sel&&st.sel.kind==="reign"&&st.sel.id===r.en;
+        svg+=`<g data-r="${esc(r.en)}" style="cursor:pointer"><rect x="${x1}" y="${y}" width="${Math.max(1.5,x2-x1-1)}" height="${rh}" fill="${sel?C.hl:C.acc}" opacity="${T.reigns.indexOf(r)%2?.5:.8}"/>${x2-x1>r.en.length*6+6?`<text x="${x1+4}" y="${y+rh/2+4}" font-size="11.5" fill="${C.card}">${esc(r.en)}</text>`:""}<title>${esc(r.en)}: ${r.years>=1?r.years+" years":"3 months"}</title></g>`;});
+      y+=rh;}
+    // end-of-count marker
+    const endX=X(at("S",T.fixed.fall_s+70,b));if(endX<=W-pad+1&&endX>=pad){svg+=`<text x="${W-pad}" y="${y+16}" font-size="11.5" fill="${C.mut}" font-style="italic" text-anchor="end">The count ends with Cyrus. ${esc(T.gaps[0].en)}</text>`;}
+    y+=26;
+    // hover cursor
+    if(st.hover!=null){const hx=X(st.hover);svg+=`<line x1="${hx}" y1="${gridTop}" x2="${hx}" y2="${y-20}" stroke="${C.hl}" stroke-width="1" stroke-dasharray="3 3"/>`;}
+    const scriptBottom=y;G.sb=y-22;
+    // ---------- human panel
+    if(st.human){const [h0,h1]=er[1],XH=v=>pad+(v-h0)/(h1-h0)*(W-2*pad);
+      y+=14;const hTop=y;
+      svg+=`<rect x="0" y="${y-8}" width="${W}" height="9999" fill="${C.hs}" opacity=".55"/>`;
+      svg+=`<text x="${pad}" y="${y+6}" font-size="12" fill="${C.hum}" font-weight="600">Human knowledge: BC / AD dates</text>`;y+=14;
+      const hs=niceStep((h1-h0)/(small?5:9));
+      for(let t=Math.ceil(h0/hs)*hs;t<=h1;t+=hs){const x=XH(t);svg+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+4}" stroke="${C.hum}"/><text x="${x}" y="${y+16}" font-size="11" fill="${C.hum}" text-anchor="middle">${bcad(t)}</text>`;}
+      y+=46;const rowU=y,rowM=y+34,rowA=y+68;
+      svg+=`<text x="${pad}" y="${rowU-6}" font-size="11.5" fill="${C.hum}">Ussher (1650)</text><text x="${pad}" y="${rowM-6}" font-size="11.5" fill="${C.hum}">Modern dates</text><text x="${pad}" y="${rowA-6}" font-size="11.5" fill="${C.hum}">Records outside the Bible</text>`;
+      const inH=v=>v>=h0&&v<=h1;
+      // connectors from the Scripture event to each human date
+      T.human.forEach(h=>{const e=T.events.find(e=>e.id===h.ev),sx=X(at(e.base,e.at,b));const inS=sx>=pad&&sx<=W-pad;
+        const pts=[];if(h.ussher!=null&&inH(h.ussher))pts.push([XH(h.ussher),rowU,"u",h.ussher]);(h.modern||[]).forEach(m=>{if(inH(m.y))pts.push([XH(m.y2?(m.y+m.y2)/2:m.y),rowM,m.kind,m]);});
+        pts.forEach(([hx,hy])=>{if(inS)svg+=`<path d="M${sx} ${scriptBottom-20} C ${sx} ${hTop+10}, ${hx} ${hTop}, ${hx} ${hy-12}" fill="none" stroke="${C.hum}" stroke-width="1.2" stroke-dasharray="4 4" opacity=".7"/>`;});
+        pts.forEach(([hx,hy,k,m])=>{svg+=mark(hx,hy,k==="u"?"ussher":k,C,`${e.en}: ${k==="u"?"Ussher "+bcad(m):m.en}`,m&&m.y2?XH(m.y2)-XH(m.y):0,h.ev);
+          svg+=hlab(hx,hy,k==="u"?String(-m):(m.y2?`${-m.y}–${-m.y2}`:String(-m.y)),C);});});
+      let alt=0;T.anchors.forEach(a=>{if(!inH(a.y))return;const x=XH(a.y2?(a.y+a.y2)/2:a.y);svg+=mark(x,rowA,a.kind,C,a.en,a.y2?XH(a.y2)-XH(a.y):0,null);
+        svg+=hlab(x,rowA+(alt++%2?18:0),a.en.split(":")[1]?a.en.split(":")[0].replace(" BC","").replace(" (2 Adar)",""):"",C);
+        if(a.link&&a.link.king){const r=T.reigns.find(r=>r.en===a.link.king),sx=X(b.S+r.start+(a.link.king==="Zedekiah"?0:0));if(sx>=pad&&sx<=W-pad)svg+=`<path d="M${sx} ${scriptBottom-20} C ${sx} ${hTop+10}, ${x} ${hTop}, ${x} ${rowA-12}" fill="none" stroke="${C.hum}" stroke-width="1.2" stroke-dasharray="2 4" opacity=".7"/>`;}});
+      y=rowA+52;
+      const note=small?["Dashed lines join a moment in the text","to the dates given for it. Their slant is the disagreement."]:["Dashed lines join a moment in the text to the dates given for it. Their slant is the disagreement."];
+      note.forEach(t=>{svg+=`<text x="${pad}" y="${y}" font-size="11.5" fill="${C.hum}" font-style="italic">${t}</text>`;y+=15;});}
+    y+=6;
+  }
+  const H=y;
+  $("#fig").innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Timeline">${svg.replace(/y2="EVLB"/g,`y2="${G.sb||H}"`).replace(/height="9999"/g,`height="${H}"`)}</svg>`;
+  bind();legend(C);readout();
+}
+function drawNT(W,C,small){let s="",y=24;
+  s+=`<text x="14" y="14" font-size="12" fill="${C.acc}" font-weight="600">Scripture: the New Testament gives ages and rulers, not a count from creation</text>`;
+  const n=T.nt.length,gap=(W-28)/n;
+  T.nt.forEach((e,i)=>{const x=14+gap*(i+.5),sel=st.sel&&st.sel.kind==="nt"&&st.sel.id===e.id;
+    s+=`<g data-nt="${e.id}" style="cursor:pointer"><circle cx="${x}" cy="${y+18}" r="${sel?11:9}" fill="${sel?C.hl:C.card}" stroke="${C.acc}" stroke-width="2.5"/>
+    <foreignObject x="${x-gap/2+4}" y="${y+34}" width="${gap-8}" height="70"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:${small?11.5:13}px;text-align:center;color:${C.ink};line-height:1.25">${esc(e.en)}</div></foreignObject></g>`;});
+  if(n>1)s+=`<line x1="${14+gap*.5+10}" y1="${y+18}" x2="${14+gap*(n-.5)-10}" y2="${y+18}" stroke="${C.acc}" stroke-width="2" opacity=".5"/>`;
+  y+=112;
+  if(st.human){const [h0,h1]=eraRange()[1],pad=14,XH=v=>pad+(v-h0)/(h1-h0)*(W-2*pad);
+    s+=`<rect x="0" y="${y-6}" width="${W}" height="9999" fill="${C.hs}" opacity=".55"/><text x="${pad}" y="${y+8}" font-size="12" fill="${C.hum}" font-weight="600">Human knowledge: BC / AD dates</text>`;y+=16;
+    for(let t=-10;t<=60;t+=10){const x=XH(t);s+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+4}" stroke="${C.hum}"/><text x="${x}" y="${y+16}" font-size="11" fill="${C.hum}" text-anchor="middle">${bcad(t)}</text>`;}
+    y+=40;let lv=0;const gap=(W-28)/T.nt.length;
+    T.anchors.filter(a=>a.y>=h0&&a.y<=h1).forEach(a=>{const x=XH(a.y2?(a.y+a.y2)/2:a.y),yy=y+lv*26;s+=mark(x,yy,a.kind,C,a.en,a.y2?XH(a.y2)-XH(a.y):0,null);
+      s+=hlab(x,yy,a.en.split(":")[0],C);
+      if(a.link&&a.link.nt){const i=T.nt.findIndex(n=>n.id===a.link.nt),nx=14+gap*(i+.5);s+=`<path d="M${nx} 52 C ${nx} ${y-30}, ${x} ${y-40}, ${x} ${yy-10}" fill="none" stroke="${C.hum}" stroke-width="1.2" stroke-dasharray="4 4" opacity=".7"/>`;}
+      lv=(lv+1)%3;});
+    y+=26*3+24;}
+  return [s,y];}
+function mark(x,y,kind,C,title,w,ev){const t=`<title>${esc(title)}</title>`;
+  if(w>2)return `<g ${ev?`data-ev="${ev}" style="cursor:pointer"`:""}><rect x="${x-w/2}" y="${y-6}" width="${w}" height="12" rx="6" fill="${kind==="firm"?C.hum:C.hs}" stroke="${C.hum}" stroke-width="1.5" ${kind==="debated"?'stroke-dasharray="3 3"':""}/>${t}</g>`;
+  if(kind==="ussher")return `<g ${ev?`data-ev="${ev}" style="cursor:pointer"`:""}><rect x="${x-5}" y="${y-5}" width="10" height="10" transform="rotate(45 ${x} ${y})" fill="${C.card}" stroke="${C.hum}" stroke-width="1.8"/>${t}</g>`;
+  return `<g ${ev?`data-ev="${ev}" style="cursor:pointer"`:""}><circle cx="${x}" cy="${y}" r="6" fill="${kind==="firm"?C.hum:kind==="derived"?C.hum:C.card}" fill-opacity="${kind==="derived"?.5:1}" stroke="${C.hum}" stroke-width="2" ${kind==="debated"?'stroke-dasharray="3 3"':""}/>${t}</g>`;}
+function hlab(x,y,t,C){return t?`<text x="${x}" y="${y+19}" font-size="10.5" fill="${C.hum}" text-anchor="middle" stroke="${C.hs}" stroke-width="3" paint-order="stroke">${esc(t)}</text>`:"";}
+function bcad(t){return t<0?(-t)+" BC":t===0?"0":"AD "+t;}
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p;}
+function legend(C){$("#legend").innerHTML=`<span class="k"><svg width="22" height="10"><rect width="22" height="10" rx="4" fill="var(--accent)" opacity=".75"/></svg>a life, from the ages the text gives</span>
+  <span class="k"><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="var(--accent)" stroke-width="5" opacity=".2" stroke-linecap="round"/></svg>how far a moment moves between the two readings</span>`+
+  (st.human?`<span class="k"><svg width="14" height="14"><rect x="3" y="3" width="8" height="8" transform="rotate(45 7 7)" fill="var(--card)" stroke="var(--hum)" stroke-width="1.8"/></svg>Ussher</span>
+  <span class="k"><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--hum)"/></svg>firm, from outside records</span>
+  <span class="k"><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--hum)" fill-opacity=".5" stroke="var(--hum)" stroke-width="1.5"/></svg>worked out from the text plus an anchor</span>
+  <span class="k"><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="var(--card)" stroke="var(--hum)" stroke-width="1.5" stroke-dasharray="3 3"/></svg>debated</span>`:"");}
+function bind(){const svg=$("#fig svg");if(!svg)return;
+  svg.querySelectorAll("[data-p]").forEach(g=>g.onclick=e=>{e.stopPropagation();st.sel={kind:"person",id:g.dataset.p};draw();panel();});
+  svg.querySelectorAll("[data-ev]").forEach(g=>g.onclick=e=>{e.stopPropagation();st.sel={kind:"event",id:g.dataset.ev};draw();panel();});
+  svg.querySelectorAll("[data-r]").forEach(g=>g.onclick=e=>{e.stopPropagation();st.sel={kind:"reign",id:g.dataset.r};draw();panel();});
+  svg.querySelectorAll("[data-nt]").forEach(g=>g.onclick=e=>{e.stopPropagation();st.sel={kind:"nt",id:g.dataset.nt};draw();panel();});
+  if(st.era==="nt")return;
+  svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*(G.W/r.width);const v=Math.round(G.s0+(x-G.pad)/(G.W-2*G.pad)*(G.s1-G.s0));
+    if(v!==st.hover&&v>=G.s0&&v<=G.s1){st.hover=v;clearTimeout(svg._t);svg._t=setTimeout(draw,16);}};
+  svg.onpointerleave=()=>{st.hover=null;draw();};}
+function readout(){const R=$("#readout");if(st.era==="nt"){R.innerHTML="";return;}
+  if(st.hover==null){R.innerHTML=`Move across the chart to see <b>who was alive</b> in any year of the count.`;return;}
+  const a=alive(st.hover),k=reignAt(st.hover);
+  R.innerHTML=`Year <b>${st.hover}</b> of the count: ${a.length?"alive: <b>"+a.map(p=>esc(p.en.split(" (")[0])).join(", ")+"</b>":"no one the text gives a lifespan for"}${k?` · reigning in Judah: <b>${esc(k.en)}</b>`:""}`;}
+
+/* ---------- panel ---------- */
+function verse(o,hl){const v=T.verses[o];if(!v)return"";let k=esc(v[0]);if(hl){const i=v[0].toLowerCase().indexOf(hl.toLowerCase().replace(/'/g,"’"));if(i>=0)k=esc(v[0].slice(0,i))+"<mark>"+esc(v[0].slice(i,i+hl.length))+"</mark>"+esc(v[0].slice(i+hl.length));}
+  return `<div class="vt"><div class="r">${esc(v[2])} · <span class="te">${esc(v[3])}</span></div><p>${k}</p>${v[1]?`<p class="tl">${esc(v[1])}</p>`:""}</div>`;}
+function humFor(ev){if(!st.human)return"";const h=T.human.find(h=>h.ev===ev);if(!h)return `<div class="humbox"><span class="h">Human knowledge:</span> historians give no date for this.</div>`;
+  const li=[];if(h.ussher!=null)li.push(`<li><span class="chip">Ussher</span>${bcad(h.ussher)}</li>`);(h.modern||[]).forEach(m=>li.push(`<li><span class="chip ${m.kind}">${m.kind}</span>${esc(m.en)}</li>`));
+  if(!h.modern)li.push(`<li>No modern historical date: nothing outside the Bible fixes this event.</li>`);
+  return `<div class="humbox"><span class="h">Human knowledge</span><ul>${li.join("")}</ul></div>`;}
+function baseWords(base){return {A:"creation",B:"Abram's birth",E:"the Exodus",S:"Solomon's first year"}[base];}
+function panel(){if(!T)return;const P=$("#panel"),b=cur(),s=st.sel;let h="";
+  if(!s){h=`<h2>How to read this<span class="te">దీనిని ఎలా చదువవలెను</span></h2>
+   <ul class="help"><li>The <b>top band</b> counts years from creation, using only numbers the text gives. Tap any bar or event to see its verses and the arithmetic.</li>
+   <li>Two places in the text can be read two ways. Choose a reading above; everything after it moves. The pale bar under each event shows how far.</li>
+   <li>Move across the chart to see <b>who was alive</b> in a given year: Shem outlives Abram's father in every reading.</li>
+   <li>The count stops at Cyrus. The text gives no count of years from there to Christ.</li>
+   <li>Switch on <b>human knowledge</b> for BC dates. Dashed lines join each moment to the dates given for it.</li></ul>
+   <div class="calc">With these readings: Abram born in year <b>${b.B}</b>, the Exodus in <b>${b.E}</b>, the temple begun in <b>${b.S+3}</b>, Jerusalem falls in <b>${yr(b.S+T.fixed.fall_s)}</b>.</div>`;}
+  else if(s.kind==="person"){const p=T.people.find(p=>p.id===s.id),st0=at(p.base,p.born,b);
+    h=`<h2>${esc(p.en)}<span class="te">${esc(p.te)}</span></h2><p class="stat">${esc(p.group)}</p>
+    <div class="calc">Born in year <b>${yr(st0)}</b>, lived <b>${p.life}</b> years, to year <b>${yr(st0+p.life)}</b>.<br><span style="font-size:13.5px">Counted from ${baseWords(p.base)}${p.base!=="A"?` (year ${b[p.base]} with the readings chosen)`:""}${p.born?`, ${p.born>0?"+":""}${p.born} years`:""}. ${esc(p.note)}</span></div>
+    <h3>The verses</h3>${p.cites.map(c=>verse(c[0],c[1])).join("")}
+    <h3>Alive at the same time</h3><p class="stat">${esc(T.people.filter(q=>q!==p&&at(q.base,q.born,b)<st0+p.life&&at(q.base,q.born,b)+q.life>st0).map(q=>q.en).join(", ")||"no one else with a stated lifespan")}</p>`;}
+  else if(s.kind==="event"){const e=T.events.find(e=>e.id===s.id),v=at(e.base,e.at,b),vs=allB().map(B=>at(e.base,e.at,B));
+    const mn=Math.min(...vs),mx=Math.max(...vs);
+    h=`<h2>${esc(e.en)}<span class="te">${esc(e.te)}</span></h2>
+    <div class="calc">Year <b>${yr(v)}</b> of the count with these readings.${mx>mn?` Across both readings: year ${yr(mn)} to ${yr(mx)}.`:" The same in every reading."}<br><span style="font-size:13.5px">${esc(e.note)}</span></div>
+    <h3>The verses</h3>${e.cites.map(c=>verse(c[0],c[1])).join("")}${humFor(e.id)}`;}
+  else if(s.kind==="reign"){const r=T.reigns.find(r=>r.en===s.id);
+    h=`<h2>${esc(r.en)}<span class="te">${esc(r.te)}</span></h2><div class="calc">Reigned <b>${r.years>=1?r.years+" years":"three months"}</b>. Placed after the kings before him, years ${yr(b.S+r.start)}–${yr(b.S+r.start+r.years)} of the count.<br><span style="font-size:13.5px">The text gives each reign's length. Placing them end to end is the simplest count; the cross-dating with Israel's kings in Kings and Chronicles shows some of them overlapped.</span></div>
+    <h3>The verse</h3>${r.cites.map(c=>verse(c[0],c[1])).join("")}
+    ${st.human?(()=>{const a=T.anchors.find(a=>a.link&&a.link.king===r.en);return a?`<div class="humbox"><span class="h">Human knowledge</span><ul><li><span class="chip ${a.kind}">${a.kind}</span>${esc(a.en)}${a.link.note?". "+esc(a.link.note)+".":""}</li></ul></div>`:"";})():""}`;}
+  else if(s.kind==="nt"){const n=T.nt.find(n=>n.id===s.id),a=T.anchors.find(a=>a.link&&a.link.nt===n.id);
+    h=`<h2>${esc(n.en)}<span class="te">${esc(n.te)}</span></h2><h3>The verse</h3>${n.cites.map(c=>verse(c[0],c[1])).join("")}
+    ${st.human?(a?`<div class="humbox"><span class="h">Human knowledge</span><ul><li><span class="chip ${a.kind}">${a.kind}</span>${esc(a.en)}</li></ul></div>`:`<div class="humbox"><span class="h">Human knowledge:</span> no outside date is tied to this verse.</div>`):""}`;}
+  else if(s.kind==="verse"){h=`<h2>${esc(T.verses[s.o][2])}<span class="te">${esc(T.verses[s.o][3])}</span></h2>${verse(s.o)}`;}
+  P.innerHTML=h+(s?`<p style="margin-top:14px"><button id="clear">Back to the overview</button></p>`:"");
+  const c=$("#clear");if(c)c.onclick=()=>{st.sel=null;draw();panel();};}
+}
+</script>
+</body>
+</html>
