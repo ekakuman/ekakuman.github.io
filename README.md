@@ -5,7 +5,7 @@ Bible studies (English + Telugu). Each study lives in its own folder and is list
 - `divineblueprint/` · `in-him/` · `thekingdomofgod/` · `kingdom-in-jesus-words/` · `genesis-jubilees-enoch/` · `ascending-and-descending/` · `babel-to-ai/` · `god-speaks/` (God's direct conversations with people; conversation data and KJV/Telugu verse text are built into `god-speaks/index.html`, summary image `god-speaks/summary.png`)
 - `fullness-of-time/` · `shadow-and-substance/` · `kings-prophets-priests/` · `genealogies-to-christ/` · `life-of-isaac/` · `firstborn/` · `road-to-emmaus/`
 - `church-in-scripture/` · `churchtraditions/` · `family-yeilding/` · `things-above/` · `agape-love/` · `parenting-in-genesis/`
-- `angelsinscriptures/` · `camp-of-angels/` · `body-soul-spirit/`
+- `angelsinscriptures/` · `camp-of-angels/` · `body-soul-spirit/` · `birthdays/` (birthday passages on the spirit–soul–body chart; KJV/Telugu verse text built into `birthdays/index.html`)
 - `character-studies/` (163 characters in four tiers; full character studies stack under it, e.g. `character-studies/jacob/`. To add one, create its folder and add the character to `FULL` in `character-studies/index.html`, which shows it on the "Full studies" shelf and links it from the character's card)
 - `cross-references/` (chart data in `cross-references/data.json`)
 - `received-of-the-lord/` (Jesus' works and words linked to the Old Testament and the apostles; data in `received-of-the-lord/data.json`, text in `received-of-the-lord/verses.json`)
