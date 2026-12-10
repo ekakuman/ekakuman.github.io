@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthdays: spirit, soul and body</title>
+<meta name="claude:search" content="An interactive Bible study page that places Scripture's birthday passages on a spirit, soul and body chart. Readers tap the rings of a three-part chart, step through four births, compare three birthday feasts, and build a birthday blessing. King James text with a Telugu toggle, with teaching notes kept apart from the verses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:wght@600;700&family=Noto+Serif+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: reverent, warm, a study table for a church class; few hues, fine detail.
+   IDEA: an illuminated teaching chart: Larkin's three rings with Scripture in the margins.
+   PICTURE: three concentric rings (spirit at the centre) you tap to open that part's birthday verses.
+   COLOUR and TYPE: deep wine field, gold for spirit, teal for soul, clay for body; Cormorant titles, Spectral text, Noto Serif Telugu.
+   LAYOUT: chart band, then four study sections in one calm column with a sticky section row. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f4,#16121a);--ink:light-dark(#221a24,#efe8ef);--mute:light-dark(#6c6070,#b4a8b6);--card:light-dark(#fff,#211b26);--line:light-dark(#e6ddd6,#3a3040);--wine:#4e1a2c;--sp:#c9962a;--so:#2a8a86;--bo:#b0583a;--sp2:light-dark(#fbf1d9,#3a2e14);--so2:light-dark(#dff2f0,#163331);--bo2:light-dark(#f8e5dc,#3a2219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Spectral,Georgia,serif;overflow-x:clip}
+:lang(te) body,.te{font-family:"Noto Serif Telugu",Spectral,serif;line-height:1.85}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,42px)}h3{font-size:24px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1100px;margin:auto}
+.lead{color:var(--mute);max-width:66ch;margin:.6em 0 1.4em}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--sp);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="site-home-strip" href="../" style="display:block;position:relative;z-index:30;margin:0;padding:7px 14px;background:#2a2420;color:#f1d9c4;font:600 13.5px/1.4 Spectral,'Noto Serif Telugu',Georgia,serif;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12)">← All studies · అన్ని అధ్యయనములు</a>
+
+<style>
+.hero{background:var(--wine);color:#fbf3ea;padding-bottom:clamp(28px,4vw,56px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.lang{display:flex;border:1px solid #fbf3ea66;border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;color:#fbf3ea;padding:8px 16px;min-height:44px}
+.lang button[aria-pressed=true]{background:#fbf3ea;color:var(--wine)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,60px)}
+.hero p{color:#ecdcd8}
+.key{border-left:3px solid var(--sp);padding:4px 0 4px 16px;margin:18px 0;font-style:italic}
+.key b{display:block;font-style:normal;font-size:14px;color:var(--sp);margin-top:6px}
+.rings{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:auto}
+.rings svg{width:100%;height:100%;display:block}
+.rings .r{cursor:pointer;transition:opacity .2s,transform .3s;transform-origin:250px 250px}
+.rings .r:hover,.rings .r.on{opacity:1}
+.rings .r.off{opacity:.45}
+.rings text{font-family:"Cormorant Garamond",serif;font-weight:700;fill:#fff;pointer-events:none}
+.rings .sm{font-family:Spectral,serif;font-weight:400;font-size:13px;fill:#ffffffd9}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 12px;font-size:13px}
+.tag.s{background:#fbf3ea;color:var(--wine)}.tag.l{border:1px dashed #fbf3ea99}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}}
+</style>
+<header class="band hero" id="whole">
+ <div class="wrap">
+  <div class="top"><span style="font-size:15px;opacity:.85" data-i="kicker"></span>
+   <div class="lang" role="group" aria-label="Language"><button id="lEn" aria-pressed="true">English</button><button id="lTe" aria-pressed="false" class="te">తెలుగు</button></div></div>
+  <div class="hgrid">
+   <div>
+    <h1 data-i="title"></h1>
+    <p data-i="intro"></p>
+    <div class="key" id="k1"></div>
+    <div class="key" id="k2"></div>
+    <div class="legend"><span class="tag s" data-i="tagS"></span><span class="tag l" data-i="tagL"></span></div>
+    <p style="font-size:15px;margin:14px 0 0"><a href="../body-soul-spirit/" style="color:#fbf3ea" data-i="bss"></a></p>
+   </div>
+   <div>
+    <div class="rings" id="rings"></div>
+    <p style="text-align:center;font-size:14px;margin:6px 0 0;color:#ecdcd8" data-i="tap"></p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+nav.sec{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.sec .scroll{display:flex;gap:4px;max-width:1100px;margin:auto;padding:6px max(5vw,16px)}
+nav.sec a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav.sec a:hover{background:var(--line)}
+@media(max-width:900px){nav.sec{position:static}}
+</style>
+<nav class="sec"><div class="scroll" id="nav"></div></nav>
+
+<style>
+.panel{border-radius:14px;padding:clamp(16px,3vw,28px);border:1px solid var(--line);background:var(--card)}
+.phead{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.lens{border:1px dashed var(--mute);border-radius:10px;padding:10px 14px;font-size:15px;color:var(--mute);margin:10px 0 16px}
+.lens b{color:var(--ink);font-weight:600}
+.vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.v{border-radius:10px;padding:14px 16px;background:var(--bg);border-top:4px solid var(--c,var(--sp))}
+.v .ref{font-weight:600;font-size:15px}.v .nt{font-size:14px;color:var(--mute);margin:2px 0 8px}
+.v q{display:block;quotes:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 18px;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+</style>
+<section class="band" id="parts">
+ <div class="wrap">
+  <h2 data-i="partsT"></h2>
+  <p class="lead" data-i="partsL"></p>
+  <div class="tabs" id="ptabs"></div>
+  <div class="panel" id="ppanel"></div>
+ </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin:10px 0 18px}
+.steps::before{content:"";position:absolute;left:12%;right:12%;top:27px;height:3px;background:var(--line)}
+.st{background:none;border:0;color:var(--ink);display:grid;justify-items:center;gap:6px;padding:0 6px;position:relative;text-align:center}
+.st .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:3px solid var(--c);font:700 22px "Cormorant Garamond",serif;color:var(--c)}
+.st[aria-pressed=true] .dot{background:var(--c);color:#fff}
+.st .tt{font-weight:600;font-size:15px;line-height:1.25}.st .sb{font-size:13px;color:var(--mute);line-height:1.3}
+@media(max-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.steps::before{display:none}}
+</style>
+<section class="band" id="births" style="background:var(--card)">
+ <div class="wrap">
+  <h2 data-i="birthT"></h2>
+  <p class="lead" data-i="birthL"></p>
+  <div class="key" id="k3" style="border-color:var(--so)"></div>
+  <div class="steps" id="steps"></div>
+  <div class="panel" id="bpanel" style="background:var(--bg)"></div>
+ </div>
+</section>
+
+<style>
+.feasts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.f{border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.f header{background:var(--c);color:#fff;padding:14px 18px}
+.f .body{padding:14px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.f ul{margin:0;padding-left:1.1em}
+.f details{border-top:1px solid var(--line);padding-top:8px}
+.f summary{cursor:pointer;font-size:15px;color:var(--mute);min-height:32px}
+.f .vt{font-size:15px}
+@media(max-width:860px){.feasts{grid-template-columns:1fr}}
+</style>
+<section class="band" id="feasts">
+ <div class="wrap">
+  <h2 data-i="feastT"></h2>
+  <p class="lead" data-i="feastL"></p>
+  <div class="feasts" id="flist"></div>
+ </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.col h3{margin-bottom:10px}.col .v{margin-bottom:12px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="day" style="background:var(--card)">
+ <div class="wrap">
+  <h2 data-i="dayT"></h2>
+  <p class="lead" data-i="dayL"></p>
+  <div class="two"><div class="col" id="cry"></div><div class="col" id="ans"></div></div>
+ </div>
+</section>
+
+<style>
+.bl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:start}
+label{font-size:15px;color:var(--mute)}
+input[type=text]{width:100%;font:16px Spectral,serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;margin:6px 0 14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:99px;padding:10px 20px;min-height:44px;background:var(--wine);color:#fff}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.card{border-radius:16px;padding:clamp(18px,3vw,30px);background:var(--wine);color:#fbf3ea}
+.card h3{font-size:30px;margin-bottom:8px}
+.card .row{border-top:1px solid #fbf3ea33;padding:12px 0}
+.card .row b{font-size:14px;display:block}
+.card .row:first-of-type{border:0}
+@media(max-width:760px){.bl{grid-template-columns:1fr}}
+</style>
+<section class="band" id="bless">
+ <div class="wrap">
+  <h2 data-i="blessT"></h2>
+  <p class="lead" data-i="blessL"></p>
+  <div class="bl">
+   <div>
+    <label for="nm" data-i="nameL"></label>
+    <input type="text" id="nm" autocomplete="off">
+    <div class="btns"><button class="btn" id="shuf" data-i="shuffle"></button><button class="btn alt" id="copy" data-i="copy"></button></div>
+    <p id="copied" style="font-size:14px;color:var(--mute);min-height:1.5em" aria-live="polite"></p>
+   </div>
+   <div class="card" id="bcard"></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="border-top:1px solid var(--line);font-size:14px;color:var(--mute)">
+ <div class="wrap" data-i="foot"></div>
+</footer>
+
+<script>
+{
+const V={"1 Thessalonians 5:23": {"en": "And the very God of peace sanctify you wholly; and I pray God your whole spirit and soul and body be preserved blameless unto the coming of our Lord Jesus Christ.", "te": "సమాధానకర్తయగు దేవుడే మిమ్మును సంపూర్ణముగా పరిశుద్ధపరచును గాక. మీ ఆత్మయు, జీవమును శరీరమును మన ప్రభువైన యేసుక్రీస్తు రాకడయందు నిందా రహి తముగాను, సంపూర్ణముగాను ఉండునట్లు కాపాడబడును గాక."}, "Luke 2:52": {"en": "And Jesus increased in wisdom and stature, and in favour with God and man.", "te": "యేసు జ్ఞానమందును, వయస్సునందును, దేవుని దయయందును, మనుష్యుల దయ యందును వర్ధిల్లు చుండెను."}, "Genesis 2:7": {"en": "And the LORD God formed man of the dust of the ground, and breathed into his nostrils the breath of life; and man became a living soul.", "te": "దేవుడైన యెహోవా నేలమంటితో నరుని నిర్మించి వాని నాసికా రంధ్రములలో జీవవాయువును ఊదగా నరుడు జీవాత్మ ఆయెను."}, "John 3:5-7": {"en": "Jesus answered, Verily, verily, I say unto thee, Except a man be born of water and of the Spirit, he cannot enter into the kingdom of God. That which is born of the flesh is flesh; and that which is born of the Spirit is spirit. Marvel not that I said unto thee, Ye must be born again.", "te": "యేసు ఇట్లనెనుఒకడు నీటిమూలముగాను ఆత్మమూలము గాను జన్మించితేనేగాని దేవుని రాజ్యములో ప్రవేశింప లేడని నీతో నిశ్చయముగా చెప్పుచున్నాను. శరీర మూలముగా జన్మించినది శరీరమును ఆత్మమూలముగా జన్మించినది ఆత్మయునై యున్నది. మీరు క్రొత్తగా జన్మింపవలెనని నేను నీతో చెప్పినందుకు ఆశ్చర్యపడవద్దు."}, "John 1:12-13": {"en": "But as many as received him, to them gave he power to become the sons of God, even to them that believe on his name: Which were born, not of blood, nor of the will of the flesh, nor of the will of man, but of God.", "te": "తన్ను ఎందరంగీకరించిరో వారికంద రికి, అనగా తన నామమునందు విశ్వాసముంచినవారికి, దేవుని పిల్లలగుటకు ఆయన అధికారము అనుగ్రహించెను. వారు దేవునివలన పుట్టినవారే గాని, రక్తమువలననైనను శరీరేచ్ఛవలననైనను మానుషేచ్ఛవలననైనను పుట్టినవారు కారు."}, "1 Peter 1:23": {"en": "Being born again, not of corruptible seed, but of incorruptible, by the word of God, which liveth and abideth for ever.", "te": "ఏలయనగా సర్వశరీరులు గడ్డినిపోలినవారు, వారి అంద మంతయు గడ్డిపువ్వువలె ఉన్నది;"}, "Luke 1:15": {"en": "For he shall be great in the sight of the Lord, and shall drink neither wine nor strong drink; and he shall be filled with the Holy Ghost, even from his mother's womb.", "te": "తన తల్లిగర్భ మున పుట్టినది మొదలుకొని పరిశుద్ధాత్మతో నిండుకొనిన వాడై,"}, "Jeremiah 1:5": {"en": "Before I formed thee in the belly I knew thee; and before thou camest forth out of the womb I sanctified thee, and I ordained thee a prophet unto the nations.", "te": "గర్భములో నేను నిన్ను రూపింపక మునుపే నిన్నెరిగితిని, నీవు గర్భమునుండి బయలుపడక మునుపే నేను నిన్ను ప్రతిష్ఠించితిని, జనములకు ప్రవక్తగా నిన్ను నియమించితిని."}, "Galatians 1:15": {"en": "But when it pleased God, who separated me from my mother's womb, and called me by his grace,", "te": "అయినను తల్లిగర్భము నందు పడినది మొదలుకొని నన్ను ప్రత్యేకపరచి, తన కృపచేత నన్ను పిలిచిన దేవుడు నేను అన్య జనులలో తన కుమారుని ప్రకటింపవలెనని"}, "Job 1:5": {"en": "And it was so, when the days of their feasting were gone about, that Job sent and sanctified them, and rose up early in the morning, and offered burnt offerings according to the number of them all: for Job said, It may be that my sons have sinned, and cursed God in their hearts. Thus did Job continually.", "te": "వారి వారి విందుదిన ములు పూర్తికాగా యోబు, తన కుమారులు పాపముచేసి తమ హృదయములలో దేవుని దూషించిరేమో అని వారిని పిలువనంపించి వారిని పవిత్రపరచి, అరుణోదయమున లేచి వారిలో ఒక్కొకని నిమిత్తమై దహనబలి నర్పించుచు వచ్చెను. యోబు నిత్యము ఆలాగున చేయుచుండెను."}, "Luke 1:14": {"en": "And thou shalt have joy and gladness; and many shall rejoice at his birth.", "te": "అతడు ప్రభువు దృష్టికి గొప్పవాడై, ద్రాక్షారసమైనను మద్యమైనను త్రాగక,"}, "John 16:21": {"en": "A woman when she is in travail hath sorrow, because her hour is come: but as soon as she is delivered of the child, she remembereth no more the anguish, for joy that a man is born into the world.", "te": "స్త్రీ ప్రసవించునప్పుడు ఆమె గడియ వచ్చెను గనుక ఆమె వేదనపడును; అయితే శిశువు పుట్టగానే లోకమందు నరుడొకడు పుట్టెనను సంతోషముచేత ఆమె ఆ వేదన మరి జ్ఞాపకము చేసికొనదు."}, "Job 3:1-3": {"en": "After this opened Job his mouth, and cursed his day. And Job spake, and said, Let the day perish wherein I was born, and the night in which it was said, There is a man child conceived.", "te": "ఆ తరువాత యోబు మాటలాడ మొదలుపెట్టి తాను పుట్టిన దినమును శపించెను. యోబు ఈలాగు అనెను నా తల్లి గర్భద్వారములను అది మూయనందుకును నా నేత్రములకు అది బాధను మరుగు చేయనందుకును నేను పుట్టిన దినము లేకపోవును గాకమగపిల్ల పుట్టెనని ఒకడు చెప్పిన రాత్రి లేక పోవును గాక."}, "Job 3:20": {"en": "Wherefore is light given to him that is in misery, and life unto the bitter in soul;", "te": "దుర్దశలోనున్న వారికి వెలుగియ్యబడుట ఏల?దుఃఖా క్రాంతులైనవారికి జీవమియ్యబడుట ఏల?"}, "Psalm 90:12": {"en": "So teach us to number our days, that we may apply our hearts unto wisdom.", "te": "మాకు జ్ఞానహృదయము కలుగునట్లుగా చేయుము మా దినములు లెక్కించుటకు మాకు నేర్పుము."}, "Psalm 103:1-5": {"en": "Bless the LORD, O my soul: and all that is within me, bless his holy name. Bless the LORD, O my soul, and forget not all his benefits: Who forgiveth all thine iniquities; who healeth all thy diseases; Who redeemeth thy life from destruction; who crowneth thee with lovingkindness and tender mercies; Who satisfieth thy mouth with good things; so that thy youth is renewed like the eagle's.", "te": "నా ప్రాణమా, యెహోవాను సన్నుతించుము. నా అంతరంగముననున్న సమస్తమా, ఆయన పరిశుద్ధ నామమును సన్నుతించుము. నా ప్రాణమా, యెహోవాను సన్నుతించుము ఆయన చేసిన ఉపకారములలో దేనిని మరువకుము ఆయన నీ దోషములన్నిటిని క్షమించువాడు నీ సంకటములన్నిటిని కుదుర్చువాడు. సమాధిలోనుండి నీ ప్రాణమును విమోచించు చున్నాడు కరుణాకటాక్షములను నీకు కిరీటముగా ఉంచు చున్నాడు పక్షిరాజు ¸°వనమువలె నీ ¸°వనము క్రొత్తదగు చుండునట్లు మేలుతో నీ హృదయమును తృప్తిపరచుచున్నాడు"}, "3 John 1:2": {"en": "Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth.", "te": "ప్రియుడా, నీ ఆత్మ వర్ధిల్లుచున్న ప్రకారము నీవు అన్ని విషయములలోను వర్ధిల్లుచు సౌఖ్యముగా ఉండవలెనని ప్రార్థించుచున్నాను."}, "Psalm 139:13-16": {"en": "For thou hast possessed my reins: thou hast covered me in my mother's womb. I will praise thee; for I am fearfully and wonderfully made: marvellous are thy works; and that my soul knoweth right well. My substance was not hid from thee, when I was made in secret, and curiously wrought in the lowest parts of the earth. Thine eyes did see my substance, yet being unperfect; and in thy book all my members were written, which in continuance were fashioned, when as yet there was none of them.", "te": "నా అంతరింద్రియములను నీవే కలుగజేసితివి నా తల్లి గర్భమందు నన్ను నిర్మించినవాడవు నీవే. నీవు నన్ను కలుగజేసిన విధము చూడగా భయమును ఆశ్చర్యమును నాకు పుట్టుచున్నవి అందునుబట్టి నేను నీకు కృతజ్ఞతాస్తుతులు చెల్లించు చున్నాను నీ కార్యములు ఆశ్చర్యకరములు. ఆ సంగతి నాకు బాగుగా తెలిసియున్నది. నేను రహస్యమందు పుట్టిననాడు భూమియొక్క అగాధస్థలములలో విచిత్రముగా నిర్మింపబడిననాడు నాకు కలిగినయెముకలును నీకు మరుగై యుండలేదు నేను పిండమునై యుండగా నీ కన్నులు నన్ను చూచెను నియమింపబడిన దినములలో ఒకటైన కాకమునుపే నా దినములన్నియు నీ గ్రంథములో లిఖితము లాయెను."}, "Job 10:11-12": {"en": "Thou hast clothed me with skin and flesh, and hast fenced me with bones and sinews. Thou hast granted me life and favour, and thy visitation hath preserved my spirit.", "te": "చర్మముతోను మాంసముతోను నీవు నన్ను కప్పితివిఎముకలతోను నరములతోను నన్ను సంధించితివి. జీవము ననుగ్రహించి నాయెడల కృప చూపితివినీ సంరక్షణచేత నా ఆత్మను కాపాడితివి."}, "Ecclesiastes 11:5": {"en": "As thou knowest not what is the way of the spirit, nor how the bones do grow in the womb of her that is with child: even so thou knowest not the works of God who maketh all.", "te": "​చూలాలి గర్బ éమందు ఎముకలు ఏరీతిగా ఎదుగునది నీకు తెలియదు, గాలి యే త్రోవను వచ్చునో నీవెరుగవు, ఆలాగునే సమస్తమును జరిగించు దేవుని క్రియలను నీవెరుగవు."}, "Psalm 90:10": {"en": "The days of our years are threescore years and ten; and if by reason of strength they be fourscore years, yet is their strength labour and sorrow; for it is soon cut off, and we fly away.", "te": "మా ఆయుష్కాలము డెబ్బది సంవత్సరములు అధికబలమున్న యెడల ఎనుబది సంవత్సరములగును అయినను వాటి వైభవము ఆయాసమే దుఃఖమే అది త్వరగా గతించును మేము ఎగిరిపోవుదుము."}, "Joshua 14:10-11": {"en": "And now, behold, the LORD hath kept me alive, as he said, these forty and five years, even since the LORD spake this word unto Moses, while the children of Israel wandered in the wilderness: and now, lo, I am this day fourscore and five years old. As yet I am as strong this day as I was in the day that Moses sent me: as my strength was then, even so is my strength now, for war, both to go out, and to come in.", "te": "యెహోవా చెప్పి నట్లు యెహోవా మోషేకు ఆ మాట సెలవిచ్చినప్పటి నుండి ఇశ్రాయేలీయులు అరణ్యములో నడచిన యీ నలు వది ఐదు ఏండ్లు ఆయన నన్ను సజీవునిగా కాపాడి యున్నాడు; ఇదిగో నేనిప్పుడు ఎనబదియయిదేండ్ల వాడను. ​మోషే నన్ను పంపిన నాడు నాకెంత బలమో నేటివరకు నాకంత బలము. యుద్ధము చేయుటకు గాని వచ్చుచు పోవుచునుండుటకు గాని నాకెప్పటియట్లు బల మున్నది."}, "Deuteronomy 34:7": {"en": "And Moses was an hundred and twenty years old when he died: his eye was not dim, nor his natural force abated.", "te": "​మోషే చనిపోయినప్పుడు నూట ఇరువది సంవత్సరముల యీడుగలవాడు. అతనికి దృష్టి మాంద్యములేదు, అతని సత్తువు తగ్గలేదు."}, "Romans 8:23": {"en": "And not only they, but ourselves also, which have the firstfruits of the Spirit, even we ourselves groan within ourselves, waiting for the adoption, to wit, the redemption of our body.", "te": "అంతేకాదు, ఆత్మయొక్క ప్రథమ ఫలముల నొందిన మనముకూడ దత్త పుత్రత్వముకొరకు, అనగా మన దేహము యొక్క విమోచనముకొరకు కనిపెట్టుచు మనలో మనము మూలుగుచున్నాము"}, "John 3:6": {"en": "That which is born of the flesh is flesh; and that which is born of the Spirit is spirit.", "te": "శరీర మూలముగా జన్మించినది శరీరమును ఆత్మమూలముగా జన్మించినది ఆత్మయునై యున్నది."}, "Job 1:21": {"en": "And said, Naked came I out of my mother's womb, and naked shall I return thither: the LORD gave, and the LORD hath taken away; blessed be the name of the LORD.", "te": "నేను నా తల్లిగర్భములోనుండి దిగంబరినై వచ్చితిని, దిగంబరినై అక్కడికి తిరిగి వెళ్లెదను; యెహోవా ఇచ్చెను యెహోవా తీసికొని పోయెను, యెహోవా నామమునకు స్తుతి కలు గునుగాక."}, "John 3:3": {"en": "Jesus answered and said unto him, Verily, verily, I say unto thee, Except a man be born again, he cannot see the kingdom of God.", "te": "అందుకు యేసు అతనితోఒకడు క్రొత్తగా జన్మించితేనే కాని అతడు దేవుని రాజ్యమును చూడలేడని నీతో నిశ్చయముగా చెప్పు చున్నాననెను."}, "2 Corinthians 5:17": {"en": "Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.", "te": "కాగా ఎవడైనను క్రీస్తునందున్నయెడల వాడు నూతన సృష్టి; పాతవి గతించెను, ఇదిగో క్రొత్త వాయెను;"}, "James 1:18": {"en": "Of his own will begat he us with the word of truth, that we should be a kind of firstfruits of his creatures.", "te": "ఆయన తాను సృష్టించిన వాటిలో మనము ప్రథమఫలముగా ఉండునట్లు సత్యవాక్యమువలన మనలను తన సంకల్ప ప్రకారము కనెను."}, "1 Peter 1:3": {"en": "Blessed be the God and Father of our Lord Jesus Christ, which according to his abundant mercy hath begotten us again unto a lively hope by the resurrection of Jesus Christ from the dead,", "te": "మన ప్రభువగు యేసుక్రీస్తు తండ్రియైన దేవుడు స్తుతింపబడునుగాక."}, "1 Peter 2:2": {"en": "As newborn babes, desire the sincere milk of the word, that ye may grow thereby:", "te": "సమస్తమైన దుష్టత్వమును, సమస్తమైన కపటమును, వేషధారణను, అసూయను, సమస్త దూషణ మాటలను మాని,"}, "Romans 12:2": {"en": "And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.", "te": "మీరు ఈ లోక మర్యాదను అనుసరింపక, ఉత్తమమును, అనుకూలమును, సంపూర్ణమునై యున్న దేవుని చిత్తమేదో పరీక్షించి తెలిసికొనునట్లు మీ మనస్సు మారి నూతనమగుటవలన రూపాంతరము పొందుడి."}, "2 Peter 3:18": {"en": "But grow in grace, and in the knowledge of our Lord and Saviour Jesus Christ. To him be glory both now and for ever. Amen.", "te": "మన ప్రభువును రక్షకుడునైన యేసుక్రీస్తు అనుగ్రహించు కృపయందును జ్ఞానమందును అభి వృద్ధిపొందుడి. ఆయనకు ఇప్పుడును యుగాంతదినము వరకును మహిమ కలుగును గాక. ఆమేన్‌."}, "Ecclesiastes 12:7": {"en": "Then shall the dust return to the earth as it was: and the spirit shall return unto God who gave it.", "te": "మన్నయి నది వెనుకటివలెనే మరల భూమికి చేరును, ఆత్మ దాని దయచేసిన దేవుని యొద్దకు మరల పోవును."}, "1 Corinthians 15:42-44": {"en": "So also is the resurrection of the dead. It is sown in corruption; it is raised in incorruption: It is sown in dishonour; it is raised in glory: it is sown in weakness; it is raised in power: It is sown a natural body; it is raised a spiritual body. There is a natural body, and there is a spiritual body.", "te": "మృతుల పునరుత్థానమును ఆలాగే. శరీరము క్షయమైనదిగా విత్తబడి అక్షయమైనదిగా లేపబడును; ఘనహీనమైనదిగా విత్తబడి మహిమగలదిగా లేపబడును; బలహీనమైనదిగా విత్తబడి, బలమైనదిగా లేపబడును; ప్రకృతిసంబంధమైన శరీరముగా విత్తబడి ఆత్మసంబంధ శరీరముగా లేపబడును. ప్రకృతిసంబంధమైన శరీరమున్నది గనుక ఆత్మసంబంధమైన శరీరముకూడ ఉన్నది."}, "Philippians 3:20-21": {"en": "For our conversation is in heaven; from whence also we look for the Saviour, the Lord Jesus Christ: Who shall change our vile body, that it may be fashioned like unto his glorious body, according to the working whereby he is able even to subdue all things unto himself.", "te": "మన పౌరస్థితి పర లోకమునందున్నది; అక్కడనుండి ప్రభువైన యేసుక్రీస్తు అను రక్షకుని నిమిత్తము కనిపెట్టుకొనియున్నాము. సమస్తమును తనకు లోపరచుకొనజాలిన శక్తినిబట్టి ఆయన మన దీనశరీరమును తన మహిమగల శరీరమునకు సమ రూపము గలదానిగా మార్చును."}, "Colossians 1:18": {"en": "And he is the head of the body, the church: who is the beginning, the firstborn from the dead; that in all things he might have the preeminence.", "te": "సంఘము అను శరీరమునకు ఆయనే శిరస్సు; ఆయనకు అన్నిటిలో ప్రాముఖ్యము కలుగు నిమిత్తము, ఆయన ఆదియైయుండి మృతులలోనుండి లేచుటలో ఆదిసంభూతుడాయెను."}, "1 Corinthians 15:45": {"en": "And so it is written, The first man Adam was made a living soul; the last Adam was made a quickening spirit.", "te": "ఇందు విషయమైఆదామను మొదటి మనుష్యుడు జీవించు ప్రాణి ఆయెనని వ్రాయబడియున్నది. కడపటి ఆదాము జీవింపచేయు ఆత్మ ఆయెను."}, "Genesis 40:20-22": {"en": "And it came to pass the third day, which was Pharaoh's birthday, that he made a feast unto all his servants: and he lifted up the head of the chief butler and of the chief baker among his servants. And he restored the chief butler unto his butlership again; and he gave the cup into Pharaoh's hand: But he hanged the chief baker: as Joseph had interpreted to them.", "te": "మూడవ దినమందు జరిగినదేమనగా, ఆ దినము ఫరో జన్మదినము గనుక అతడు తన సేవకులకందరికి విందు చేయించి వారి నడుమ పానదాయకుల అధిపతి తలను భక్ష్యకారుల అధిపతి తలను పైకెత్తి పానదాయకుల అధిపతి ఉద్యోగము మరల అతనికిచ్చెను గనుక అతడు ఫరోచేతికి గిన్నె నిచ్చెను. మరియు యోసేపు వారికి తెలిపిన భావముచొప్పున భక్ష్యకారుల అధిపతిని వ్రేలాడదీయించెను."}, "Mark 6:21-22": {"en": "And when a convenient day was come, that Herod on his birthday made a supper to his lords, high captains, and chief estates of Galilee; And when the daughter of the said Herodias came in, and danced, and pleased Herod and them that sat with him, the king said unto the damsel, Ask of me whatsoever thou wilt, and I will give it thee.", "te": "అయితే తగిన దినమొకటి వచ్చెను; ఎట్లనగా, హేరోదు తన జనన దినోత్సవమందు తన ప్రధానులకును సహస్రాధిపతులకును గలిలయదేశ ప్రముఖు లకును విందు చేయించెను. అప్పుడు హేరోదియ కుమార్తె లోపలికి వచ్చి నాట్యమాడి హేరోదును అతనితో కూడ పంక్తిని కూర్చున్నవారిని సంతోషపరచెను గనుక రాజునీకిష్టమైనది ఏదైనను నన్నడుగుము, నేన"}, "Matthew 14:9-10": {"en": "And the king was sorry: nevertheless for the oath's sake, and them which sat with him at meat, he commanded it to be given her. And he sent, and beheaded John in the prison.", "te": "రాజు దుఃఖపడినను తాను చేసిన ప్రమాణము నిమిత్తమును, తనతో కూడ భోజనమునకు కూర్చున్నవారి నిమిత్తమును ఇయ్యనాజ్ఞాపించి బంట్రౌ తును పంపి చెరసాలలో యోహాను తల గొట్టించెను."}, "Job 1:4-5": {"en": "And his sons went and feasted in their houses, every one his day; and sent and called for their three sisters to eat and to drink with them. And it was so, when the days of their feasting were gone about, that Job sent and sanctified them, and rose up early in the morning, and offered burnt offerings according to the number of them all: for Job said, It may be that my sons have sinned, and cursed God in their hearts. Thus did Job continually.", "te": "అతని కుమారులందరు వంతుల చొప్పున అనుదినము ఒకరికొకరు తమ తమ యిండ్లలో విందు చేయనై కూడునప్పుడు తమ ముగ్గురు అక్కచెల్లెండ్రు తమతో కలిసి అన్నపానములు పుచ్చుకొనవలెనని వారిని పిలిపించుచు వచ్చిరి. వారి వారి విందుదిన ములు పూర్తికాగా యోబు, తన కుమారులు పాపముచేసి తమ హృదయములలో దేవుని దూషించిరేమో అని వారిని పిలువనంపించి వారిని పవిత్రపరచి, అరుణోదయమున లేచి వారిలో ఒక్కొకని నిమిత్తమై దహనబలి నర్పించుచు వచ్చెను. యోబు నిత్యము ఆలాగున చేయుచుండెను."}, "Jeremiah 20:14": {"en": "Cursed be the day wherein I was born: let not the day wherein my mother bare me be blessed.", "te": "​నేను పుట్టినదినము శపింపబడును గాక; నా తల్లి నన్ను కనిన దినము శుభదినమని అనబడకుండును గాక;"}, "Jeremiah 20:18": {"en": "Wherefore came I forth out of the womb to see labour and sorrow, that my days should be consumed with shame?", "te": "​కష్టమును దుఃఖమును చూచుటకై నా దినములు అవమానముతో గతించిపోవునట్లు నేనేల గర్భములోనుండి వెడలితిని?"}, "Psalm 71:6": {"en": "By thee have I been holden up from the womb: thou art he that took me out of my mother's bowels: my praise shall be continually of thee.", "te": "గర్భవాసినైనది మొదలుకొని నీవే నాకు ప్రాపకుడవై యుంటివి తల్లిగర్భమునుండి నన్ను ఉద్భవింపజేసినవాడవు నీవే నిన్నుగూర్చి నేను నిత్యము స్తుతిగానము చేయుదును."}, "Isaiah 46:3-4": {"en": "Hearken unto me, O house of Jacob, and all the remnant of the house of Israel, which are borne by me from the belly, which are carried from the womb: And even to your old age I am he; and even to hoar hairs will I carry you: I have made, and I will bear; even I will carry, and will deliver you.", "te": "యాకోబు ఇంటివారలారా, ఇశ్రాయేలు ఇంటి వారిలో శేషించినవారలారా, గర్భమున పుట్టినది మొదలుకొని నా చేత భరింపబడిన వారలారా, తల్లి ఒడిలో కూర్చుండినది మొదలుకొని నేను చంక పెట్టుకొనినవారలారా, నా మాట ఆలకించుడి. ముదిమి వచ్చువరకు నిన్ను ఎత్తికొనువాడను నేనే తల వెండ్రుకలు నెరయువరకు నిన్ను ఎత్తికొనువాడను నేనే నేనే చేసియున్నాను చంకపెట్టుకొనువాడను నేనే నిన్ను ఎత్తికొనుచు రక్షించువాడను నేనే."}, "Job 42:12": {"en": "So the LORD blessed the latter end of Job more than his beginning: for he had fourteen thousand sheep, and six thousand camels, and a thousand yoke of oxen, and a thousand she asses.", "te": "యెహోవా యోబును మొదట ఆశీర్వదించినంతకంటె మరి అధికముగా ఆశీర్వదించెను. అతనికి పదునాలుగువేల గొఱ్ఱలును ఆరువేల ఒంటెలును వెయ్యిజతల యెడ్లును వెయ్యి ఆడుగాడిదలును కలిగెను."}, "Job 42:16": {"en": "After this lived Job an hundred and forty years, and saw his sons, and his sons' sons, even four generations.", "te": "అటుతరువాత యోబు నూట నలువది సంవత్సరములు బ్రదికి, తన కుమారులను కుమారుల కుమారులను నాలుగు తరములవరకు చూచెను."}, "Numbers 6:24-26": {"en": "The LORD bless thee, and keep thee: The LORD make his face shine upon thee, and be gracious unto thee: The LORD lift up his countenance upon thee, and give thee peace.", "te": "యెహోవా నిన్ను ఆశీర్వదించి నిన్ను కాపాడునుగాక; యెహోవా నీకు తన సన్నిధిని ప్రకాశింపజేసి నిన్ను కరుణించునుగాక; యెహోవా నీమీద తన సన్నిధి కాంతి ఉదయింపజేసి నీకు సమాధానము కలుగజేయును గాక."}, "Ephesians 3:16": {"en": "That he would grant you, according to the riches of his glory, to be strengthened with might by his Spirit in the inner man;", "te": "క్రీస్తు మీ హృదయములలో విశ్వాసముద్వారా నివసించునట్లుగాను,"}, "Romans 15:13": {"en": "Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.", "te": "కాగా మీరు పరిశుద్ధాత్మశక్తి పొంది, విస్తారముగా నిరీక్షణ గలవారగుటకు నిరీక్షణకర్తయగు దేవుడు విశ్వా సము ద్వారా సమస్తానందముతోను సమాధానముతోను మిమ్మును నింపునుగాక."}, "Psalm 23:6": {"en": "Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever.", "te": "నేను బ్రదుకు దినములన్నియు కృపాక్షేమములే నా వెంట వచ్చునుచిరకాలము యెహోవా మందిరములో నేను నివాసము చేసెదను."}, "Psalm 103:2-5": {"en": "Bless the LORD, O my soul, and forget not all his benefits: Who forgiveth all thine iniquities; who healeth all thy diseases; Who redeemeth thy life from destruction; who crowneth thee with lovingkindness and tender mercies; Who satisfieth thy mouth with good things; so that thy youth is renewed like the eagle's.", "te": "నా ప్రాణమా, యెహోవాను సన్నుతించుము ఆయన చేసిన ఉపకారములలో దేనిని మరువకుము ఆయన నీ దోషములన్నిటిని క్షమించువాడు నీ సంకటములన్నిటిని కుదుర్చువాడు. సమాధిలోనుండి నీ ప్రాణమును విమోచించు చున్నాడు కరుణాకటాక్షములను నీకు కిరీటముగా ఉంచు చున్నాడు పక్షిరాజు ¸°వనమువలె నీ ¸°వనము క్రొత్తదగు చుండునట్లు మేలుతో నీ హృదయమును తృప్తిపరచుచున్నాడు"}, "Psalm 23:3": {"en": "He restoreth my soul: he leadeth me in the paths of righteousness for his name's sake.", "te": "నా ప్రాణమునకు ఆయన సేదదీర్చుచున్నాడు తన నామమునుబట్టి నీతిమార్గములలో నన్ను నడిపించు చున్నాడు."}, "Lamentations 3:22-23": {"en": "It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.", "te": "యెహోవా కృపగలవాడు ఆయన వాత్సల్యత యెడతెగక నిలుచునది గనుక మనము నిర్మూలము కాకున్నవారము. అనుదినము నూతనముగా ఆయనకు వాత్సల్యత పుట్టు చున్నది నీవు ఎంతైన నమ్మదగినవాడవు."}, "Psalm 118:24": {"en": "This is the day which the LORD hath made; we will rejoice and be glad in it.", "te": "ఇది యెహోవా ఏర్పాటు చేసిన దినము దీనియందు మనము ఉత్సహించి సంతోషించెదము."}, "Deuteronomy 33:25": {"en": "Thy shoes shall be iron and brass; and as thy days, so shall thy strength be.", "te": "నీ కమ్ములు ఇనుపవియు ఇత్తడివియునై యుండును.నీవు బ్రదుకు దినములలో నీకు విశ్రాంతి కలుగును."}, "Psalm 91:16": {"en": "With long life will I satisfy him, and shew him my salvation.", "te": "దీర్ఘాయువు చేత అతనిని తృప్తిపరచెదను నా రక్షణ అతనికి చూపించెదను."}, "Psalm 92:12-14": {"en": "The righteous shall flourish like the palm tree: he shall grow like a cedar in Lebanon. Those that be planted in the house of the LORD shall flourish in the courts of our God. They shall still bring forth fruit in old age; they shall be fat and flourishing;", "te": "నీతిమంతులు ఖర్జూరవృక్షమువలె మొవ్వువేయు దురు లెబానోనుమీది దేవదారు వృక్షమువలె వారు ఎదుగు దురు యెహోవా మందిరములో నాటబడినవారై వారు మన దేవుని ఆవరణములలో వర్ధిల్లుదురు. నాకు ఆశ్రయ దుర్గమైన యెహోవా యథార్థవంతు డనియు ఆయనయందు ఏ చెడుతనమును లేదనియు ప్రసిద్ధి చేయుటకై"}, "Proverbs 9:11": {"en": "For by me thy days shall be multiplied, and the years of thy life shall be increased.", "te": "నావలన నీకు దీర్ఘాయువు కలుగును నీవు జీవించు సంవత్సరములు అధికములగును."}, "Isaiah 46:4": {"en": "And even to your old age I am he; and even to hoar hairs will I carry you: I have made, and I will bear; even I will carry, and will deliver you.", "te": "ముదిమి వచ్చువరకు నిన్ను ఎత్తికొనువాడను నేనే తల వెండ్రుకలు నెరయువరకు నిన్ను ఎత్తికొనువాడను నేనే నేనే చేసియున్నాను చంకపెట్టుకొనువాడను నేనే నిన్ను ఎత్తికొనుచు రక్షించువాడను నేనే."}, "Psalm 65:11": {"en": "Thou crownest the year with thy goodness; and thy paths drop fatness.", "te": "సంవత్సరమును నీ దయాకిరీటము ధరింపజేసియున్నావు నీ జాడలు సారము వెదజల్లుచున్నవి."}};
+const C={"anchor": ["1 Thessalonians 5:23", "Luke 2:52", "Genesis 2:7"], "parts": {"spirit": {"lens": {"en": "God-consciousness: faith, hope, reverence, prayer, worship", "te": "దేవుని ఎరుక: విశ్వాసము, నిరీక్షణ, భక్తి, ప్రార్థన, ఆరాధన"}, "items": [{"ref": "John 3:5-7", "note": {"en": "A second birth, of the Spirit", "te": "ఆత్మ మూలముగా రెండవ జన్మ"}}, {"ref": "John 1:12-13", "note": {"en": "Born of God, not of blood or the will of man", "te": "రక్తమువలన కాక దేవునివలన జన్మించుట"}}, {"ref": "1 Peter 1:23", "note": {"en": "Born again of incorruptible seed, the word of God", "te": "అక్షయమైన బీజము, దేవుని వాక్యము"}}, {"ref": "Luke 1:15", "note": {"en": "Filled with the Holy Ghost from his mother's womb", "te": "తల్లి గర్భమునుండియే పరిశుద్ధాత్మతో నిండుట"}}, {"ref": "Jeremiah 1:5", "note": {"en": "Known and sanctified before birth", "te": "జన్మకు ముందే ఎరిగి ప్రతిష్ఠించుట"}}, {"ref": "Galatians 1:15", "note": {"en": "Separated from the womb, called by grace", "te": "గర్భమునుండి ప్రత్యేకపరచి కృపచేత పిలుచుట"}}, {"ref": "Job 1:5", "note": {"en": "After the feast days, Job sanctified his children and offered sacrifices", "te": "విందు దినముల తరువాత యోబు తన పిల్లలను ప్రతిష్ఠించెను"}}]}, "soul": {"lens": {"en": "Self-consciousness: mind, emotions, will, memory, conscience", "te": "స్వీయ ఎరుక: మనస్సు, భావములు, చిత్తము, జ్ఞాపకము, మనస్సాక్షి"}, "items": [{"ref": "Luke 1:14", "note": {"en": "Joy and gladness at a birth", "te": "జన్మయందు ఆనందము, సంతోషము"}}, {"ref": "John 16:21", "note": {"en": "Anguish forgotten for joy that a man is born", "te": "నరుడు జన్మించిన సంతోషముచేత వేదన మరచుట"}}, {"ref": "Job 3:1-3", "note": {"en": "A soul in pain curses its day of birth", "te": "వేదనలో తన జన్మదినమును శపించుట"}}, {"ref": "Job 3:20", "note": {"en": "Life given to the bitter in soul", "te": "మనోదుఃఖము గలవారికి జీవము"}}, {"ref": "Psalm 90:12", "note": {"en": "Number our days, apply our hearts to wisdom", "te": "దినములు లెక్కించి జ్ఞానము గల హృదయము"}}, {"ref": "Psalm 103:1-5", "note": {"en": "Bless the LORD, O my soul; youth renewed", "te": "నా ప్రాణమా, యెహోవాను సన్నుతించుము"}}, {"ref": "3 John 1:2", "note": {"en": "Prosper even as thy soul prospereth", "te": "నీ ఆత్మ వర్ధిల్లుచున్నట్లు వర్ధిల్లుట"}}]}, "body": {"lens": {"en": "World-consciousness: sight, hearing, taste, smell, touch", "te": "లోక ఎరుక: చూపు, వినికిడి, రుచి, వాసన, స్పర్శ"}, "items": [{"ref": "Psalm 139:13-16", "note": {"en": "Fearfully and wonderfully made in the womb", "te": "గర్భములో భయంకరముగాను ఆశ్చర్యముగాను నిర్మింపబడుట"}}, {"ref": "Job 10:11-12", "note": {"en": "Clothed with skin and flesh, fenced with bones", "te": "చర్మము, మాంసము, ఎముకలు, నరములు"}}, {"ref": "Ecclesiastes 11:5", "note": {"en": "How the bones grow in the womb", "te": "గర్భములో ఎముకలు ఎట్లు ఎదుగునో"}}, {"ref": "Psalm 90:10", "note": {"en": "Threescore years and ten", "te": "డెబ్బది సంవత్సరములు"}}, {"ref": "Joshua 14:10-11", "note": {"en": "Caleb at eighty-five, as strong as at forty", "te": "ఎనుబది యైదేండ్ల కాలేబు బలము"}}, {"ref": "Deuteronomy 34:7", "note": {"en": "Moses at 120: eye not dim, force not abated", "te": "నూట ఇరువది ఏండ్ల మోషే"}}, {"ref": "Romans 8:23", "note": {"en": "Waiting for the redemption of our body", "te": "మన శరీర విమోచన కొరకు కనిపెట్టుట"}}]}}, "births": [{"key": "flesh", "title": {"en": "Born of the flesh", "te": "శరీర మూలముగా జన్మ"}, "sub": {"en": "Body and living soul", "te": "శరీరము, జీవాత్మ"}, "refs": ["Genesis 2:7", "John 3:6", "Job 1:21"]}, {"key": "spirit", "title": {"en": "Born of the Spirit", "te": "ఆత్మ మూలముగా జన్మ"}, "sub": {"en": "The spirit made alive", "te": "ఆత్మ జీవింపజేయబడుట"}, "refs": ["John 3:3", "2 Corinthians 5:17", "James 1:18", "1 Peter 1:3"]}, {"key": "grow", "title": {"en": "Growing up", "te": "ఎదుగుట"}, "sub": {"en": "The soul renewed year by year", "te": "ప్రతి సంవత్సరము నూతనపరచబడు మనస్సు"}, "refs": ["Luke 2:52", "1 Peter 2:2", "Romans 12:2", "2 Peter 3:18"]}, {"key": "raised", "title": {"en": "Raised", "te": "లేపబడుట"}, "sub": {"en": "The body redeemed", "te": "శరీర విమోచన"}, "refs": ["Ecclesiastes 12:7", "1 Corinthians 15:42-44", "Philippians 3:20-21", "Colossians 1:18"]}], "birthsKey": "1 Corinthians 15:45", "feasts": [{"key": "pharaoh", "who": {"en": "Pharaoh's birthday", "te": "ఫరో జన్మదినము"}, "refs": ["Genesis 40:20-22"], "facts": {"en": ["A feast for all his servants", "One servant restored, one hanged"], "te": ["తన సేవకులందరికి విందు", "ఒకని తిరిగి నియమించెను, ఒకని ఉరితీసెను"]}, "lens": {"en": "Carnal / natural: a king's day used to show power over life and death", "te": "శారీరక / ప్రకృతి సంబంధమైన: జీవమరణములపై అధికారము చూపు దినము"}, "tone": "body"}, {"key": "herod", "who": {"en": "Herod's birthday", "te": "హేరోదు జన్మదినము"}, "refs": ["Mark 6:21-22", "Matthew 14:9-10"], "facts": {"en": ["A supper for lords, captains and chief estates", "A dance that pleased Herod", "An oath kept for the guests' sake; John beheaded"], "te": ["అధిపతులకు, సహస్రాధిపతులకు విందు", "నాట్యము హేరోదును సంతోషపెట్టెను", "అతిథుల నిమిత్తము ప్రమాణము; యోహాను తల గొట్టబడెను"]}, "lens": {"en": "Body leads: the eye is pleased. Soul binds: an oath kept to save face. The spirit is silent", "te": "శరీరము నడిపించును: కన్ను సంతోషించును. ప్రాణము బంధించును: ప్రమాణము. ఆత్మ మౌనము"}, "tone": "soul"}, {"key": "job", "who": {"en": "Job's children, \"every one his day\"", "te": "యోబు పిల్లల దినములు"}, "refs": ["Job 1:4-5"], "facts": {"en": ["Sons feast in turn and invite their sisters", "Job rises early, sanctifies them, offers burnt offerings", "\"Thus did Job continually\""], "te": ["కుమారులు వంతుల ప్రకారము విందు చేసి సహోదరీలను పిలిచిరి", "యోబు ప్రొద్దున లేచి వారిని ప్రతిష్ఠించి దహనబలులు అర్పించెను", "యోబు నిత్యము ఈలాగుననే చేయుచుండెను"]}, "lens": {"en": "Spiritual: the day is kept, then brought before God", "te": "ఆత్మ సంబంధమైన: దినము ఆచరించి, దేవుని యెదుటికి తెచ్చుట"}, "tone": "spirit"}], "cursed": {"cry": ["Job 3:1-3", "Jeremiah 20:14", "Jeremiah 20:18"], "answer": ["Jeremiah 1:5", "Psalm 71:6", "Isaiah 46:3-4", "Job 42:12", "Job 42:16"]}, "blessing": {"spirit": ["Numbers 6:24-26", "Ephesians 3:16", "Romans 15:13", "Psalm 23:6"], "soul": ["Psalm 103:2-5", "3 John 1:2", "Psalm 23:3", "Lamentations 3:22-23", "Psalm 118:24"], "body": ["Deuteronomy 33:25", "Psalm 91:16", "Psalm 92:12-14", "Proverbs 9:11", "Isaiah 46:4", "Psalm 65:11"]}};
+const T={
+en:{kicker:"Birthday passages · a spirit, soul and body study",title:"Birthdays and the whole person",intro:"Scripture names only two birthdays, Pharaoh's and Herod's. Many more passages speak of being born, of the day of birth and of the years that follow. Here they are set on the same spirit–soul–body chart as the earlier study.",tagS:"Scripture (KJV)",tagL:"Teaching lens",bss:"The full study: Spirit · Soul · Body →",tap:"Tap a ring to open its passages",nav:["The whole person","Three parts","Four births","Three feasts","The day of birth","A blessing"],
+partsT:"Each part has its own birthday verses",partsL:"Choose spirit, soul or body. The verses are Scripture; the dashed box is Larkin's description of that part, shown as a teaching lens.",
+birthT:"Four births across one life",birthL:"The first birth gives body and a living soul. The new birth makes the spirit alive. The soul grows year by year, and the body waits for its own new birth at the resurrection.",
+feastT:"Three ways a birthday was kept",feastL:"Two feasts ended in death; one ended in worship. Open each card for the verses and the teaching lens.",
+dayT:"When the soul curses its day",dayL:"Job and Jeremiah both cursed the day they were born. Scripture answers their cry with God's word about the womb and about the latter end. Jeremiah 1:5 and Jeremiah 20:14 were spoken of the same man.",cryH:"The soul's cry",ansH:"God's answer",
+blessT:"Build a birthday blessing",blessL:"One verse for the spirit, one for the soul and one for the body, under 1 Thessalonians 5:23. Shuffle for others, then copy it into a card or message.",nameL:"Name (optional)",shuffle:"Shuffle verses",copy:"Copy blessing",copied:"Copied.",copyFail:"Copy was blocked; select the text on the card instead.",forN:"For ",bTitle:"A birthday blessing",
+lensH:"Larkin's chart (teaching lens): ",flens:"Teaching lens",facts:"What Scripture records",verses:"Read the verses",
+names:{spirit:"Spirit",soul:"Soul",body:"Body"},
+luke:"Teaching lens: wisdom → soul · stature → body · favour with God → spirit · favour with man → soul",
+foot:"Verse text: King James Version. Telugu: Bible Society of India Old Version, text from the aruljohn/bible-telugu dataset. Where a range is shortened, … marks the skipped verses. Teaching lens: Clarence Larkin, <i>Dispensational Truth</i> (1918), “The Threefold Nature of Man”; the lens notes and verse summaries are study helps, not Scripture."},
+te:{kicker:"జన్మదిన వాక్యభాగములు · ఆత్మ, ప్రాణము, శరీరము",title:"జన్మదినములు మరియు సంపూర్ణ మనుష్యుడు",intro:"లేఖనములో రెండు జన్మదినములు మాత్రమే పేర్కొనబడినవి: ఫరోది, హేరోదుది. అయితే జన్మించుట, జన్మదినము, తరువాతి సంవత్సరముల గురించి అనేక వాక్యభాగములు ఉన్నవి. వాటిని ఆత్మ–ప్రాణము–శరీరము చిత్రముపై ఉంచాము.",tagS:"లేఖనము (KJV / తెలుగు)",tagL:"బోధనా దృష్టి",bss:"పూర్తి అధ్యయనము: ఆత్మ · ప్రాణము · దేహము →",tap:"వాక్యములు చూడుటకు ఒక వలయమును తాకండి",nav:["సంపూర్ణ మనుష్యుడు","మూడు భాగములు","నాలుగు జన్మలు","మూడు విందులు","జన్మదినము","ఆశీర్వాదము"],
+partsT:"ప్రతి భాగమునకు జన్మదిన వాక్యములు",partsL:"ఆత్మ, ప్రాణము లేదా శరీరము ఎంచుకొనండి. వాక్యములు లేఖనము; గీతల పెట్టె లార్కిన్ వివరణ, బోధనా దృష్టిగా చూపబడినది.",
+birthT:"ఒక జీవితములో నాలుగు జన్మలు",birthL:"మొదటి జన్మ శరీరమును జీవాత్మను ఇచ్చును. నూతన జన్మ ఆత్మను బ్రదికించును. ప్రాణము సంవత్సరము సంవత్సరము ఎదుగును; శరీరము పునరుత్థానమందు తన నూతన జన్మ కొరకు కనిపెట్టును.",
+feastT:"జన్మదినము ఆచరించిన మూడు విధములు",feastL:"రెండు విందులు మరణముతో ముగిసినవి; ఒకటి ఆరాధనతో ముగిసినది. వాక్యములు, బోధనా దృష్టి కొరకు ప్రతి కార్డు తెరువండి.",
+dayT:"ప్రాణము తన దినమును శపించినప్పుడు",dayL:"యోబు, యిర్మీయా ఇద్దరును తాము పుట్టిన దినమును శపించిరి. లేఖనము గర్భము గురించియు, కడవరి స్థితి గురించియు దేవుని మాటతో జవాబిచ్చును. యిర్మీయా 1:5, 20:14 ఒకే మనుష్యుని గురించినవి.",cryH:"ప్రాణము యొక్క మొర",ansH:"దేవుని జవాబు",
+blessT:"జన్మదిన ఆశీర్వాదము తయారు చేయండి",blessL:"1 థెస్స 5:23 క్రింద ఆత్మకు ఒకటి, ప్రాణమునకు ఒకటి, శరీరమునకు ఒకటి. మరికొన్నిటి కొరకు మార్చండి, తరువాత కాపీ చేయండి.",nameL:"పేరు (ఐచ్ఛికము)",shuffle:"వాక్యములు మార్చు",copy:"ఆశీర్వాదము కాపీ",copied:"కాపీ అయినది.",copyFail:"కాపీ నిరోధించబడినది; కార్డులోని వచనమును ఎంచుకొనండి.",forN:"",bTitle:"జన్మదిన ఆశీర్వాదము",
+lensH:"లార్కిన్ చిత్రము (బోధనా దృష్టి): ",flens:"బోధనా దృష్టి",facts:"లేఖనము నమోదు చేసినది",verses:"వాక్యములు చదువండి",
+names:{spirit:"ఆత్మ",soul:"ప్రాణము",body:"శరీరము"},
+luke:"బోధనా దృష్టి: జ్ఞానము → ప్రాణము · వయస్సు → శరీరము · దేవుని దయ → ఆత్మ · మనుష్యుల దయ → ప్రాణము",
+foot:"వాక్య పాఠము: కింగ్ జేమ్స్ వెర్షన్. తెలుగు: బైబిల్ సొసైటీ ఆఫ్ ఇండియా పాత అనువాదము (aruljohn/bible-telugu). … విడిచిన వచనములను సూచించును. బోధనా దృష్టి: క్లారెన్స్ లార్కిన్, <i>Dispensational Truth</i> (1918); దృష్టి గమనికలు అధ్యయన సహాయములు మాత్రమే, లేఖనము కాదు."}};
+const COL={spirit:"var(--sp)",soul:"var(--so)",body:"var(--bo)"};
+const BCOL=["var(--bo)","var(--sp)","var(--so)","var(--wine)"];
+let L="en";try{L=localStorage.getItem("bday-lang")||"en"}catch(e){}
+let part="spirit",birth=0,pick={spirit:0,soul:0,body:0};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t=k=>T[L][k];
+const refLabel=r=>r.replace(/^Psalm /,"Psalm ");
+const vtext=r=>V[r]?V[r][L]:"";
+const vcard=(r,note,col)=>`<div class="v" style="--c:${col||"var(--sp)"}"><div class="ref">${esc(refLabel(r))}</div>${note?`<div class="nt">${esc(note[L])}</div>`:""}<q class="${L==="te"?"te":""}">${esc(vtext(r))}</q></div>`;
+const keyq=(r,extra)=>`${esc(vtext(r))}<b>${esc(r)}${extra?" · "+esc(extra):""}</b>`;
+
+function rings(){
+ const n=t("names"),on=k=>part===k?"on":"off";
+ $("rings").innerHTML=`<svg viewBox="0 0 500 500" role="group" aria-label="${esc(n.spirit)}, ${esc(n.soul)}, ${esc(n.body)}">
+ <defs><radialGradient id="gb" cx=".4" cy=".35"><stop offset="0" stop-color="#cf7454"/><stop offset="1" stop-color="#8f3f26"/></radialGradient>
+ <radialGradient id="gs" cx=".4" cy=".35"><stop offset="0" stop-color="#3fa7a2"/><stop offset="1" stop-color="#1c6461"/></radialGradient>
+ <radialGradient id="gp" cx=".4" cy=".35"><stop offset="0" stop-color="#f0c35a"/><stop offset="1" stop-color="#a57414"/></radialGradient></defs>
+ <circle cx="250" cy="256" r="236" fill="#00000033"/>
+ <g class="r ${on("body")}" data-p="body" tabindex="0" role="button" aria-label="${esc(n.body)}"><circle cx="250" cy="250" r="236" fill="url(#gb)"/><text x="250" y="52" text-anchor="middle" font-size="30">${esc(n.body)}</text><text class="sm" x="250" y="72" text-anchor="middle">${L==="en"?"world-consciousness":"లోక ఎరుక"}</text></g>
+ <g class="r ${on("soul")}" data-p="soul" tabindex="0" role="button" aria-label="${esc(n.soul)}"><circle cx="250" cy="250" r="160" fill="url(#gs)"/><text x="250" y="130" text-anchor="middle" font-size="30">${esc(n.soul)}</text><text class="sm" x="250" y="150" text-anchor="middle">${L==="en"?"self-consciousness":"స్వీయ ఎరుక"}</text></g>
+ <g class="r ${on("spirit")}" data-p="spirit" tabindex="0" role="button" aria-label="${esc(n.spirit)}"><circle cx="250" cy="250" r="84" fill="url(#gp)"/><circle cx="250" cy="250" r="84" fill="none" stroke="#fff8" stroke-width="2"/><text x="250" y="250" text-anchor="middle" font-size="32">${esc(n.spirit)}</text><text class="sm" x="250" y="272" text-anchor="middle">${L==="en"?"God-consciousness":"దేవుని ఎరుక"}</text></g>
+ </svg>`;
+ $("rings").querySelectorAll(".r").forEach(g=>{const go=()=>{part=g.dataset.p;draw();$("parts").scrollIntoView({behavior:"smooth"})};g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
+}
+function parts(){
+ const n=t("names");
+ $("ptabs").innerHTML=["spirit","soul","body"].map(k=>`<button style="--c:${COL[k]}" aria-pressed="${part===k}" data-p="${k}">${esc(n[k])}</button>`).join("");
+ $("ptabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{part=b.dataset.p;draw()});
+ const p=C.parts[part];
+ $("ppanel").innerHTML=`<div class="phead"><h3 style="color:${COL[part]}">${esc(n[part])}</h3></div><div class="lens"><b>${esc(t("lensH"))}</b>${esc(p.lens[L])}</div><div class="vlist">${p.items.map(i=>vcard(i.ref,i.note,COL[part])).join("")}</div>`;
+}
+function births(){
+ $("k3").innerHTML=keyq(C.birthsKey);
+ $("steps").innerHTML=C.births.map((b,i)=>`<button class="st" style="--c:${BCOL[i]}" aria-pressed="${birth===i}" data-i="${i}"><span class="dot">${i+1}</span><span class="tt">${esc(b.title[L])}</span><span class="sb">${esc(b.sub[L])}</span></button>`).join("");
+ $("steps").querySelectorAll(".st").forEach(b=>b.onclick=()=>{birth=+b.dataset.i;births()});
+ const b=C.births[birth];
+ $("bpanel").innerHTML=`<h3 style="margin-bottom:12px;color:${BCOL[birth]}">${birth+1}. ${esc(b.title[L])}</h3>${birth===2?`<div class="lens">${esc(t("luke"))}</div>`:""}<div class="vlist">${b.refs.map(r=>vcard(r,null,BCOL[birth])).join("")}</div>`;
+}
+function feasts(){
+ $("flist").innerHTML=C.feasts.map(f=>`<article class="f" style="--c:${COL[f.tone]}"><header><h3>${esc(f.who[L])}</h3><div style="font-size:14px;opacity:.9">${esc(f.refs.join(" · "))}</div></header><div class="body"><div><b style="font-size:15px">${esc(t("facts"))}</b><ul>${f.facts[L].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><details><summary>${esc(t("verses"))}</summary>${f.refs.map(r=>`<p class="vt ${L==="te"?"te":""}"><b>${esc(r)}</b> ${esc(vtext(r))}</p>`).join("")}</details><div class="lens" style="margin:auto 0 0"><b>${esc(t("flens"))}: </b>${esc(f.lens[L])}</div></div></article>`).join("");
+}
+function day(){
+ $("cry").innerHTML=`<h3 style="color:var(--bo)">${esc(t("cryH"))}</h3>`+C.cursed.cry.map(r=>vcard(r,null,"var(--bo)")).join("");
+ $("ans").innerHTML=`<h3 style="color:var(--sp)">${esc(t("ansH"))}</h3>`+C.cursed.answer.map(r=>vcard(r,null,"var(--sp)")).join("");
+}
+function blessText(){
+ const nm=$("nm").value.trim(),n=t("names");
+ const lines=["spirit","soul","body"].map(k=>{const r=C.blessing[k][pick[k]%C.blessing[k].length];return {k,r}});
+ return {nm,lines,n};
+}
+function bless(){
+ const {nm,lines,n}=blessText();
+ $("bcard").innerHTML=`<h3>${esc(t("bTitle"))}${nm?`<br><span style="font-size:22px">${esc(t("forN")+nm)}</span>`:""}</h3><p class="${L==="te"?"te":""}" style="font-style:italic;margin:0 0 6px">${esc(vtext("1 Thessalonians 5:23"))}</p><p style="font-size:14px;margin:0 0 10px;color:var(--sp)">1 Thessalonians 5:23</p>`+lines.map(x=>`<div class="row"><b style="color:${COL[x.k]}">${esc(n[x.k])} · ${esc(x.r)}</b><span class="${L==="te"?"te":""}">${esc(vtext(x.r))}</span></div>`).join("");
+}
+function shuffle(){for(const k in pick){const len=C.blessing[k].length;let r;do{r=Math.floor(Math.random()*len)}while(len>1&&r===pick[k]%len);pick[k]=r}bless()}
+function draw(){
+ document.documentElement.lang=L==="te"?"te":"en";
+ document.querySelectorAll("[data-i]").forEach(e=>{const v=t(e.dataset.i);if(typeof v==="string"){if(e.dataset.i==="foot")e.innerHTML=v;else e.textContent=v}});
+ $("lEn").setAttribute("aria-pressed",L==="en");$("lTe").setAttribute("aria-pressed",L==="te");
+ $("nav").innerHTML=["whole","parts","births","feasts","day","bless"].map((id,i)=>`<a href="#${id}">${esc(t("nav")[i])}</a>`).join("");
+ $("k1").innerHTML=keyq("1 Thessalonians 5:23");$("k2").innerHTML=keyq("Luke 2:52");
+ rings();parts();births();feasts();day();bless();
+}
+$("lEn").onclick=()=>{L="en";try{localStorage.setItem("bday-lang",L)}catch(e){}draw()};
+$("lTe").onclick=()=>{L="te";try{localStorage.setItem("bday-lang",L)}catch(e){}draw()};
+$("nm").addEventListener("input",bless);
+$("shuf").onclick=shuffle;
+$("copy").onclick=async()=>{const {nm,lines,n}=blessText();const txt=[t("bTitle")+(nm?" — "+t("forN")+nm:""),"",vtext("1 Thessalonians 5:23")+" (1 Thessalonians 5:23)","",...lines.map(x=>`${n[x.k]} — ${vtext(x.r)} (${x.r})`)].join("\n");try{await navigator.clipboard.writeText(txt);$("copied").textContent=t("copied")}catch(e){$("copied").textContent=t("copyFail")}};
+shuffle();draw();
+}
+</script>
+</body>
+</html>
