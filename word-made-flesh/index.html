@@ -390,7 +390,7 @@ const ORDER = ["overview", ...S.map(s=>s.id)];
 function overview(){
   return `<section class="view" id="v-overview">
     <h2 style="font-size:36px">How the four fit together</h2>
-    <p class="intro">Four messages of 10–15 minutes, one argument: the eternal plan of God, arranged in history, cleared of tradition, and received by faith. Choose a session to open it.</p>
+    <p class="intro">Four messages, one argument: the eternal plan of God, arranged in history, cleared of tradition, and received by faith. Choose a session to open it.</p>
     <div class="flow">Planned <i>→</i> Arranged <i>→</i> Revealed <i>→</i> Received</div>
     <div class="arc">${S.map(s=>`<button class="scard" style="--c:${s.c}" data-go="${s.id}">
       <div class="n">${s.n}</div><h3>${s.title}</h3><div class="q">${s.q}</div><span class="verb">${s.verb}</span></button>`).join("")}</div>
