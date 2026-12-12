@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Word Made Flesh — Four Short Messages</title>
+<meta name="description" content="Four short scriptural messages on the coming of Christ: the purpose, the circumstances, the myths and the blessings, with the thread of His spirit, soul and body.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0d1530; --night2:#16214a; --ink:#1d2333; --muted:#5b6275;
+  --parch:#fbf7ee; --card:#ffffff; --line:#e6dfcf;
+  --gold:#c99a2e; --gold2:#f2d27a; --red:#a63d40; --green:#3f7d5c; --blue:#3b5ba5; --plum:#6b4a8b;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--parch);line-height:1.6;font-size:16px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.2;margin:0 0 .4em}
+a{color:var(--blue)}
+button{font-family:inherit}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(13,21,48,.96);backdrop-filter:blur(6px);color:#fff}
+.bar-in{max-width:1080px;margin:auto;display:flex;align-items:center;gap:8px;padding:8px 12px}
+.home-link{flex:none;color:var(--gold);text-decoration:none;font-size:13px;font-weight:600;padding:6px 10px 6px 2px;border-right:1px solid rgba(255,255,255,.18);white-space:nowrap}
+.bar nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav button{background:none;border:0;color:#cfd6f3;font-size:13px;padding:6px 11px;border-radius:20px;white-space:nowrap;cursor:pointer}
+.bar nav button.active{background:var(--gold);color:var(--night);font-weight:600}
+.progress{height:3px;background:var(--gold);width:0;transition:width .3s}
+
+/* hero */
+.hero{background:radial-gradient(ellipse at 70% 10%,#2b3a78 0%,var(--night) 60%);color:#fff;padding:52px 18px 58px;position:relative;overflow:hidden}
+.hero-in{max-width:860px;margin:auto;position:relative;z-index:2}
+.kicker{color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.hero h1{font-size:clamp(38px,7vw,62px);color:#fff}
+.hero .sub{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,3.4vw,27px);color:var(--gold2);margin-bottom:20px}
+.thesis{background:rgba(255,255,255,.07);border-left:3px solid var(--gold);padding:14px 18px;border-radius:0 10px 10px 0;font-size:17px}
+.thesis b{color:var(--gold2)}
+#stars{position:absolute;inset:0;z-index:1}
+
+/* layout */
+.wrap{max-width:1080px;margin:auto;padding:34px 16px 30px}
+.view{display:none;animation:fade .35s}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.intro{color:var(--muted);max-width:760px}
+.ref{font-size:12px;font-weight:600;text-decoration:none;background:#eef1fa;color:var(--blue);padding:1px 7px;border-radius:12px;white-space:nowrap}
+.ref:hover{background:var(--blue);color:#fff}
+.note{display:block;background:#fff8e3;border:1px dashed #d9bd6a;border-radius:10px;padding:8px 12px;font-size:13.5px;margin:8px 0;color:#5a4a1e}
+.note:before{content:"Outside Scripture · ";font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a0802a}
+
+/* overview */
+.arc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 10px;position:relative}
+@media(max-width:820px){.arc{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.arc{grid-template-columns:1fr}}
+.scard{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:var(--radius);padding:16px;cursor:pointer;text-align:left;transition:transform .15s,box-shadow .15s}
+.scard:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(13,21,48,.1)}
+.scard .n{font-family:"Cormorant Garamond",serif;font-size:40px;font-weight:700;color:var(--c);line-height:1}
+.scard h3{font-size:24px;margin:.2em 0 .1em}
+.scard .q{font-size:14px;color:var(--muted)}
+.scard .verb{display:inline-block;margin-top:10px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--c);border-radius:10px;padding:2px 9px}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--night);margin:18px 0}
+.flow i{color:var(--gold);font-style:normal}
+
+/* thread */
+.thread-box{background:var(--night);color:#fff;border-radius:var(--radius);padding:20px;margin-top:26px}
+.thread-box h2{color:var(--gold2);font-size:28px}
+.tabs3{display:flex;gap:6px;margin:12px 0}
+.tabs3 button{flex:1;border:1px solid rgba(255,255,255,.25);background:transparent;color:#dfe4f7;border-radius:10px;padding:8px;font-size:14px;cursor:pointer}
+.tabs3 button.on{background:var(--gold);color:var(--night);border-color:var(--gold);font-weight:600}
+.tcols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:700px){.tcols{grid-template-columns:1fr}}
+.tcol{background:rgba(255,255,255,.07);border-radius:10px;padding:12px;font-size:14.5px}
+.tcol .lab{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);margin-bottom:4px}
+.tcol .ref{background:rgba(255,255,255,.14);color:#fff}
+
+/* session */
+.shead{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+.shead .badge{flex:none;width:56px;height:56px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700}
+.shead .tag{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--c);font-weight:600}
+.shead h2{font-size:clamp(30px,5vw,44px);margin:0}
+.shead .st{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--muted)}
+.big{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;font-size:18px;margin:16px 0}
+.big b{color:var(--c)}
+.verse{background:var(--night);color:#fff;border-radius:var(--radius);padding:18px 20px;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;line-height:1.45;margin:14px 0}
+.verse cite{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:12px;color:var(--gold2);margin-top:6px;letter-spacing:.06em}
+.opening{color:var(--muted);font-size:16px;margin:12px 0 18px}
+.opening b{color:var(--ink)}
+.tools{display:flex;justify-content:space-between;align-items:center;margin:22px 0 8px;gap:8px;flex-wrap:wrap}
+.tools h3{font-size:26px;margin:0}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--c,var(--gold))}
+details.pt{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:10px 0;overflow:hidden}
+details.pt summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;gap:12px;align-items:center}
+details.pt summary::-webkit-details-marker{display:none}
+details.pt summary .pn{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--c);color:var(--c);display:grid;place-items:center;font-weight:600;font-size:14px}
+details.pt summary .ph{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;flex:1;line-height:1.2}
+details.pt summary .chev{transition:transform .2s;color:var(--muted)}
+details.pt[open] summary .chev{transform:rotate(90deg)}
+details.pt .body{padding:0 18px 14px 58px}
+@media(max-width:560px){details.pt .body{padding:0 14px 14px 16px}}
+.body ul{margin:.3em 0;padding-left:18px}
+.body li{margin:.35em 0}
+.home{background:#f4efe2;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+.home b:first-child{color:var(--c)}
+table.t{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px;background:var(--card);border-radius:10px;overflow:hidden}
+table.t th{background:var(--night);color:var(--gold2);text-align:left;padding:8px 10px;font-weight:600;font-size:13px}
+table.t td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+
+/* world vs scripture */
+.ws{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.wsc{border-radius:var(--radius);padding:16px;cursor:pointer;min-height:130px;transition:background .3s,color .3s;border:2px solid #e3c9c9;background:#fdeeee;position:relative}
+.wsc .lab{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.wsc .txt{font-size:16px;margin-top:6px}
+.wsc .tap{position:absolute;bottom:8px;right:12px;font-size:11px;color:var(--muted)}
+.wsc.on{background:#eaf5ef;border-color:#a9d2bb}
+.wsc.on .lab{color:var(--green)}
+
+/* myths */
+.myths{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.flip{perspective:1000px;height:260px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;overflow:auto}
+.front{background:var(--night);color:#fff}
+.front .lab{color:#f19a9c;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.front h3{font-size:25px;color:#fff;margin-top:8px}
+.front .tapx{margin-top:auto;font-size:12px;color:var(--gold2)}
+.back{background:var(--card);border:2px solid var(--green);transform:rotateY(180deg);font-size:14px}
+.back .lab{color:var(--green);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.back .note{font-size:12.5px}
+
+/* responses */
+.resp{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.rc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:12px;font-size:14px}
+.rc.neg{border-left-color:var(--red)}
+.rc b{font-family:"Cormorant Garamond",serif;font-size:20px;display:block}
+
+/* takeaways */
+.take{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+@media(max-width:760px){.take{grid-template-columns:1fr}}
+.tk{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:var(--radius);padding:14px;font-size:15px}
+.tk .lab{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.close{background:radial-gradient(ellipse at 80% 0%,#2b3a78 0%,var(--night) 70%);color:#fff;border-radius:var(--radius);padding:22px;margin:22px 0 10px;font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.4}
+.close .ref{background:rgba(255,255,255,.14);color:#fff;font-family:Inter,sans-serif}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.pager button{flex:1;max-width:48%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;cursor:pointer;text-align:left;font-size:14px}
+.pager button.nx{text-align:right;margin-left:auto}
+.pager button small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.pager button span{font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600}
+.related{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.related a{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:13.5px;text-decoration:none;font-weight:600}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:20px 16px 40px}
+.kbd{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="home-link" href="../">← All studies</a>
+    <nav id="nav"></nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</div>
+
+<header class="hero">
+  <canvas id="stars"></canvas>
+  <div class="hero-in">
+    <div class="kicker">Four short messages · Scripture explaining Scripture</div>
+    <h1>The Word Made Flesh</h1>
+    <div class="sub">The reason, not the season</div>
+    <div class="thesis">The Child in the manger is <b>the Lamb planned before the foundation of the world</b>. Each message moves from the world's version of the story to what Scripture actually says.</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="views"></div>
+  <div class="kbd">Tip: use the ← → arrow keys to move between sessions.</div>
+</div>
+
+<footer>Quotations from the KJV. Reference links open BibleGateway. Notes marked “Outside Scripture” are history or interpretation, kept separate from the text itself.</footer>
+
+<script>
+const BG = r => "https://www.biblegateway.com/passage/?search=" + encodeURIComponent(r) + "&version=KJV";
+const BOOKS = "Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|1 Samuel|2 Samuel|1 Kings|2 Kings|1 Chronicles|2 Chronicles|Job|Psalms?|Proverbs|Isaiah|Jeremiah|Daniel|Hosea|Micah|Matthew|Mark|Luke|John|Acts|Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|Colossians|1 Thessalonians|1 Timothy|2 Timothy|Titus|Hebrews|1 Peter|2 Peter|1 John|Revelation";
+const REF_RE = new RegExp("\\b(" + BOOKS + ") (\\d+(?::\\d+(?:[–-]\\d+)?(?:, ?\\d+(?:[–-]\\d+)?)*)?(?:[–-]\\d+)?)", "g");
+// Format: *italic*, **bold**, [[note]] = outside Scripture; Bible references become links.
+function fmt(s){
+  s = s
+    .replace(/\[\[(.+?)\]\]/g,'<span class="note">$1</span>')
+    .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+    .replace(/\*(.+?)\*/g,'<i>$1</i>');
+  // link references, but never inside a link that is already there
+  return s.split(/(<a [^>]*>.*?<\/a>)/).map(part => part.startsWith("<a ") ? part :
+    part.replace(REF_RE,(m,b,c)=>`<a class="ref" target="_blank" rel="noopener" href="${BG(b+" "+c.replace(/–/g,"-"))}">${m}</a>`)).join("");
+}
+const L = a => "<ul>" + a.map(x=>"<li>"+fmt(x)+"</li>").join("") + "</ul>";
+
+const S = [
+{
+  id:"s1", n:1, c:"#6b4a8b", title:"The Purpose", st:"“A body hast thou prepared me”", q:"Why did He come?", verb:"Planned",
+  big:"He is the only person ever born in order to die. <b>The cradle was always headed for the cross.</b>",
+  verse:["A body hast thou prepared me… Lo, I come… to do thy will, O God… the offering of the body of Jesus Christ once for all.","Hebrews 10:5, 7, 10"],
+  opening:"Most birthdays celebrate the start of a life. Scripture describes this birth as the start of a sacrifice. Before He was laid in a manger, the Son said to the Father, “Lo, I come.”",
+  points:[
+    ["Who was born: a birth unlike any other", L([
+      "**He existed before He was born.** His *“goings forth have been from of old, from everlasting”* (Micah 5:2). *“Before Abraham was, I am”* (John 8:58). He shared the Father's glory “before the world was” (John 17:5). Every other birth begins a person; this birth began a human life for a Person who already was.",
+      "**He chose to be born.** No one else ever has. *“Lo, I come”* (Hebrews 10:7). He “made himself of no reputation, and took upon him the form of a servant” (Philippians 2:6–7).",
+      "**God became man without ceasing to be God.** “The Word was God… and the Word was made flesh” (John 1:1, 14). *“In him dwelleth all the fulness of the Godhead bodily”* (Colossians 2:9).",
+      "**He was born holy.** The angel called Him *“that holy thing”* (Luke 1:35). He is the last Adam, not born under the first Adam's fall (Romans 5:12–19; 1 Corinthians 15:45–47). He was tempted in all points, “yet without sin” (Hebrews 4:15).",
+      "**Only a God-man could stand between.** There is “one mediator between God and men, the man Christ Jesus” (1 Timothy 2:5). He had to be man to die for men, and God for His sacrifice to be enough (Hebrews 2:14, 17). Only a near kinsman could redeem (Leviticus 25:25; Ruth 3:12–13). So He became our kin."
+    ]) + `<div class="home"><b>Fully man: spirit, soul and body.</b> ${fmt("Man is “spirit and soul and body” (1 Thessalonians 5:23), and He was “in all things made like unto his brethren” (Hebrews 2:17). Luke shows all three right after the birth: the child “waxed strong in *spirit*, filled with wisdom” (Luke 2:40) and “increased in wisdom and *stature*” (Luke 2:52). See the thread on the overview page.")}</div>` + `<div class="home"><b>Point it home:</b> The wonder is not that a baby was born. It is who the baby was.</div>`],
+    ["It was planned before it happened", L([
+      "The Lamb was *“foreordained before the foundation of the world, but was manifest in these last times for you”* (1 Peter 1:19–20). See also Revelation 13:8, Ephesians 1:4 and 2 Timothy 1:9.",
+      "Bethlehem was not God's Plan B. The first gospel promise was given on the same day sin entered: the seed of the woman would bruise the serpent's head (Genesis 3:15).",
+      "God never reacts. He reveals a plan He already made."
+    ])],
+    ["He told us why He came", fmt("In His own words, Jesus said He came:") + L([
+      "to seek and to save the lost (Luke 19:10)",
+      "to give His life a ransom for many (Mark 10:45)",
+      "to call sinners to repentance (Mark 2:17)",
+      "to give life, and life more abundantly (John 10:10)",
+      "to bear witness to the truth (John 18:37)",
+      "to fulfil the law and the prophets (Matthew 5:17)"
+    ]) + "<p>" + fmt("The apostles add that He came to save sinners (1 Timothy 1:15) and to destroy the works of the devil (1 John 3:8).") + "</p>" + `<div class="home"><b>Point it home:</b> Not one of these purposes is “to be celebrated once a year.” Every one of them leads to the cross.</div>`],
+    ["Born to die", L([
+      "He was “made a little lower than the angels *for the suffering of death*” (Hebrews 2:9). He took flesh and blood so that He could die our death (Hebrews 2:14).",
+      "He offered every part of Himself: <ul><li>" + fmt("**His body:** He “bare our sins in his own body on the tree” (1 Peter 2:24; Hebrews 10:10).") + "</li><li>" + fmt("**His soul:** “Thou shalt make his soul an offering for sin… he hath poured out his soul unto death” (Isaiah 53:10, 12). “My soul is exceeding sorrowful, even unto death” (Matthew 26:38).") + "</li><li>" + fmt("**His spirit:** “Father, into thy hands I commend my spirit” (Luke 23:46).") + "</li></ul>",
+      "At His birth He was wrapped and laid in a manger (Luke 2:7). At His death He was wrapped in linen and laid in another man's tomb (Luke 23:53). Luke frames His earthly life between those two wrappings."
+    ])],
+    ["The story: “Where is the lamb?” (Genesis 22)", L([
+      "Isaac carries the wood up the mountain and asks, “Where is the lamb?” (Genesis 22:7). Abraham answers, *“God will provide himself a lamb”* (Genesis 22:8).",
+      "The question hangs over Scripture for about 2,000 years. Then John the Baptist answers it: *“Behold the Lamb of God, which taketh away the sin of the world”* (John 1:29).",
+      "“Thine only son Isaac, whom thou lovest” (Genesis 22:2) and “his only begotten Son” (John 3:16).",
+      "Isaac carried the wood (Genesis 22:6), and Jesus bore His cross (John 19:17).",
+      "Moriah is the mountain where the temple was later built (2 Chronicles 3:1)."
+    ])]
+  ],
+  world:[["Family, giving and goodwill","He came to save sinners (1 Timothy 1:15)"],["A sweet baby to admire","He came as the Lamb to be offered (Hebrews 10:10)"],["Exchanging gifts","He came to give Himself for us (Titus 2:14; Galatians 2:20)"]],
+  take:["God plans, God promises, God provides (Genesis 3:15, then Genesis 22:8, then John 1:29).","You cannot understand the cradle apart from the cross.","Each time you see a manger scene, ask Isaac's question: “Where is the Lamb?” Then answer it personally with John 1:29."],
+  close:"He was born so that He could die, and He died so that we could be born again (John 3:3; 1 Peter 1:3)."
+},
+{
+  id:"s2", n:2, c:"#3b5ba5", title:"The Circumstances", st:"“When the fulness of the time was come”", q:"How did God arrange His coming?", verb:"Arranged",
+  big:"None of the circumstances of His birth were accidents. <b>The timing, the place, the family line, the poverty and even the hostility were each written beforehand.</b>",
+  verse:["When the fulness of the time was come, God sent forth his Son, made of a woman, made under the law, to redeem them that were under the law.","Galatians 4:4–5"],
+  opening:"From below, that night looked like a series of inconveniences: a tax decree, a long road, a full guest room, a feeding trough. From above, every detail was a promise being kept.",
+  points:[
+    ["The right time", L([
+      "“The fulness of the time” (Galatians 4:4). God set the clock, not Rome.",
+      "The sceptre would not depart from Judah until Shiloh came (Genesis 49:10).",
+      "Daniel's seventy weeks set Messiah's coming *before* the city and the sanctuary would be destroyed (Daniel 9:24–26). He came, and Jerusalem fell a generation later.",
+      "Jesus began His ministry by announcing it: *“The time is fulfilled”* (Mark 1:15)."
+    ])],
+    ["The right place, moved by the wrong man", L([
+      "Micah named the town seven centuries ahead: Bethlehem Ephratah, the one *“whose goings forth have been from of old, from everlasting”* (Micah 5:2).",
+      "Mary lived in Nazareth. So God moved the most powerful man in the world: Caesar Augustus issued a decree, and the family went to Bethlehem (Luke 2:1–4). *“The king's heart is in the hand of the LORD”* (Proverbs 21:1).",
+      "Bethlehem's own history foreshadows Him: Rachel's sorrow is buried there (Genesis 35:19). The tower of the flock, Migdal Edar, stood just beyond it (Genesis 35:21), and Micah says, *“O tower of the flock… unto thee shall it come, even the first dominion”* (Micah 4:8), right before Micah 5:2. Boaz the kinsman-redeemer lived there (Ruth 2–4), and David the shepherd-king was anointed there (1 Samuel 16).",
+      "So the announcement went first to shepherds in Bethlehem's fields (Luke 2:8), where the Good Shepherd (John 10:11) and the Lamb was born."
+    ])],
+    ["The right line, and a curse God worked around", L([
+      "God cursed King Jeconiah (Coniah): no seed of his would prosper sitting on David's throne (Jeremiah 22:30).",
+      "Joseph is in Jeconiah's line (Matthew 1:11–12, “Jechonias”). Jesus receives Joseph's *legal* right to the throne but not Joseph's seed, because He was born of a virgin (Matthew 1:16, 18–23; Isaiah 7:14).",
+      "Luke traces a second line to David through Nathan, not Solomon (Luke 3:31). [[That this is Mary's line is the widely held understanding; the text does not say so in as many words.]]"
+    ]) + `<div class="home"><b>Point it home:</b> The virgin birth is not a decoration on the story. It is how God kept His promise to David without breaking His word against Jeconiah.</div>`],
+    ["Lowly and opposed", L([
+      "**Poor:** At the purification, Mary offered two turtledoves (Luke 2:22–24). The Law allowed that offering only *“if she be not able to bring a lamb”* (Leviticus 12:8). They could not afford a lamb, yet they were carrying the Lamb. *“Though he was rich, yet for your sakes he became poor”* (2 Corinthians 8:9).",
+      "**No room:** He was laid in a manger because there was no room in the guest room (Luke 2:7). Luke uses the same word for the “guestchamber” of the Last Supper (Luke 22:11). There was no room for Him at His birth, yet before His death He made room for His own.",
+      "**Hunted:** Herod sought to kill the child (Matthew 2:13–18). The flight to Egypt fulfils *“Out of Egypt have I called my son”* (Hosea 11:1), and the weeping near Bethlehem fulfils “Rachel weeping for her children” (Jeremiah 31:15).",
+      "**Behind the scenes:** The dragon stood before the woman, ready to devour her child as soon as it was born, and the child was caught up to God (Revelation 12:4–5)."
+    ])]
+  ],
+  world:[["It was a series of unlucky circumstances","Every detail fulfilled a written word (Micah 5:2; Hosea 11:1; Leviticus 12:8)"],["God shows up where things are comfortable","He “made himself of no reputation” (Philippians 2:7)"],["Rulers and powers decide history","God moves rulers to fulfil His word (Proverbs 21:1; Luke 2:1)"]],
+  take:["God uses world events, even decrees and tyrants, to carry out His word exactly.","Circumstances do not write God's story. God's word writes the circumstances (Romans 8:28).","Be like Simeon and Anna (Luke 2:25–38). Read your circumstances through the promises, not through the headlines."],
+  close:"Caesar thought he was counting his people. God was bringing His Son to Bethlehem."
+},
+{
+  id:"s3", n:3, c:"#a63d40", title:"The Myths", st:"“That thou mightest know the certainty”", q:"What does the text actually say?", verb:"Revealed",
+  big:"The world's version of the birth is mostly tradition layered on top of the text. <b>The real account is more striking than the decorations.</b>",
+  verse:["That thou mightest know the certainty of those things… For we have not followed cunningly devised fables.","Luke 1:4 · 2 Peter 1:16"],
+  opening:"If you had only the nativity scene on the shelf, how much of it could you find in your Bible? Open the two accounts, Matthew 1–2 and Luke 1–2, and check. Tap each card below.",
+  points:[
+    ["Why it matters", L([
+      "Jesus warned that tradition can make *“the word of God of none effect”* (Mark 7:13). Tradition does not start by contradicting the word. It starts by adding to it, and then it replaces it (Mark 7:8).",
+      "Paul warns against being spoiled “after the tradition of men… and not after Christ” (Colossians 2:8).",
+      "The Bereans checked even Paul against the Scriptures (Acts 17:11)."
+    ])],
+    ["What is written and what is assumed", "<p>Tap a card to turn it from the common picture to what the text says.</p><div class='myths' id='myths'></div>"],
+    ["Be scriptural in how you correct, too", L([
+      "Jeremiah 10:3–4 is often quoted against decorated trees. In context, though, it describes carving an idol from a tree and covering it in silver and gold, an idol that “cannot speak” and “must needs be borne” (Jeremiah 10:5, 8–9). Do not fight tradition with a verse taken out of context.",
+      "Scripture never commands us to commemorate His birth. It does command us to remember His death: *“This do in remembrance of me”* (Luke 22:19; 1 Corinthians 11:26).",
+      "Scripture also leaves days to conscience: *“Let every man be fully persuaded in his own mind”* (Romans 14:5–6). Days are a shadow; *“the body is of Christ”* (Colossians 2:16–17). So don't judge a brother over a day, and don't let the day replace the substance."
+    ])],
+    ["The most dangerous myth: a baby who makes no demands", L([
+      "The world is comfortable with a Child who stays in the manger.",
+      "Herod also said he wanted “to worship him” (Matthew 2:8). Words of worship can hide a heart that wants Him gone.",
+      "That Child is now the risen Lord: *“I am he that liveth, and was dead; and, behold, I am alive for evermore”* (Revelation 1:17–18). He *“now commandeth all men every where to repent”* (Acts 17:30–31)."
+    ])]
+  ],
+  world:[["Three kings visited the manger","Wise men, number unknown, came to a house (Matthew 2:1, 11)"],["Angels sang carols","The angels were “praising God, and saying” (Luke 2:13)"],["The date is part of the faith","Scripture gives the Person, not the date (Luke 2:11)"]],
+  take:["Tradition adds to the word, and then replaces it (Mark 7:8–13).","Prove all things and hold fast that which is good (1 Thessalonians 5:21).","Read Matthew 1–2 and Luke 1–2 at one sitting. Separate what is written from what you assumed."],
+  close:"Take away the decorations and you lose nothing, because what is left is the Word made flesh (John 1:14)."
+},
+{
+  id:"s4", n:4, c:"#3f7d5c", title:"The Blessings", st:"“Good tidings of great joy”", q:"What does His coming bring us?", verb:"Received",
+  big:"The world's blessings of the season are wrapped and then forgotten. <b>The blessings of His coming are eternal, and every person in the account had to respond to them.</b>",
+  verse:["Behold, I bring you good tidings of great joy, which shall be to all people. For unto you is born this day in the city of David a Saviour, which is Christ the Lord.","Luke 2:10–11"],
+  opening:"The angel did not say “unto them” or “unto the religious.” He said “unto <i>you</i>.” The first people invited were shepherds working the night shift.",
+  points:[
+    ["Three titles, three blessings (Luke 2:11)", L([
+      "**A Saviour:** “He shall save his people from their sins” (Matthew 1:21). The blessing is forgiveness.",
+      "**Christ, the Anointed One:** our Prophet, Priest and King in one Person (Acts 3:22; Hebrews 4:14; Revelation 19:16). The blessing is a Mediator who also reigns.",
+      "**The Lord:** every knee shall bow (Philippians 2:9–11). The blessing is a rightful Master, who is also good."
+    ])],
+    ["Immanuel, from the manger to forever", "<table class='t'><tr><th>Step</th><th>God with us</th></tr>" + [
+      ["1. With us in the flesh","Matthew 1:23; Isaiah 7:14"],["2. With us always","Matthew 28:20"],["3. In us: “Christ in you, the hope of glory”","Colossians 1:27"],["4. We with Him forever","1 Thessalonians 4:17; Revelation 21:3"]
+    ].map(r=>`<tr><td>${fmt(r[0])}</td><td>${fmt(r[1])}</td></tr>`).join("") + "</table><p>The manger is step one of a plan that ends with God dwelling with His people forever.</p>"],
+    ["What His coming brings", L([
+      "**Peace with God**, not just peace as a mood (Luke 2:14; Romans 5:1). He made peace “through the blood of his cross” (Colossians 1:20).",
+      "**Adoption:** “Thou art no more a servant, but a son” (Galatians 4:5–7).",
+      "**Light to the Gentiles** (Luke 2:32; Isaiah 9:2; Isaiah 49:6). “All people” (Luke 2:10) includes us.",
+      "**Every spiritual blessing** in heavenly places in Christ (Ephesians 1:3).",
+      "**Eternal life:** “He that hath the Son hath life” (1 John 5:11–12; John 3:16; Romans 6:23).",
+      "*“Thanks be unto God for his unspeakable gift”* (2 Corinthians 9:15)."
+    ])],
+    ["The whole person redeemed", "<p>In Session 1 He took a whole human nature, spirit, soul and body, and offered every part of it.</p><table class='t'><tr><th>He offered His…</th><th>So we receive…</th></tr>" + [
+      ["**Body** on the tree (1 Peter 2:24)","the redemption of our body (Romans 8:23) and a body like His glorious body (Philippians 3:21)"],
+      ["**Soul** poured out unto death (Isaiah 53:12)","rest unto our souls (Matthew 11:29) and the salvation of our souls (1 Peter 1:9)"],
+      ["**Spirit** committed to the Father (Luke 23:46)","new birth of the Spirit (John 3:6), with the Spirit bearing witness with our spirit (Romans 8:16)"]
+    ].map(r=>`<tr><td>${fmt(r[0])}</td><td>${fmt(r[1])}</td></tr>`).join("") + "</table><p>" + fmt("His soul was not left in hell, and His body did not see corruption (Acts 2:27, 31). He rose whole: “handle me, and see” (Luke 24:39). *“I pray God your whole spirit and soul and body be preserved blameless unto the coming of our Lord Jesus Christ”* (1 Thessalonians 5:23).") + "</p><div class='home'><b>Point it home:</b> He became our kin in every part of our being, so that He could redeem every part of our being.</div>"],
+    ["Everyone in the account responded", "<div class='resp' id='resp'></div><div class='home'><b>Point it home:</b> The scribes knew Micah 5:2 by heart and stayed home. Knowing the verse is not the same as coming to the Person.</div>"]
+  ],
+  world:[["Blessings are gifts that are opened and forgotten","Every spiritual blessing, and eternal (Ephesians 1:3; 1 John 5:11)"],["Peace on earth is a feeling for the season","Peace with God through His blood (Romans 5:1; Colossians 1:20)"],["The season of giving ends after one day","“His unspeakable gift” (2 Corinthians 9:15)"]],
+  take:["Announcement, then response. Every person who heard the news did something with it.","Good tidings demand a response. Doing nothing is the scribes' response.","Choose one response: come (shepherds), ponder (Mary), tell (Anna), or worship and give (wise men). If you have never received Him, start with John 1:12."],
+  close:"He came once to a manger to bear the sins of many. *“Unto them that look for him shall he appear the second time without sin unto salvation”* (Hebrews 9:28). The question is not whether you will celebrate His coming, but whether you are ready for it (2 Corinthians 6:2)."
+}];
+
+const MYTHS = [
+  ["Three kings","“Wise men from the east” (Matthew 2:1). Their number is not given; only the gifts are counted (Matthew 2:11). [[Calling them kings, and counting three, came from later tradition.]]"],
+  ["Wise men at the manger with the shepherds","The shepherds found “the babe” in a manger (Luke 2:16). The wise men came “into the house” and saw “the young child” (Matthew 2:11). Herod killed boys “two years old and under, according to the time” (Matthew 2:16)."],
+  ["The star guided the shepherds","An angel told the shepherds (Luke 2:9–12). The star was for the wise men (Matthew 2:2, 9)."],
+  ["The angels sang","“Praising God, and saying” (Luke 2:13–14). It was the morning stars that “sang together” at creation (Job 38:7)."],
+  ["An innkeeper turned them away","No innkeeper is mentioned. There was simply “no room for them in the inn” (Luke 2:7)."],
+  ["Born the night they arrived, after a donkey ride","“While they were there, the days were accomplished” (Luke 2:6). No donkey is mentioned."],
+  ["Born in a stable or a cave","Only a manger is mentioned (Luke 2:7, 12, 16)."],
+  ["Born on December 25","Scripture gives no date. The shepherds were in the fields at night (Luke 2:8). [[The date was set by church tradition centuries later; it is first clearly recorded in Rome in the 4th century.]]"],
+  ["Mary, ever-virgin and someone to pray to","Joseph “knew her not *till*” the birth (Matthew 1:25), and Jesus had brothers and sisters (Matthew 13:55–56). Mary called God “my Saviour” (Luke 1:47). Jesus redirected a blessing on His mother to “they that hear the word of God, and keep it” (Luke 11:27–28)."],
+  ["Gifts exchanged with one another","The only gifts in the account were given *to Him* (Matthew 2:11)."]
+];
+const RESP = [
+  ["Shepherds","Came with haste, then made it known abroad","Luke 2:15–17, 20",1],
+  ["Mary","Kept these things and pondered them","Luke 2:19",1],
+  ["Simeon","Took Him in his arms, ready to depart in peace","Luke 2:28–30",1],
+  ["Anna","Spoke of Him to all who looked for redemption","Luke 2:38",1],
+  ["Wise men","Worshipped, gave, and went home another way","Matthew 2:11–12",1],
+  ["Scribes","Knew the right verse, but did not make the short trip to Bethlehem","Matthew 2:4–6",0],
+  ["Herod","Was troubled and tried to destroy Him","Matthew 2:3, 16",0]
+];
+const THREAD = {
+  body:["“A body hast thou prepared me” (Hebrews 10:5). He grew in stature (Luke 2:52), was weary (John 4:6) and thirsted (John 19:28).","He “bare our sins in his own body on the tree” (1 Peter 2:24; Hebrews 10:10).","The redemption of our body (Romans 8:23) and a body like His glorious body (Philippians 3:21)."],
+  soul:["He increased in wisdom (Luke 2:52). “My soul is exceeding sorrowful” (Matthew 26:38). “Now is my soul troubled” (John 12:27).","“Thou shalt make his soul an offering for sin… he hath poured out his soul unto death” (Isaiah 53:10, 12). His soul was not left in hell (Acts 2:27).","Rest unto your souls (Matthew 11:29) and the salvation of your souls (1 Peter 1:9)."],
+  spirit:["He “waxed strong in spirit” (Luke 2:40). He “perceived in his spirit” (Mark 2:8) and was “troubled in spirit” (John 13:21).","“Father, into thy hands I commend my spirit” (Luke 23:46).","Born of the Spirit (John 3:6), with the Spirit bearing witness with our spirit (Romans 8:16)."]
+};
+
+/* ---------- render ---------- */
+const views = document.getElementById("views"), nav = document.getElementById("nav");
+const ORDER = ["overview", ...S.map(s=>s.id)];
+
+function overview(){
+  return `<section class="view" id="v-overview">
+    <h2 style="font-size:36px">How the four fit together</h2>
+    <p class="intro">Four messages of 10–15 minutes, one argument: the eternal plan of God, arranged in history, cleared of tradition, and received by faith. Choose a session to open it.</p>
+    <div class="flow">Planned <i>→</i> Arranged <i>→</i> Revealed <i>→</i> Received</div>
+    <div class="arc">${S.map(s=>`<button class="scard" style="--c:${s.c}" data-go="${s.id}">
+      <div class="n">${s.n}</div><h3>${s.title}</h3><div class="q">${s.q}</div><span class="verb">${s.verb}</span></button>`).join("")}</div>
+    <div class="thread-box">
+      <div class="kicker">The thread through the series</div>
+      <h2>Spirit, soul and body</h2>
+      <p style="margin:0;color:#d8def5">${fmt("He was “in all things made like unto his brethren” (Hebrews 2:17). He took a whole human nature, offered it whole and raised it whole, so that He could redeem the whole person (1 Thessalonians 5:23).")}</p>
+      <div class="tabs3">${["body","soul","spirit"].map((k,i)=>`<button data-t="${k}" class="${i?"":"on"}">${k[0].toUpperCase()+k.slice(1)}</button>`).join("")}</div>
+      <div class="tcols" id="tcols"></div>
+    </div>
+    <div class="related">
+      <a href="../fullness-of-time/">The Fullness of Time: the full study →</a>
+      <a href="../body-soul-spirit/">Body, Soul and Spirit →</a>
+      <a href="../birthdays/">Birthdays: spirit, soul and body →</a>
+    </div>
+  </section>`;
+}
+
+function session(s,i){
+  const prev = ORDER[i], next = ORDER[i+2];
+  const lab = id => id==="overview" ? "Overview" : (x=>`${x.n}. ${x.title}`)(S.find(x=>x.id===id));
+  return `<section class="view" id="v-${s.id}" style="--c:${s.c}">
+    <div class="shead"><div class="badge">${s.n}</div><div>
+      <div class="tag">Session ${s.n} · ${s.q}</div><h2>${s.title}</h2><div class="st">${s.st}</div></div></div>
+    <div class="big">${s.big}</div>
+    <div class="verse">“${s.verse[0]}”<cite>${s.verse[1].toUpperCase()} · KJV</cite></div>
+    <p class="opening"><b>Opening.</b> ${s.opening}</p>
+    <div class="tools"><h3>The points</h3><button class="btn" data-all="${s.id}">Expand all</button></div>
+    ${s.points.map((p,j)=>`<details class="pt"${j===0?" open":""}><summary><span class="pn">${j+1}</span><span class="ph">${p[0]}</span><span class="chev">›</span></summary><div class="body">${p[1]}</div></details>`).join("")}
+    <div class="tools"><h3>The world says / Scripture says</h3><span class="kbd" style="margin:0">Tap a card to turn it</span></div>
+    <div class="ws">${s.world.map(w=>`<div class="wsc" data-w="${encodeURIComponent(w[0])}" data-s="${encodeURIComponent(w[1])}"><div class="lab">The world says</div><div class="txt">${w[0]}</div><div class="tap">tap ↻</div></div>`).join("")}</div>
+    <div class="tools"><h3>Takeaways</h3></div>
+    <div class="take">${[["What we see",0],["The truth",1],["Live it",2]].map(([l,k])=>`<div class="tk"><div class="lab">${l}</div>${fmt(s.take[k])}</div>`).join("")}</div>
+    <div class="close">${fmt(s.close)}</div>
+    <div class="pager">
+      ${prev?`<button data-go="${prev}"><small>← Previous</small><span>${lab(prev)}</span></button>`:""}
+      ${next?`<button class="nx" data-go="${next}"><small>Next →</small><span>${lab(next)}</span></button>`:`<button class="nx" data-go="overview"><small>Back to</small><span>Overview</span></button>`}
+    </div>
+  </section>`;
+}
+
+views.innerHTML = overview() + S.map(session).join("");
+nav.innerHTML = ORDER.map(id=>`<button data-go="${id}">${id==="overview"?"Overview":(s=>`${s.n}. ${s.title}`)(S.find(x=>x.id===id))}</button>`).join("");
+
+document.getElementById("myths").innerHTML = MYTHS.map(m=>`<div class="flip"><div class="flip-in">
+  <div class="face front"><div class="lab">Common picture</div><h3>${m[0]}</h3><div class="tapx">Tap to see what the text says ↻</div></div>
+  <div class="face back"><div class="lab">What the text says</div><div>${fmt(m[1])}</div></div></div></div>`).join("");
+document.getElementById("resp").innerHTML = RESP.map(r=>`<div class="rc ${r[3]?"":"neg"}"><b>${r[0]}</b>${r[1]}<br>${fmt(r[2])}</div>`).join("");
+
+function thread(k){
+  const t = THREAD[k];
+  document.getElementById("tcols").innerHTML = [["In His humanity",0],["In His offering",1],["What it secures for us",2]]
+    .map(([l,i])=>`<div class="tcol"><div class="lab">${l}</div>${fmt(t[i])}</div>`).join("");
+  document.querySelectorAll(".tabs3 button").forEach(b=>b.classList.toggle("on",b.dataset.t===k));
+}
+thread("body");
+
+/* ---------- navigation ---------- */
+function show(id, push){
+  if(!ORDER.includes(id)) id="overview";
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+id));
+  nav.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.go===id));
+  document.getElementById("progress").style.width = (ORDER.indexOf(id)/(ORDER.length-1)*100)+"%";
+  if(push!==false) history.replaceState(null,"","#"+id);
+  const a = nav.querySelector(".active"); if(a) a.scrollIntoView({inline:"center",block:"nearest"});
+}
+document.addEventListener("click",e=>{
+  const g = e.target.closest("[data-go]");
+  if(g){ show(g.dataset.go); window.scrollTo({top:document.querySelector(".wrap").offsetTop-60,behavior:"smooth"}); return; }
+  if(e.target.closest("a")) return;
+  const f = e.target.closest(".flip"); if(f){ f.classList.toggle("on"); return; }
+  const w = e.target.closest(".wsc");
+  if(w){ const on = w.classList.toggle("on");
+    w.querySelector(".lab").textContent = on ? "Scripture says" : "The world says";
+    w.querySelector(".txt").innerHTML = on ? fmt(decodeURIComponent(w.dataset.s)) : decodeURIComponent(w.dataset.w); return; }
+  const t = e.target.closest(".tabs3 button"); if(t){ thread(t.dataset.t); return; }
+  const all = e.target.closest("[data-all]");
+  if(all){ const ds = document.querySelectorAll(`#v-${all.dataset.all} details.pt`);
+    const open = all.textContent==="Expand all"; ds.forEach(d=>d.open=open);
+    all.textContent = open ? "Collapse all" : "Expand all"; }
+});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input,textarea")) return;
+  const cur = ORDER.indexOf((location.hash||"#overview").slice(1));
+  if(e.key==="ArrowRight" && cur<ORDER.length-1) show(ORDER[cur+1]);
+  if(e.key==="ArrowLeft" && cur>0) show(ORDER[cur-1]);
+});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1),false));
+show((location.hash||"#overview").slice(1),false);
+
+/* ---------- stars ---------- */
+const cv=document.getElementById("stars"),cx=cv.getContext("2d");let st=[];
+function size(){cv.width=cv.offsetWidth*devicePixelRatio;cv.height=cv.offsetHeight*devicePixelRatio;st=Array.from({length:110},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4*devicePixelRatio,p:Math.random()*6}))}
+function draw(t){cx.clearRect(0,0,cv.width,cv.height);for(const s of st){cx.globalAlpha=.35+.65*Math.abs(Math.sin(t/1400+s.p));cx.fillStyle="#fff";cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}requestAnimationFrame(draw)}
+size();addEventListener("resize",size);
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)requestAnimationFrame(draw);else draw(0);
+</script>
+</body>
+</html>
