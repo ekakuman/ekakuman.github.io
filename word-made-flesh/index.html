@@ -461,7 +461,7 @@ function show(id, push){
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+id));
   nav.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.go===id));
   document.getElementById("progress").style.width = (ORDER.indexOf(id)/(ORDER.length-1)*100)+"%";
-  if(push!==false) history.replaceState(null,"","#"+id);
+  if(push!==false){ try{ history.replaceState(null,"","#"+id); }catch(e){} }
   const a = nav.querySelector(".active"); if(a) a.scrollIntoView({inline:"center",block:"nearest"});
 }
 document.addEventListener("click",e=>{
