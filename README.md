@@ -3,6 +3,7 @@
 Bible studies (English + Telugu). Each study lives in its own folder and is listed on the home page (`index.html`):
 
 - `divineblueprint/` · `in-him/` · `thekingdomofgod/` · `kingdom-in-jesus-words/` · `genesis-jubilees-enoch/` · `ascending-and-descending/` · `babel-to-ai/` · `god-speaks/` (God's direct conversations with people; conversation data and KJV/Telugu verse text are built into `god-speaks/index.html`, summary image `god-speaks/summary.png`)
+- `fully-god-fully-man/` (deity and full humanity of Christ, Mediator and High Priest; verse data and KJV/Telugu text built into `fully-god-fully-man/index.html`; human-knowledge tab kept separate)
 - `fullness-of-time/` · `shadow-and-substance/` · `kings-prophets-priests/` · `genealogies-to-christ/` · `life-of-isaac/` · `firstborn/` · `road-to-emmaus/`
 - `church-in-scripture/` · `churchtraditions/` · `family-yeilding/` · `things-above/` · `agape-love/` · `parenting-in-genesis/`
 - `angelsinscriptures/` · `camp-of-angels/` · `body-soul-spirit/` · `birthdays/` (birthday passages on the spirit–soul–body chart; KJV/Telugu verse text built into `birthdays/index.html`)
