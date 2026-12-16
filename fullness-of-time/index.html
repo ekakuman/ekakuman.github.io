@@ -152,6 +152,41 @@ svg.layers text{pointer-events:none;font-family:Inter,sans-serif;font-weight:600
 .closing h2{font-size:clamp(28px,5vw,44px);color:var(--gold2)}
 footer{font-size:12px;color:var(--muted);text-align:center;padding:20px 16px 40px;max-width:820px;margin:auto}
 @media print{.bar,.filters,#stars{display:none}.flip{height:auto}.flip-in{transform:none!important}.face{position:static;backface-visibility:visible}.back{transform:none;margin-top:6px}}
+
+/* who hid / unwrapped */
+.wrappers{margin-top:34px}
+.wh{font-size:30px}
+.eratabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 14px}
+@media(max-width:600px){.eratabs{grid-template-columns:repeat(2,1fr)}}
+.eratabs button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 6px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);text-align:center}
+.eratabs button .ic{font-size:22px}
+.eratabs button small{font-weight:400;color:var(--muted)}
+.eratabs button.on{background:var(--night);color:#fff;border-color:var(--night)}
+.eratabs button.on small{color:var(--gold2)}
+.era-intro{font-family:"Cormorant Garamond",serif;font-size:20px;font-style:italic;margin:0 0 12px}
+body.lang-te .era-intro{font-family:"Noto Sans Telugu",sans-serif;font-size:16px}
+.wcols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.wcols{grid-template-columns:1fr}}
+.colhead{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.08em;padding:8px 12px;border-radius:10px;margin-bottom:8px;color:#fff}
+.colhead.hid{background:var(--red)} .colhead.rev{background:var(--green)}
+.colhead .cnt{float:right;opacity:.85}
+.wcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;margin-bottom:8px;transition:box-shadow .3s}
+.wcard.hid{--c:var(--red)} .wcard.rev{--c:var(--green)}
+.wcard summary{list-style:none;cursor:pointer;padding:10px 12px}
+.wcard summary::-webkit-details-marker{display:none}
+.wcard .who{font-weight:600;font-size:15px}
+.wcard .who:after{content:" ▾";color:var(--muted);font-weight:400}
+.wcard[open] .who:after{content:" ▴"}
+.wcard .did{font-size:14px;color:var(--muted)}
+.wbody{padding:0 12px 12px}
+.today{font-size:13px;background:#f6f1e4;border-radius:8px;padding:6px 10px;margin:4px 0}
+.echo{border:1px dashed var(--c);background:transparent;color:var(--c);border-radius:14px;font-size:12px;padding:3px 10px;cursor:pointer;font-family:inherit;margin-top:4px}
+.wcard.flash{box-shadow:0 0 0 3px var(--gold2)}
+.echoes{margin-top:10px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.echoes .btn{font-size:12px;padding:4px 10px}
+.veil{margin-top:20px;background:var(--night);color:#fff;border-radius:var(--radius);padding:16px}
+.veil .verse{color:var(--ink)}
+@media print{.wcard{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -270,6 +305,17 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:20px 16px 40p
     <div class="panel" id="lpanel"></div>
   </div>
 
+  <div id="wrappers" class="wrappers">
+    <h3 class="wh"><span class="en hasTe">Who hid the Gift, and who unwrapped it</span><span class="te">బహుమానమును దాచినవారు, విప్పినవారు</span></h3>
+    <p class="intro"><span class="en hasTe">The wrapping isn't new. Scripture shows people hiding the Gift in real time, at His birth, in His life, and at His death and resurrection, while heaven kept announcing Him. Tap a name to open the verse. Where a wrapper matches one of the layers above, its tag takes you back up to that layer.</span><span class="te">ఈ చుట్టుట క్రొత్తది కాదు. ఆయన జననము, జీవితము, మరణ పునరుత్థానముల సమయములో మనుష్యులు ఈ బహుమానమును ఎలా దాచారో లేఖనము చూపిస్తుంది; అదే సమయములో పరలోకము ఆయనను ప్రకటిస్తూనే ఉంది. వచనమును తెరుచుటకు పేరును నొక్కండి. పై పొరలలో ఒకదానితో సరిపోలినప్పుడు, దాని ట్యాగ్ ఆ పొరకు తీసుకువెళ్తుంది.</span></p>
+    <div class="eratabs" id="eraTabs"></div>
+    <div id="eraBody"></div>
+    <div class="veil">
+      <p style="margin:0 0 8px"><span class="en hasTe">The pattern ends where it began: unwrapping is God's work. The veil He tore at the cross, He removes from every heart that turns to Him.</span><span class="te">ఈ మాదిరి ఆరంభమైన చోటనే ముగుస్తుంది: విప్పుట దేవుని పని. సిలువ యొద్ద దేవుడు చించిన తెరను, తనవైపు తిరుగు ప్రతి హృదయము నుండి ఆయన తొలగిస్తాడు.</span></p>
+      <div id="veilVerse"></div>
+    </div>
+  </div>
+
   <div class="principles" id="principles"></div>
 
   <div class="balance">
@@ -311,7 +357,7 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:20px 16px 40p
 <script>
 /* ---------- bilingual helpers ---------- */
 const L = (en, te) => `<span class="en hasTe">${en}</span><span class="te">${te ?? en}</span>`;
-const BOOK_TE = {"Genesis":"ఆదికాండము","Leviticus":"లేవీయకాండము","Numbers":"సంఖ్యాకాండము","2 Samuel":"2 సమూయేలు","Psalm":"కీర్తనలు","Proverbs":"సామెతలు","Isaiah":"యెషయా","Jeremiah":"యిర్మీయా","Daniel":"దానియేలు","Hosea":"హోషేయ","Micah":"మీకా","Malachi":"మలాకీ","Matthew":"మత్తయి","Mark":"మార్కు","Luke":"లూకా","John":"యోహాను","Acts":"అపొ. కార్యములు","Romans":"రోమీయులకు","1 Corinthians":"1 కొరింథీయులకు","2 Corinthians":"2 కొరింథీయులకు","Galatians":"గలతీయులకు","Ephesians":"ఎఫెసీయులకు","Colossians":"కొలొస్సయులకు","1 Timothy":"1 తిమోతికి","2 Timothy":"2 తిమోతికి","Hebrews":"హెబ్రీయులకు","James":"యాకోబు","1 Peter":"1 పేతురు","Revelation":"ప్రకటన"};
+const BOOK_TE = {"Genesis":"ఆదికాండము","Leviticus":"లేవీయకాండము","Numbers":"సంఖ్యాకాండము","2 Samuel":"2 సమూయేలు","Psalm":"కీర్తనలు","Proverbs":"సామెతలు","Isaiah":"యెషయా","Jeremiah":"యిర్మీయా","Daniel":"దానియేలు","Hosea":"హోషేయ","Micah":"మీకా","Zechariah":"జెకర్యా","Malachi":"మలాకీ","Matthew":"మత్తయి","Mark":"మార్కు","Luke":"లూకా","John":"యోహాను","Acts":"అపొ. కార్యములు","Romans":"రోమీయులకు","1 Corinthians":"1 కొరింథీయులకు","2 Corinthians":"2 కొరింథీయులకు","Galatians":"గలతీయులకు","Ephesians":"ఎఫెసీయులకు","Colossians":"కొలొస్సయులకు","1 Timothy":"1 తిమోతికి","2 Timothy":"2 తిమోతికి","Hebrews":"హెబ్రీయులకు","James":"యాకోబు","1 Peter":"1 పేతురు","Revelation":"ప్రకటన"};
 const teRef = r => { const m = r.match(/^(.*?)\s(\d.*)$/); return m ? (BOOK_TE[m[1]] || m[1]) + " " + m[2] : r; };
 const BG = (r, v) => "https://www.biblegateway.com/passage/?search=" + encodeURIComponent(r) + "&version=" + v;
 const chips = refs => refs.map(r =>
@@ -587,10 +633,273 @@ function showLayer(i){
   lp.innerHTML = `<div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:${l.c}">${L(`Layer ${i+1} of 6`,`పొర ${i+1} / 6`)}</div>
    <h3>${L(...l.n)}</h3><p style="font-size:15px">${L(...l.d)}</p>
    ${verse(l.s, l.st, l.sr, l.x)}
+   ${window.__wcReady?echoList(i):""}
    <div style="display:flex;gap:8px;margin-top:8px">${i>0?`<button class="btn" onclick="showLayer(${i-1})">${L("← Outer","← బయటి పొర")}</button>`:""}${i<5?`<button class="btn" onclick="showLayer(${i+1})">${L("Unwrap →","విప్పండి →")}</button>`:""}</div>`;
 }
 svg.addEventListener("click", e => { const c=e.target.closest("circle"); if(c) showLayer(+c.dataset.i); });
 drawLayers(); showLayer(0);
+/* ---------- 5b. Who hid the Gift / who unwrapped it ---------- */
+const ERAS = [
+  {k:"birth", ic:"⭐", t:["At His birth","జననమందు"],
+   intro:["The powerful and the learned hid Him; the humble and the waiting found Him.","అధికారము, జ్ఞానము గలవారు ఆయనను దాచారు; దీనులు, కనిపెట్టువారు ఆయనను కనుగొన్నారు."],
+   hid:["Hid the Gift","దాచినవారు"], rev:["Unwrapped the Gift","విప్పినవారు"]},
+  {k:"life", ic:"📖", t:["In His life","జీవితమందు"],
+   intro:["Religion, unbelief, politics, familiarity and appetite all wrapped Him. Those who knew their need unwrapped Him.","మతము, అవిశ్వాసము, రాజకీయము, పరిచయము, ఆకలి — ఇవన్నియు ఆయనను చుట్టివేశాయి. తమ అవసరమును ఎరిగినవారు ఆయనను విప్పారు."],
+   hid:["Hid the Gift","దాచినవారు"], rev:["Unwrapped the Gift","విప్పినవారు"]},
+  {k:"death", ic:"✝️", t:["Death & resurrection","మరణము & పునరుత్థానము"],
+   intro:["The leaders tried to hide Him in a tomb and then behind a story. God tore the veil and opened the grave.","పెద్దలు ఆయనను సమాధిలో, తరువాత ఒక కథ వెనుక దాచుటకు ప్రయత్నించారు. దేవుడు తెరను చించి సమాధిని తెరిచాడు."],
+   hid:["Hid the Gift","దాచినవారు"], rev:["Unwrapped the Gift","విప్పినవారు"]},
+  {k:"heaven", ic:"☁️", t:["The heavenly realm","పరలోక సంబంధమైనవి"],
+   intro:["Heaven announced Him at every stage. Since the birth, the enemy has tried to hide Him.","ప్రతి దశలోను పరలోకము ఆయనను ప్రకటించింది. జననము నుండి శత్రువు ఆయనను దాచుటకు ప్రయత్నిస్తున్నాడు."],
+   hid:["The enemy's covering","శత్రువు కప్పు"], rev:["The heavenly host","పరలోక సైన్యము"]},
+];
+
+/* echo = index of the wrapping layer above (0 Commerce, 1 Folklore, 2 Customs, 3 Date, 4 Legends) */
+const WC = [
+ /* ===== BIRTH: hid ===== */
+ {id:"b1",e:"birth",s:"hid",who:["Herod the king","రాజైన హేరోదు"],
+  did:["Asked the magi to report back “that I may come and worship Him also,” while planning to kill the Child. Worship words covering a threatened throne.","“నేనును వచ్చి ఆయనను పూజించునట్లు” అని జ్ఞానులతో చెప్పి, లోలోపల ఆ శిశువును చంపుటకు ఆలోచించాడు. బెదిరిన సింహాసనమును కప్పిపుచ్చిన ఆరాధన మాటలు."],
+  today:["Using worship language while protecting our own throne.","మన సింహాసనమును కాపాడుకొనుచు ఆరాధన భాష వాడుట."],
+  q:"…that I may come and worship Him also.", qt:"…నేనును వచ్చి, ఆయనను పూజించునట్లు నాకు వర్తమానము తెండని చెప్పి వారిని బేత్లెహేమునకు పంపెను.", qr:"Matthew 2:8", r:["Matthew 2:16"]},
+ {id:"b2",e:"birth",s:"hid",echo:4,who:["The chief priests & scribes","ప్రధానయాజకులు & శాస్త్రులు"],
+  did:["They knew the exact town from Micah 5:2 and told Herod, but not one of them walked the few miles to Bethlehem. Correct knowledge without worship.","మీకా 5:2 నుండి ఖచ్చితమైన ఊరిని ఎరిగి హేరోదుకు చెప్పారు; కానీ వారిలో ఒక్కరైనను కొన్ని మైళ్ళ దూరములోని బేత్లెహేము వరకు నడువలేదు. ఆరాధన లేని సరియైన జ్ఞానము."],
+  today:["Knowing the story by heart and never coming to Him.","కథను కంఠస్థముగా ఎరిగియుండి ఆయన యొద్దకు ఎన్నడును రాకపోవుట."],
+  q:"In Bethlehem of Judea, for thus it is written by the prophet…", qt:"…యూదయ బేత్లెహేములోనే…", qr:"Matthew 2:5", r:["Matthew 2:4","Micah 5:2"]},
+ {id:"b3",e:"birth",s:"hid",who:["“All Jerusalem”","“యెరూషలేము వారందరును”"],
+  did:["When the King was born, the capital was troubled, not glad. The city took its mood from Herod instead of from the promise.","రాజు పుట్టినప్పుడు రాజధాని సంతోషించలేదు, కలవరపడింది. ఆ పట్టణము వాగ్దానము నుండి కాక హేరోదు నుండి తన మనస్థితిని తీసుకొంది."],
+  today:["A season of anxiety and pressure instead of joy.","సంతోషమునకు బదులు ఆందోళన, ఒత్తిడితో నిండిన కాలము."],
+  q:"…he was troubled, and all Jerusalem with him.", qt:"హేరోదురాజు ఈ సంగతి విన్నప్పుడు అతడును అతనితో కూడ యెరూషలేము వారందరును కలవరపడిరి.", qr:"Matthew 2:3", r:[]},
+ {id:"b4",e:"birth",s:"hid",echo:0,who:["Caesar Augustus","కైసరు ఔగుస్తు"],
+  did:["Rome was busy counting people for taxes. The empire never knew its decree was moving a family to Bethlehem to fulfil Micah 5:2.","రోమా పన్నుల కొరకు ప్రజలను లెక్కించుటలో నిమగ్నమైయుండెను. తన ఆజ్ఞ మీకా 5:2 ను నెరవేర్చుటకు ఒక కుటుంబమును బేత్లెహేముకు తరలిస్తున్నదని ఆ సామ్రాజ్యమునకు తెలియదు."],
+  today:["Busy with money and numbers, blind to what God is doing.","డబ్బు, లెక్కలతో నిమగ్నమై, దేవుడు చేయుచున్నదానిని చూడలేకపోవుట."],
+  q:"…a decree went out from Caesar Augustus that all the world should be registered.", qt:"ఆ దినములలో సర్వలోకమునకు ప్రజాసంఖ్య వ్రాయవలెనని కైసరు ఔగుస్తువలన ఆజ్ఞ ఆయెను.", qr:"Luke 2:1", r:["Luke 2:4"]},
+ {id:"b5",e:"birth",s:"hid",who:["No room in the inn","సత్రములో స్థలము లేదు"],
+  did:["Not a villain, just a full house. The guest room was taken, so the Son of God was laid in a feeding trough. He was crowded out, not driven out.","దుర్మార్గుడు కాదు — నిండిన యిల్లు మాత్రమే. విడిది స్థలము నిండిపోయినందున దేవుని కుమారుడు పశువుల తొట్టిలో పరుండబెట్టబడెను. ఆయనను వెళ్లగొట్టలేదు; స్థలము లేకుండా పోయింది."],
+  today:["A calendar so full there is no room left for Him.","ఆయనకు స్థలము లేనంతగా నిండిన క్యాలెండరు."],
+  q:"…because there was no room for them in the inn.", qt:"…సత్రములో వారికి స్థలము లేనందున ఆయనను పశువుల తొట్టిలో పరుండబెట్టెను.", qr:"Luke 2:7", r:["John 1:11"]},
+ /* ===== BIRTH: revealed ===== */
+ {id:"b6",e:"birth",s:"rev",who:["Mary","మరియ"],
+  did:["Believed the impossible word and surrendered to it, then kept and pondered everything.","అసాధ్యమైన మాటను నమ్మి దానికి లోబడెను; తరువాత జరిగినదంతయు హృదయములో భద్రము చేసికొనెను."],
+  q:"Behold the maidservant of the Lord! Let it be to me according to your word.", qt:"ఇదిగో ప్రభువు దాసురాలను; నీ మాట చొప్పున నాకు జరుగును గాక", qr:"Luke 1:38", r:["Luke 2:19"]},
+ {id:"b7",e:"birth",s:"rev",who:["Joseph","యోసేపు"],
+  did:["Obeyed God's word in dreams, at the cost of his reputation, his sleep and his home.","తన పేరు ప్రతిష్ఠ, నిద్ర, ఇల్లు నష్టమైనను స్వప్నముల ద్వారా వచ్చిన దేవుని మాటకు విధేయుడయ్యాడు."],
+  q:"…did as the angel of the Lord commanded him.", qt:"యోసేపు నిద్రమేలుకొని ప్రభువు దూత తనకు ఆజ్ఞాపించిన ప్రకారముచేసి…", qr:"Matthew 1:24", r:["Matthew 2:14"]},
+ {id:"b8",e:"birth",s:"rev",who:["Elizabeth & unborn John","ఎలీసబెతు & గర్భములోని యోహాను"],
+  did:["Filled with the Holy Spirit, she called an unborn Child “my Lord.” John leaped for joy before he was born.","పరిశుద్ధాత్మతో నిండి, ఇంకా పుట్టని శిశువును “నా ప్రభువు” అని పిలిచింది. యోహాను పుట్టకమునుపే ఆనందముతో గంతులు వేశాడు."],
+  q:"But why is this granted to me, that the mother of my Lord should come to me?", qt:"నా ప్రభువు తల్లి నాయొద్దకు వచ్చుట నాకేలాగు ప్రాప్తించెను?", qr:"Luke 1:43", r:["Luke 1:41-44"]},
+ {id:"b9",e:"birth",s:"rev",who:["The shepherds","గొఱ్ఱల కాపరులు"],
+  did:["Believed the angel, went with haste, found the sign, and told everyone.","దూత మాటను నమ్మి త్వరగా వెళ్లి, ఆనవాలును కనుగొని, అందరికి ప్రచురము చేశారు."],
+  q:"Let us now go to Bethlehem and see this thing that has come to pass, which the Lord has made known to us.", qt:"…జరిగిన యీ కార్యమును ప్రభువు మనకు తెలియజేయించి యున్నాడు; మనము బేత్లెహేమువరకు వెళ్లి చూతము రండని యొకనితో నొకడు చెప్పుకొని", qr:"Luke 2:15", r:["Luke 2:16-20"]},
+ {id:"b10",e:"birth",s:"rev",who:["Simeon & Anna","సుమెయోను & ప్రవక్త్రియైన అన్న"],
+  did:["Two elderly saints who waited on the promise for years recognized a 40-day-old baby as God's salvation.","వాగ్దానము కొరకు సంవత్సరములు కనిపెట్టిన ఇద్దరు వృద్ధ భక్తులు 40 దినముల శిశువును దేవుని రక్షణగా గుర్తించారు."],
+  q:"Lord, now You are letting Your servant depart in peace … for my eyes have seen Your salvation.", qt:"నాథా, యిప్పుడు నీ మాటచొప్పున సమాధానముతో నీ దాసుని పోనిచ్చుచున్నావు", qr:"Luke 2:29-30", r:["Luke 2:25-38"]},
+ {id:"b11",e:"birth",s:"rev",who:["The magi","జ్ఞానులు"],
+  did:["Gentiles from far away followed the light they had, kept asking, and worshiped the Child with costly gifts.","దూర దేశపు అన్యజనులు తమకున్న వెలుగును వెంబడించి, అడుగుచు వెదకి, విలువైన కానుకలతో శిశువును పూజించారు."],
+  q:"…we have seen His star in the East and have come to worship Him.", qt:"…తూర్పుదిక్కున మేము ఆయన నక్షత్రము చూచి, ఆయనను పూజింప వచ్చితిమని చెప్పిరి", qr:"Matthew 2:2", r:["Matthew 2:9-11"]},
+
+ /* ===== LIFE: hid ===== */
+ {id:"l1",e:"life",s:"hid",echo:2,who:["Pharisees: their traditions","పరిసయ్యులు: పారంపర్యాచారములు"],
+  did:["Built a fence of traditions around the Law until the traditions replaced the word itself.","ధర్మశాస్త్రము చుట్టూ పారంపర్యాచారముల కంచె కట్టి, చివరకు ఆ ఆచారములే వాక్యము స్థానమును ఆక్రమించాయి."],
+  today:["Customs that have become more important than the text.","వాక్యము కంటే ముఖ్యమైపోయిన ఆచారములు."],
+  q:"…making the word of God of no effect through your tradition which you have handed down.", qt:"మీరు నియమించిన మీ పారంపర్యాచారమువలన దేవుని వాక్యమును నిరర్థకము చేయుదురు.", qr:"Mark 7:13", r:["Mark 7:6-9","Matthew 15:3"]},
+ {id:"l2",e:"life",s:"hid",echo:3,who:["Pharisees: the day over the Lord","పరిసయ్యులు: ప్రభువు కంటే దినము"],
+  did:["Watched Him closely on the Sabbath so they could accuse Him. They cared more about the day than about the Lord of the day.","నిందించుటకు విశ్రాంతిదినమున ఆయనను కనిపెట్టారు. ఆ దినపు ప్రభువు కంటే దినమునే ఎక్కువగా పట్టించుకొన్నారు."],
+  today:["Arguing about the date, either way, and missing the Person.","తేదీ గురించి — ఏ వైపు నుండైనను — వాదించి ఆ వ్యక్తిని కోల్పోవుట."],
+  q:"Therefore the Son of Man is also Lord of the Sabbath.", qt:"అందువలన మనుష్యకుమారుడు విశ్రాంతిదినమునకును ప్రభువై యున్నాడని వారితో చెప్పెను.", qr:"Mark 2:28", r:["Mark 2:27","Mark 3:2"]},
+ {id:"l3",e:"life",s:"hid",who:["Scribes & lawyers","శాస్త్రులు & ధర్మశాస్త్రోపదేశకులు"],
+  did:["The teachers of the Law held the key to understanding, yet would not enter, and stopped others who tried.","ధర్మశాస్త్ర బోధకులు జ్ఞానపు తాళపుచెవిని పట్టుకొనియుండి, తాము ప్రవేశింపక, ప్రవేశించువారిని అడ్డగించారు."],
+  today:["Teaching that makes Christ harder, not easier, to reach.","క్రీస్తును చేరుటను సులభము కాక కష్టతరము చేయు బోధ."],
+  q:"…you have taken away the key of knowledge. You did not enter in yourselves, and those who were entering in you hindered.", qt:"…మీరు జ్ఞానమను తాళపుచెవిని ఎత్తికొని పోతిరి; మీరును లోపల ప్రవేశింపరు, ప్రవేశించువారిని అడ్డగింతురని చెప్పెను.", qr:"Luke 11:52", r:["Matthew 23:13"]},
+ {id:"l4",e:"life",s:"hid",echo:1,who:["Sadducees","సద్దూకయ్యులు"],
+  did:["The priestly party denied the resurrection, angels and spirit. A faith emptied of the supernatural has no room for an incarnation.","యాజక వర్గమైన వీరు పునరుత్థానము, దేవదూతలు, ఆత్మ లేవని చెప్పారు. అలౌకికమును తీసివేసిన విశ్వాసములో శరీరధారణకు స్థలము లేదు."],
+  today:["A celebration with no miracle in it, where fairy tales replace the real supernatural.","అద్భుతము లేని పండుగ; నిజమైన దైవ కార్యమునకు బదులు కల్పిత కథలు."],
+  q:"You are mistaken, not knowing the Scriptures nor the power of God.", qt:"లేఖనములనుగాని దేవుని శక్తినిగాని ఎరుగక మీరు పొరబడుచున్నారు.", qr:"Matthew 22:29", r:["Acts 23:8"]},
+ {id:"l5",e:"life",s:"hid",who:["Herodians","హేరోదీయులు"],
+  did:["A political party that joined its rivals, the Pharisees, to destroy Him. To them Christ was a threat to manage, not a King to follow.","తమ ప్రత్యర్థులైన పరిసయ్యులతో చేతులు కలిపి ఆయనను నాశనము చేయుటకు ఆలోచించిన రాజకీయ వర్గము. వారికి క్రీస్తు వెంబడించవలసిన రాజు కాదు, అదుపు చేయవలసిన ప్రమాదము."],
+  today:["Using Christ for political ends.","క్రీస్తును రాజకీయ ప్రయోజనముల కొరకు వాడుకొనుట."],
+  q:"…the Pharisees went out and immediately plotted with the Herodians against Him, how they might destroy Him.", qt:"పరిసయ్యులు వెలుపలికి పోయి వెంటనే హేరోదీయులతో కలిసికొని, ఆయన నేలాగు సంహరింతుమా యని ఆయనకు విరోధముగా ఆలోచన చేసిరి.", qr:"Mark 3:6", r:["Matthew 22:15-16"]},
+ {id:"l6",e:"life",s:"hid",echo:4,who:["His hometown, Nazareth","స్వగ్రామమైన నజరేతు"],
+  did:["They had known Him for thirty years. Familiarity made them offended, and because of their unbelief He did few mighty works there.","ముప్పది సంవత్సరములు ఆయనను ఎరిగియుండిరి. ఆ పరిచయమే వారికి అభ్యంతరమాయెను; వారి అవిశ్వాసము వలన ఆయన అక్కడ అనేక అద్భుతములు చేయలేదు."],
+  today:["Knowing the story so well that we no longer see Him.","కథ బాగా తెలిసినందున ఇక ఆయనను చూడలేకపోవుట."],
+  q:"Is this not the carpenter, the Son of Mary…? So they were offended at Him.", qt:"ఇతడు మరియ కుమారుడు కాడా? … వడ్లవాడు కాడా? … అని చెప్పుకొనుచు ఆయన విషయమై అభ్యంతరపడిరి.", qr:"Mark 6:3", r:["Mark 6:5-6","Luke 4:28-29"]},
+ {id:"l7",e:"life",s:"hid",who:["His own brothers","ఆయన సహోదరులు"],
+  did:["They grew up in the same house and still did not believe, until after the resurrection.","ఒకే యింటిలో పెరిగినను ఆయనను నమ్మలేదు; పునరుత్థానము తరువాతనే నమ్మారు."],
+  today:["Being close to Christian things is not the same as faith.","క్రైస్తవ విషయములకు దగ్గరగా ఉండుట విశ్వాసము కాదు."],
+  q:"For even His brothers did not believe in Him.", qt:"ఆయన సహోదరులైనను ఆయనయందు విశ్వాసముంచలేదు.", qr:"John 7:5", r:["1 Corinthians 15:7","Acts 1:14"]},
+ {id:"l8",e:"life",s:"hid",echo:0,who:["The money changers","రూకలు మార్చువారు"],
+  did:["Turned the house of prayer “for all nations” into a market.","“సకల జనములకు” ప్రార్థన మందిరమైనదానిని సంతగా మార్చారు."],
+  today:["Worship turned into a market.","వ్యాపారముగా మారిన ఆరాధన."],
+  q:"My house shall be called a house of prayer, but you have made it a ‘den of thieves.’", qt:"నా మందిరము ప్రార్థన మందిరమనబడును అని వ్రాయబడియున్నది, అయితే మీరు దానిని దొంగల గుహగా చేసెడివారనెను.", qr:"Matthew 21:13", r:["Mark 11:15-17","John 2:16"]},
+ {id:"l9",e:"life",s:"hid",echo:0,who:["The crowd that wanted bread","రొట్టె కోరిన జనసమూహము"],
+  did:["Followed Him for the free meal, not for who He was. When He offered Himself as the Bread of Life, many left.","ఆయన ఎవరో అని కాక ఉచిత భోజనము కొరకు ఆయనను వెంబడించారు. ఆయన తన్ను తానే జీవాహారముగా అర్పించినప్పుడు అనేకులు వెళ్లిపోయారు."],
+  today:["Wanting the gifts more than the Giver.","దాతకంటే బహుమతులనే ఎక్కువగా కోరుట."],
+  q:"…you seek Me, not because you saw the signs, but because you ate of the loaves and were filled.", qt:"…మీరు సూచనలను చూచుటవలన కాదు గాని రొట్టెలు భుజించి తృప్తి పొందుటవలననే నన్ను వెదకుచున్నారని మీతో నిశ్చయముగా చెప్పుచున్నాను.", qr:"John 6:26", r:["John 6:35","John 6:66"]},
+ /* ===== LIFE: revealed ===== */
+ {id:"l10",e:"life",s:"rev",who:["John the Baptist","బాప్తిస్మమిచ్చు యోహాను"],
+  did:["Pointed away from himself to Jesus, the Lamb.","తనను కాక యేసును చూపాడు: దేవుని గొఱ్ఱపిల్ల."],
+  q:"Behold! The Lamb of God who takes away the sin of the world!", qt:"ఇదిగో లోకపాపమును మోసికొనిపోవు దేవుని గొఱ్ఱపిల్ల.", qr:"John 1:29", r:["John 3:30"]},
+ {id:"l11",e:"life",s:"rev",who:["The Samaritan woman","సమరయ స్త్రీ"],
+  did:["An outcast who ran back to the town that shunned her, saying “Come, see.”","తనను దూరముగా ఉంచిన ఊరివారి యొద్దకే పరుగెత్తి “వచ్చి చూడుడి” అని చెప్పిన స్త్రీ."],
+  q:"Come, see a Man who told me all things that I ever did. Could this be the Christ?", qt:"మీరు వచ్చి, నేను చేసిన వన్నియు నాతో చెప్పిన మనుష్యుని చూడుడి; ఈయన క్రీస్తుకాడా…", qr:"John 4:29", r:["John 4:39-42"]},
+ {id:"l12",e:"life",s:"rev",who:["Peter","పేతురు"],
+  did:["Confessed Him as the Christ, and Jesus said the Father had revealed it. Unwrapping is God's work.","ఆయనను క్రీస్తుగా ఒప్పుకొన్నాడు; అది తండ్రి బయలుపరచెనని యేసు చెప్పాడు. విప్పుట దేవుని పని."],
+  q:"You are the Christ, the Son of the living God.", qt:"నీవు సజీవుడగు దేవుని కుమారుడవైన క్రీస్తువని చెప్పెను.", qr:"Matthew 16:16", r:["Matthew 16:17"]},
+ {id:"l13",e:"life",s:"rev",who:["The man born blind","పుట్టు గ్రుడ్డివాడు"],
+  did:["Thrown out of the synagogue, he held on to the one thing he knew, then worshiped Him.","సమాజమందిరములోనుండి వెలివేయబడినను తనకు తెలిసిన ఒక్క సంగతిని పట్టుకొని, తరువాత ఆయనను పూజించాడు."],
+  q:"One thing I know: that though I was blind, now I see.", qt:"ఒకటి మాత్రము నేనెరుగుదును; నేను గ్రుడ్డివాడనైయుండి ఇప్పుడు చూచుచున్నాననెను.", qr:"John 9:25", r:["John 9:34-38"]},
+ {id:"l14",e:"life",s:"rev",who:["Children in the temple","దేవాలయములోని చిన్నపిల్లలు"],
+  did:["While the chief priests were indignant, the children cried, “Hosanna to the Son of David!”","ప్రధానయాజకులు కోపముతో మండిపడుచుండగా, చిన్నపిల్లలు “దావీదు కుమారునికి జయము” అని కేకలు వేశారు."],
+  q:"…the children crying out in the temple and saying, ‘Hosanna to the Son of David!’", qt:"…దావీదు కుమారునికి జయము అని దేవాలయములో కేకలు వేయుచున్న చిన్నపిల్లలను చూచి కోపముతో మండిపడి", qr:"Matthew 21:15", r:["Matthew 21:16"]},
+
+ /* ===== DEATH: hid ===== */
+ {id:"d1",e:"death",s:"hid",echo:0,who:["Judas Iscariot","యూదా ఇస్కరియోతు"],
+  did:["Walked with Him for three years, then priced Him at thirty pieces of silver. Scripture says Satan entered him.","మూడు సంవత్సరములు ఆయనతో నడిచి, ముప్పది వెండి నాణములకు ఆయనను వెలకట్టాడు. సాతాను అతనిలో ప్రవేశించెనని లేఖనము చెప్తుంది."],
+  today:["Putting a price on Christ.","క్రీస్తుకు వెల కట్టుట."],
+  q:"What are you willing to give me if I deliver Him to you?", qt:"నేనాయనను మీకప్పగించినయెడల నాకేమి ఇత్తురని వారినడిగెను.", qr:"Matthew 26:15", r:["Luke 22:3","Zechariah 11:12"]},
+ {id:"d2",e:"death",s:"hid",who:["Annas & Caiaphas the high priest","అన్న & ప్రధానయాజకుడైన కయప"],
+  did:["The high priest, keeper of the sacrifices, decided it was “expedient” for one man to die so he could keep his nation and his place. Without knowing it, he prophesied the gospel.","బలుల కాపరియైన ప్రధానయాజకుడు తన జనమును, స్థానమును కాపాడుకొనుటకు ఒక మనుష్యుడు చనిపోవుట “ఉపయుక్తము” అని నిర్ణయించాడు. తెలియకుండానే అతడు సువార్తను ప్రవచించాడు."],
+  today:["Religious position protected at Christ's expense.","క్రీస్తును బలిపెట్టి కాపాడుకొనిన మత స్థానము."],
+  q:"…it is expedient for us that one man should die for the people, and not that the whole nation should perish.", qt:"మన జనమంతయు నశింపకుండునట్లు ఒక మనుష్యుడు ప్రజలకొరకు చనిపోవుట మీకు ఉపయుక్తమని మీరు ఆలోచించుకొనరు అని వారితో చెప్పెను.", qr:"John 11:50", r:["John 11:48","John 11:51-52","John 18:13","Matthew 26:65"]},
+ {id:"d3",e:"death",s:"hid",who:["The council (Sanhedrin)","మహాసభ"],
+  did:["Israel's highest court searched for testimony against Him and found none that agreed. They had to manufacture a case.","ఇశ్రాయేలు యొక్క మహాసభ ఆయనకు విరోధముగా సాక్ష్యము వెదకెను గాని ఏదియు దొరకలేదు; సాక్ష్యములు ఏకీభవించలేదు."],
+  today:["Building a case against the text instead of from it.","వాక్యము నుండి కాక వాక్యమునకు విరోధముగా వాదన కట్టుట."],
+  q:"Now the chief priests and all the council sought testimony against Jesus to put Him to death, but found none.", qt:"ప్రధానయాజకులును మహాసభవారందరును యేసును చంపింపవలెనని ఆయనమీద సాక్ష్యము వెదకిరిగాని, యేమియు వారికి దొరకలేదు.", qr:"Mark 14:55", r:["Mark 14:56"]},
+ {id:"d4",e:"death",s:"hid",who:["The chief priests & the crowd","ప్రధానయాజకులు & జనసమూహము"],
+  did:["Stirred up the crowds to ask for Barabbas, and in the end declared they had no king but Caesar.","బరబ్బను కోరునట్లు జనసమూహములను ప్రేరేపించి, చివరకు కైసరే తమ రాజని ప్రకటించారు."],
+  today:["Following the crowd, and choosing Caesar over Christ.","జనసమూహమును వెంబడించి, క్రీస్తుకు బదులు కైసరును ఎన్నుకొనుట."],
+  q:"But the chief priests and elders persuaded the multitudes that they should ask for Barabbas and destroy Jesus.", qt:"ప్రధానయాజకులును పెద్దలును, బరబ్బను విడిపించుమని అడుగుటకును, యేసును సంహరించుటకును జనసమూహములను ప్రేరేపించిరి", qr:"Matthew 27:20", r:["John 19:15"]},
+ {id:"d5",e:"death",s:"hid",who:["Pontius Pilate","పొంతి పిలాతు"],
+  did:["Found no fault in Him, asked “What is truth?” with the Truth standing in front of him, then washed his hands.","ఆయనయందు ఏ దోషమును కనుగొనలేదు; సత్యము తన యెదుట నిలువగా “సత్యమనగా ఏమిటి?” అని అడిగి, తరువాత చేతులు కడుగుకొన్నాడు."],
+  today:["Indifference: the truth stands in front of us and we shrug.","ఉదాసీనత: సత్యము మన యెదుట నిలిచినను పట్టించుకొనకపోవుట."],
+  q:"Pilate said to Him, “What is truth?”", qt:"అందుకు పిలాతు సత్యమనగా ఏమిటి? అని ఆయనతో చెప్పెను.", qr:"John 18:38", r:["John 14:6","Matthew 27:24"]},
+ {id:"d6",e:"death",s:"hid",echo:1,who:["Herod Antipas","హేరోదు (అంతిప)"],
+  did:["Had long wanted to see Jesus, hoping for a miracle like a show. When Jesus said nothing, Herod mocked Him and dressed Him in a gorgeous robe.","ఒక ప్రదర్శనవలె ఏదైనా సూచక క్రియ చూడవలెనని చాలాకాలముగా కోరాడు. యేసు ఏమియు మాటలాడనప్పుడు, అపహసించి ఆయనకు ప్రకాశమానమైన వస్త్రము తొడిగించాడు."],
+  today:["Wanting Jesus as entertainment.","యేసును వినోదముగా కోరుట."],
+  q:"…he hoped to see some miracle done by Him.", qt:"…ఆయన ఏదైనను ఒక సూచక క్రియ చేయగా చూడ నిరీక్షించి…", qr:"Luke 23:8", r:["Luke 23:9-11"]},
+ {id:"d7",e:"death",s:"hid",echo:2,who:["The soldiers","సైనికులు"],
+  did:["Gave Him a scarlet robe, a crown of thorns and a reed for a sceptre, and knelt in mock worship. They dressed the real King in a costume.","ఆయనకు ఎర్రని వస్త్రము, ముండ్ల కిరీటము, రాజదండముగా ఒక రెల్లు ఇచ్చి, అపహాస్యముగా మోకాళ్లూనారు. నిజమైన రాజుకు వేషము వేశారు."],
+  today:["Dressing Christ in the season's costume.","ఈ కాలపు వేషములో క్రీస్తును అలంకరించుట."],
+  q:"When they had twisted a crown of thorns, they put it on His head … and they bowed the knee before Him and mocked Him, saying, “Hail, King of the Jews!”", qt:"ముండ్ల కిరీటమును అల్లి ఆయన తలకు పెట్టి, … ఆయనయెదుట మోకాళ్లూని యూదుల రాజా, నీకు శుభమని ఆయనను అపహసించి", qr:"Matthew 27:29", r:["Matthew 27:28"]},
+ {id:"d8",e:"death",s:"hid",who:["The seal and the guard","ముద్ర & కావలి"],
+  did:["Afraid of His words about rising, the chief priests sealed the stone and set a guard. They tried to wrap Him in a tomb.","లేచెదనని ఆయన చెప్పిన మాటలకు భయపడి, ప్రధానయాజకులు రాతికి ముద్రవేసి కావలి ఉంచారు. సమాధిలో ఆయనను చుట్టివేయుటకు ప్రయత్నించారు."],
+  q:"So they went and made the tomb secure, sealing the stone and setting the guard.", qt:"వారు వెళ్లి కావలివారిని కూడ ఉంచుకొని, రాతికి ముద్రవేసి సమాధిని భద్రముచేసిరి.", qr:"Matthew 27:66", r:["Matthew 27:62-64"]},
+ {id:"d9",e:"death",s:"hid",echo:4,who:["The bribed guards","ద్రవ్యము పొందిన కావలివారు"],
+  did:["When the tomb was empty, the leaders paid the guards to say His disciples stole Him. Matthew notes the story was still told “until this day.” The cover story outlived the cover-up.","సమాధి ఖాళీ అయినప్పుడు, ఆయన శిష్యులు ఎత్తికొనిపోయిరని చెప్పుటకు పెద్దలు కావలివారికి ద్రవ్యమిచ్చారు. ఆ మాట “నేటివరకు” ప్రసిద్ధమైయున్నదని మత్తయి వ్రాస్తాడు."],
+  today:["A story repeated until it replaces the facts.","సత్యమునే తొలగించునంతగా మరల మరల చెప్పబడే కథ."],
+  q:"So they took the money and did as they were instructed; and this saying is commonly reported among the Jews until this day.", qt:"అప్పుడు వారు ఆ ద్రవ్యము తీసికొని తమకు బోధింపబడినప్రకారము చేసిరి. ఈ మాట యూదులలో వ్యాపించి నేటివరకు ప్రసిద్ధమైయున్నది.", qr:"Matthew 28:15", r:["Matthew 28:11-13"]},
+ /* ===== DEATH: revealed ===== */
+ {id:"d10",e:"death",s:"rev",who:["The thief on the cross","సిలువపైని దొంగ"],
+  did:["A dying criminal saw a King where others saw a condemned man.","ఇతరులు శిక్షింపబడిన మనుష్యుని చూచిన చోట, చనిపోవుచున్న ఒక నేరస్థుడు రాజును చూచాడు."],
+  q:"Lord, remember me when You come into Your kingdom.", qt:"యేసూ, నీవు నీ రాజ్యములోనికి వచ్చునప్పుడు నన్ను జ్ఞాపకము చేసికొనుమనెను.", qr:"Luke 23:42", r:["Luke 23:43"]},
+ {id:"d11",e:"death",s:"rev",who:["The centurion","శతాధిపతి"],
+  did:["The Roman officer in charge of the execution confessed what the priests denied.","సిలువ వేయుటకు అధిపతియైన రోమా అధికారి, యాజకులు నిరాకరించినదానిని ఒప్పుకొన్నాడు."],
+  q:"Truly this was the Son of God!", qt:"…నిజముగా ఈయన దేవుని కుమారుడని చెప్పుకొనిరి.", qr:"Matthew 27:54", r:["Mark 15:39"]},
+ {id:"d12",e:"death",s:"rev",who:["God tore the veil","దేవుడు తెరను చించెను"],
+  did:["The temple veil was torn from top to bottom. God Himself removed the covering, from heaven's side.","దేవాలయపు తెర పైనుండి క్రిందివరకు రెండుగా చినిగెను. పరలోకపు వైపు నుండి దేవుడే ఆ కప్పును తొలగించాడు."],
+  q:"Then, behold, the veil of the temple was torn in two from top to bottom.", qt:"అప్పుడు దేవాలయపు తెర పైనుండి క్రిందివరకు రెండుగా చినిగెను", qr:"Matthew 27:51", r:["Hebrews 10:19-20"]},
+ {id:"d13",e:"death",s:"rev",who:["Joseph of Arimathea & Nicodemus","అరిమతయియ యోసేపు & నీకొదేము"],
+  did:["Two council members, once secret disciples, came out into the open at the moment it cost the most.","ఒకప్పుడు రహస్య శిష్యులైన మహాసభ సభ్యులిద్దరు, అత్యంత నష్టకరమైన సమయములో బహిరంగముగా ముందుకు వచ్చారు."],
+  q:"…Joseph of Arimathea, being a disciple of Jesus, but secretly, for fear of the Jews, asked Pilate that he might take away the body of Jesus.", qt:"…యూదుల భయమువలన రహస్యముగా యేసు శిష్యుడైన అరిమతయియ యోసేపు, తాను యేసు దేహమును తీసికొనిపోవుటకు పిలాతునొద్ద సెలవడిగెను.", qr:"John 19:38", r:["John 19:39","Luke 23:50-51"]},
+ {id:"d14",e:"death",s:"rev",who:["Mary Magdalene","మగ్దలేనే మరియ"],
+  did:["First witness of the resurrection, sent to tell the apostles.","పునరుత్థానమునకు మొదటి సాక్షి; అపొస్తలులకు తెలియజేయుటకు పంపబడింది."],
+  q:"I have seen the Lord.", qt:"…నేను ప్రభువును చూచితిని…", qr:"John 20:18", r:["John 20:16-17"]},
+ {id:"d15",e:"death",s:"rev",who:["Thomas","తోమా"],
+  did:["The doubter made the clearest confession in the Gospels.","సందేహించినవాడే సువార్తలలో అత్యంత స్పష్టమైన ఒప్పుకోలు చేశాడు."],
+  q:"My Lord and my God!", qt:"నా ప్రభువా, నా దేవా", qr:"John 20:28", r:["John 20:29"]},
+ {id:"d16",e:"death",s:"rev",who:["The two on the road to Emmaus","ఎమ్మాయు మార్గములోని ఇద్దరు"],
+  did:["Jesus opened the Scriptures to them, from Moses and all the Prophets, and then opened their eyes.","యేసు మోషే మొదలుకొని ప్రవక్తలందరి లేఖనములను, తరువాత వారి కన్నులను తెరిచాడు."],
+  q:"Then their eyes were opened and they knew Him.", qt:"వారి కన్నులు తెరవబడి ఆయనను గుర్తుపట్టిరి", qr:"Luke 24:31", r:["Luke 24:27","Luke 24:32"]},
+
+ /* ===== HEAVEN: the heavenly host ===== */
+ {id:"h1",e:"heaven",s:"rev",who:["Gabriel","గబ్రియేలు"],
+  did:["Sent from God's presence to announce John's birth and then the Son's. Heaven spoke first.","యోహాను జననమును, తరువాత కుమారుని జననమును ప్రకటించుటకు దేవుని సముఖమునుండి పంపబడెను. మొదట పరలోకమే మాట్లాడింది."],
+  q:"I am Gabriel, who stands in the presence of God, and was sent to speak to you and bring you these glad tidings.", qt:"నేను దేవుని సముఖమందు నిలుచు గబ్రియేలును; నీతో మాటలాడుటకును ఈ సువర్తమానము నీకు తెలుపుటకును పంపబడితిని.", qr:"Luke 1:19", r:["Luke 1:26-33"]},
+ {id:"h2",e:"heaven",s:"rev",who:["The angel of the Lord to Joseph","యోసేపునకు ప్రభువు దూత"],
+  did:["Four dreams: take Mary, flee to Egypt, return, go to Galilee. Heaven guarded the Child.","నాలుగు స్వప్నములు: మరియను చేర్చుకొనుము, ఐగుప్తునకు పారిపొమ్ము, తిరిగి రమ్ము, గలిలయకు వెళ్లుము. పరలోకము శిశువును కాపాడింది."],
+  q:"Joseph, son of David, do not be afraid to take to you Mary your wife, for that which is conceived in her is of the Holy Spirit.", qt:"…దావీదు కుమారుడవైన యోసేపూ, నీ భార్యయైన మరియను చేర్చుకొనుటకు భయపడకుము, ఆమె పరిశుద్ధాత్మ వలన గర్భము ధరించినది", qr:"Matthew 1:20", r:["Matthew 2:13","Matthew 2:19-20","Matthew 2:22"]},
+ {id:"h3",e:"heaven",s:"rev",who:["The angel & the multitude of the heavenly host","దూత & పరలోక సైన్య సమూహము"],
+  did:["Brought “good tidings of great joy … to all people,” and then the host praised God. Heaven made the announcement public.","“ప్రజలందరికిని కలుగబోవు మహా సంతోషకరమైన సువర్తమానము” తెచ్చెను; తరువాత పరలోక సైన్యము దేవుని స్తోత్రము చేసెను."],
+  q:"Do not be afraid, for behold, I bring you good tidings of great joy which will be to all people.", qt:"భయపడకుడి; ఇదిగో ప్రజలందరికిని కలుగబోవు మహా సంతోషకరమైన సువర్తమానము నేను మీకు తెలియజేయుచున్నాను", qr:"Luke 2:10", r:["Luke 2:13-14"]},
+ {id:"h4",e:"heaven",s:"rev",who:["“Let all the angels worship Him”","“దేవుని దూతలందరు ఆయనకు నమస్కారము చేయవలెను”"],
+  did:["When God brings the Firstborn into the world, every angel is to worship Him. Some read this of His birth and others of His return; either way, heaven bows to the Son.","దేవుడు ఆదిసంభూతుని భూలోకమునకు తెచ్చినప్పుడు, దేవదూతలందరు ఆయనకు నమస్కారము చేయవలెను. కొందరు దీనిని ఆయన జననమునకు, మరికొందరు ఆయన తిరిగి వచ్చుటకు అన్వయిస్తారు; ఏదైనను పరలోకము కుమారునికి వంగుతుంది."],
+  q:"Let all the angels of God worship Him.", qt:"…దేవుని దూతలందరు ఆయనకు నమస్కారము చేయవలెనని చెప్పుచున్నాడు.", qr:"Hebrews 1:6", r:["Hebrews 1:4-5"]},
+ {id:"h5",e:"heaven",s:"rev",who:["Angels who ministered","పరిచర్య చేసిన దూతలు"],
+  did:["After the temptation, angels ministered to Him. In Gethsemane an angel strengthened Him. More than twelve legions stood ready, but were held back so the Scripture could be fulfilled.","శోధన తరువాత దూతలు ఆయనకు పరిచర్య చేశారు. గెత్సేమనేలో ఒక దూత ఆయనను బలపరచాడు. పండ్రెండు సేనావ్యూహములకంటె ఎక్కువ దూతలు సిద్ధముగా ఉన్నను, లేఖనము నెరవేరుటకు ఆగిపోయారు."],
+  q:"Then an angel appeared to Him from heaven, strengthening Him.", qt:"అప్పుడు పరలోకమునుండి యొకదూత ఆయనకు కనబడి ఆయనను బలపరచెను.", qr:"Luke 22:43", r:["Matthew 4:11","Matthew 26:53-54"]},
+ {id:"h6",e:"heaven",s:"rev",who:["The angel at the tomb","సమాధి యొద్ద దూత"],
+  did:["Rolled the stone away, not to let Him out, but to let the witnesses in.","ఆయనను బయటకు పంపుటకు కాదు, సాక్షులను లోపలికి రానిచ్చుటకు రాయిని పొర్లించాడు."],
+  q:"He is not here; for He is risen, as He said. Come, see the place where the Lord lay.", qt:"ఆయన ఇక్కడ లేడు; తాను చెప్పినట్టే ఆయన లేచి యున్నాడు; రండి ప్రభువు పండుకొనిన స్థలము చూచి…", qr:"Matthew 28:6", r:["Matthew 28:2"]},
+ {id:"h7",e:"heaven",s:"rev",who:["Two men in white at the ascension","ఆరోహణ సమయమున తెల్లని వస్త్రములు ధరించిన ఇద్దరు"],
+  did:["Turned the disciples' eyes from the sky to the promise of His return.","ఆకాశమువైపు చూచుచున్న శిష్యుల దృష్టిని ఆయన తిరిగి వచ్చుట అను వాగ్దానము వైపు మళ్లించారు."],
+  q:"This same Jesus, who was taken up from you into heaven, will so come in like manner as you saw Him go into heaven.", qt:"…మీయొద్దనుండి పరలోకమునకు చేర్చుకొనబడిన యీ యేసే, ఏ రీతిగా పరలోకమునకు వెళ్లుట మీరు చూచితిరో…", qr:"Acts 1:11", r:["Acts 1:10"]},
+ {id:"h8",e:"heaven",s:"rev",who:["Angels still look in","దూతలు ఇంకను తొంగిచూచుచున్నారు"],
+  did:["What the gospel reveals to us are things the angels long to look into. The host never stops marvelling at the Gift.","సువార్తలో మనకు బయలుపరచబడిన సంగతులను దేవదూతలు తొంగిచూడగోరుచున్నారు. పరలోక సైన్యము ఈ బహుమానమును గూర్చి ఆశ్చర్యపడుట మానదు."],
+  q:"…things which angels desire to look into.", qt:"…దేవదూతలు ఈ కార్యములను తొంగిచూడగోరుచున్నారు.", qr:"1 Peter 1:12", r:["1 Timothy 3:16","Ephesians 3:10"]},
+ /* ===== HEAVEN: the enemy ===== */
+ {id:"h9",e:"heaven",s:"hid",who:["The dragon at the birth","జననమందు ఘటసర్పము"],
+  did:["Revelation pulls back the curtain on Bethlehem: the dragon stood ready to devour the Child the moment He was born. Herod's sword was the visible side of a spiritual war.","ప్రకటన గ్రంథము బేత్లెహేము వెనుకనున్న తెరను తొలగిస్తుంది: శిశువు పుట్టగానే మింగివేయవలెనని ఘటసర్పము నిలుచుండెను. హేరోదు ఖడ్గము ఆ ఆత్మీయ యుద్ధములో కనిపించే భాగము."],
+  q:"…the dragon stood before the woman who was ready to give birth, to devour her Child as soon as it was born.", qt:"…కననైయున్న ఆ స్త్రీ కనగానే, ఆమె శిశువును మింగివేయవలెనని ఆ ఘటసర్పము స్త్రీ యెదుట నిలుచుండెను.", qr:"Revelation 12:4", r:["Revelation 12:5","Matthew 2:16","Genesis 3:15"]},
+ {id:"h10",e:"heaven",s:"hid",who:["The tempter","శోధకుడు"],
+  did:["Offered Jesus every kingdom without the cross, a crown with no Calvary. Later the same offer came through Peter's words.","సిలువ లేకుండానే సకల రాజ్యములను — కల్వరి లేని కిరీటమును — యేసుకు చూపాడు. తరువాత పేతురు మాటల ద్వారా అదే ఆశ చూపాడు."],
+  today:["A Christ celebrated without His cross.","సిలువ లేని క్రీస్తు ఉత్సవము."],
+  q:"All these things I will give You if You will fall down and worship me.", qt:"నీవు సాగిలపడి నాకు నమస్కారము చేసినయెడల వీటినన్నిటిని నీకిచ్చెదనని ఆయనతో చెప్పగా", qr:"Matthew 4:9", r:["Matthew 4:8","Matthew 16:22-23"]},
+ {id:"h11",e:"heaven",s:"hid",who:["The god of this age","ఈ యుగ సంబంధమైన దేవత"],
+  did:["The deepest layer of all: minds blinded so the light of the gospel does not shine. Every other wrapper serves this one.","అన్నిటికంటే లోతైన పొర: సువార్త ప్రకాశము ప్రకాశింపకుండునట్లు మనో నేత్రములకు గ్రుడ్డితనము. మిగిలిన ప్రతి పొర దీనికే సేవ చేస్తుంది."],
+  q:"…whose minds the god of this age has blinded, who do not believe, lest the light of the gospel of the glory of Christ, who is the image of God, should shine on them.", qt:"దేవుని స్వరూపియైయున్న క్రీస్తు మహిమను కనుపరచు సువార్త ప్రకాశము వారికి ప్రకాశింపకుండు నిమిత్తము, ఈ యుగ సంబంధమైన దేవత అవిశ్వాసులైనవారి మనో నేత్రములకు గ్రుడ్డితనము కలుగజేసెను.", qr:"2 Corinthians 4:4", r:["2 Corinthians 4:3","2 Corinthians 4:6"]},
+ {id:"h12",e:"heaven",s:"hid",echo:2,who:["An angel of light","వెలుగుదూత వేషము"],
+  did:["The most effective covering doesn't look dark. It looks bright and religious.","అత్యంత ప్రభావవంతమైన కప్పు చీకటిగా కనబడదు; అది ప్రకాశవంతముగా, భక్తిగా కనబడుతుంది."],
+  today:["Lights everywhere, and the Light of the world missing.","అంతటా దీపాలు; లోకమునకు వెలుగైనవాడు మాత్రము లేడు."],
+  q:"And no wonder! For Satan himself transforms himself into an angel of light.", qt:"ఇది ఆశ్చర్యము కాదు; సాతాను తానే వెలుగుదూత వేషము ధరించుకొనుచున్నాడు", qr:"2 Corinthians 11:14", r:["John 8:12"]},
+ {id:"h13",e:"heaven",s:"hid",who:["The rulers of this age","లోకాధికారులు"],
+  did:["God's wisdom was hidden in a mystery, ordained before the ages. The rulers didn't know it, and had they known, they would not have crucified the Lord of glory. Their hiding fulfilled the plan before the manger.","దేవుని జ్ఞానము యుగములకు ముందే నియమింపబడి మర్మముగా మరుగైయుండెను. లోకాధికారులకు అది తెలియదు; తెలిసియుంటే మహిమాస్వరూపియగు ప్రభువును సిలువ వేయకపోయియుందురు. వారు దాచుటయే తొట్టికి ముందే ఉన్న ప్రణాళికను నెరవేర్చింది."],
+  q:"…had they known, they would not have crucified the Lord of glory.", qt:"…అది వారికి తెలిసి యుండినయెడల మహిమాస్వరూపియగు ప్రభువును సిలువ వేయక పోయియుందురు.", qr:"1 Corinthians 2:8", r:["1 Corinthians 2:7","Acts 2:23"]},
+];
+
+let curEra = "birth";
+function cardHTML(c){
+  const tag = (c.echo!=null) ? `<button class="echo" onclick="event.stopPropagation();jumpLayer(${c.echo})">${L("Today's wrapper: "+layers[c.echo].n[0],"నేటి పొర: "+layers[c.echo].n[1])} ↑</button>` : "";
+  return `<details class="wcard ${c.s}" id="wc-${c.id}">
+    <summary><div class="who">${L(...c.who)}</div><div class="did">${L(...c.did)}</div></summary>
+    <div class="wbody">
+      ${c.today?`<div class="today"><b>${L("Today:","నేడు:")}</b> ${L(...c.today)}</div>`:""}
+      ${verse(c.q, c.qt, c.qr, c.r)}
+      ${tag}
+    </div></details>`;
+}
+function renderEra(k){
+  curEra = k; const e = ERAS.find(x=>x.k===k);
+  document.querySelectorAll("#eraTabs button").forEach(b=>b.classList.toggle("on", b.dataset.e===k));
+  const hid = WC.filter(c=>c.e===k && c.s==="hid"), rev = WC.filter(c=>c.e===k && c.s==="rev");
+  document.getElementById("eraBody").innerHTML = `
+    <p class="era-intro">${L(...e.intro)}</p>
+    <div class="wcols">
+      <div><div class="colhead hid">✕ ${L(...e.hid)} <span class="cnt">${hid.length}</span></div>${hid.map(cardHTML).join("")}</div>
+      <div><div class="colhead rev">✓ ${L(...e.rev)} <span class="cnt">${rev.length}</span></div>${rev.map(cardHTML).join("")}</div>
+    </div>`;
+}
+document.getElementById("eraTabs").innerHTML = ERAS.map(e=>{
+  const n = WC.filter(c=>c.e===e.k).length;
+  return `<button data-e="${e.k}"><span class="ic">${e.ic}</span>${L(...e.t)}<small>${n}</small></button>`;}).join("");
+document.getElementById("eraTabs").addEventListener("click", ev=>{ const b=ev.target.closest("button"); if(b) renderEra(b.dataset.e); });
+function goCard(id){
+  const c = WC.find(x=>x.id===id); if(!c) return;
+  renderEra(c.e);
+  const el = document.getElementById("wc-"+id); el.open = true;
+  el.scrollIntoView({behavior:"smooth", block:"center"});
+  el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"), 1600);
+}
+function jumpLayer(i){ showLayer(i); document.getElementById("layers").scrollIntoView({behavior:"smooth", block:"start"}); }
+function echoList(i){
+  if(i===5) return `<div class="echoes"><b>${L("In Scripture:","లేఖనములో:")}</b> <button class="btn" onclick="document.getElementById('wrappers').scrollIntoView({behavior:'smooth'})">${L("See who unwrapped the Gift ↓","బహుమానమును విప్పినవారిని చూడండి ↓")}</button></div>`;
+  const list = WC.filter(c=>c.echo===i);
+  if(!list.length) return "";
+  return `<div class="echoes"><b>${L("Same wrapper in Scripture:","లేఖనములో ఇదే పొర:")}</b> ${list.map(c=>`<button class="btn" onclick="goCard('${c.id}')">${L(...c.who)} ↓</button>`).join("")}</div>`;
+}
+renderEra("birth");
+
+document.getElementById("veilVerse").innerHTML = verse("Nevertheless when one turns to the Lord, the veil is taken away.","వారి హృదయము ప్రభువువైపునకు ఎప్పుడు తిరుగునో అప్పుడు ముసుకు తీసివేయబడును.","2 Corinthians 3:16",["Matthew 27:51","2 Corinthians 4:6"]);
+window.__wcReady = true; showLayer(curLayer);
+
 
 const principles = [
   {c:"var(--red)", t:["Tradition can displace the Word","సంప్రదాయము వాక్యమును తొలగించగలదు"],
@@ -630,6 +939,7 @@ const questions = [
   ["Read Jeremiah 10:1–10 in full. What is the passage really describing? Why does context matter before we use a verse?","యిర్మీయా 10:1–10 పూర్తిగా చదవండి. ఈ భాగము నిజముగా దేనిని వర్ణిస్తుంది? ఒక వచనమును ఉపయోగించే ముందు సందర్భము ఎందుకు ముఖ్యము?"],
   ["How do Romans 14:5–6 and Colossians 2:16–17 keep us from both pride and bondage about days?","దినముల విషయములో గర్వము నుండియు, బంధకము నుండియు రోమీయులకు 14:5–6 మరియు కొలొస్సయులకు 2:16–17 మనలను ఎలా కాపాడుతాయి?"],
   ["Simeon waited his whole life for “the Consolation of Israel” (Lk 2:25). What promise of God are you waiting on right now?","సుమెయోను “ఇశ్రాయేలుయొక్క ఆదరణకొరకు” జీవితమంతా కనిపెట్టాడు (లూకా 2:25). మీరు ఇప్పుడు దేవుని ఏ వాగ్దానము కొరకు కనిపెట్టుచున్నారు?"],
+  ["Look at the “Hid the Gift” lists in step 5. Which of those wrappers do you recognize in your own heart, and which of the people who unwrapped Him would you most like to follow?","5వ భాగములోని “దాచినవారు” జాబితాలను చూడండి. వాటిలో ఏ పొర మీ హృదయములో కనిపిస్తుంది? ఆయనను విప్పినవారిలో మీరు ఎవరిని ఎక్కువగా వెంబడించాలనుకొంటున్నారు?"],
   ["This season, how could you tell the story “widely,” the way the shepherds did (Lk 2:17), and accurately?","ఈ కాలములో, కాపరులవలె (లూకా 2:17) ఈ వృత్తాంతమును విస్తారముగాను ఖచ్చితముగాను ఎలా ప్రచురము చేయగలరు?"],
 ];
 document.getElementById("questions").innerHTML = questions.map(q=>`<li>${L(...q)}</li>`).join("");
