@@ -162,9 +162,12 @@ function filtered(){
   return P.filter(p=>(!st.tier||p.t===st.tier)&&(!st.test||(st.test==='nt')===p.nt)&&(!st.warn||p.w)&&(!q||p.hay.includes(q)));
 }
 let shown=[];
+// Full studies that are about a group rather than one character
+const EXTRA=[['twelve-tribes/','The Sons of Jacob: Twelve Tribes and the Road to Christ','Genesis 49 and Deuteronomy 33 traced through history to Christ: the twelve, eight threads to Christ, the camp, the census']];
 function shelf(){
   $('#shelf').innerHTML='<h2>Full studies</h2><p class="tier-note">Characters with a complete study of their own. Tap to open.</p><div class="grid">'+
-    P.filter(p=>FULL[p.slug]).map(p=>{const f=FULL[p.slug];return `<a class="full" href="${f[0]}"><h3>${esc(f[1])}</h3><p>${esc(f[2])}</p></a>`;}).join('')+'</div>';
+    P.filter(p=>FULL[p.slug]).map(p=>{const f=FULL[p.slug];return `<a class="full" href="${f[0]}"><h3>${esc(f[1])}</h3><p>${esc(f[2])}</p></a>`;}).join('')+
+    EXTRA.map(f=>`<a class="full" href="${f[0]}"><h3>${esc(f[1])}</h3><p>${esc(f[2])}</p></a>`).join('')+'</div>';
 }
 function render(){
   chips(); shown=filtered();
