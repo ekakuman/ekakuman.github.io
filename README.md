@@ -6,6 +6,7 @@ Bible studies (English + Telugu). Each study lives in its own folder and is list
 - `fully-god-fully-man/` (deity and full humanity of Christ, Mediator and High Priest; verse data and KJV/Telugu text built into `fully-god-fully-man/index.html`; human-knowledge tab kept separate)
 - `fullness-of-time/` · `shadow-and-substance/` · `kings-prophets-priests/` · `genealogies-to-christ/` · `life-of-isaac/` · `firstborn/` · `road-to-emmaus/`
 - `church-in-scripture/` · `churchtraditions/` · `family-yeilding/` · `things-above/` · `agape-love/` · `parenting-in-genesis/`
+- `two-seeds/` (Satan and his angels working through humanity, Genesis 3:15 to Revelation 20; companion thread to the Divine Blueprint; data and KJV/Telugu verse text built into `two-seeds/index.html`)
 - `angelsinscriptures/` · `camp-of-angels/` · `body-soul-spirit/` · `birthdays/` (birthday passages on the spirit–soul–body chart; KJV/Telugu verse text built into `birthdays/index.html`)
 - `character-studies/` (163 characters in four tiers; full character studies stack under it, e.g. `character-studies/jacob/`. To add one, create its folder and add the character to `FULL` in `character-studies/index.html`, which shows it on the "Full studies" shelf and links it from the character's card)
 - `cross-references/` (chart data in `cross-references/data.json`)
