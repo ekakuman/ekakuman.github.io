@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Born of a Woman — Short Messages from the Birth Accounts</title>
+<meta name="description" content="Thirteen short scriptural messages from Matthew 1–2, Luke 1–2 and the apostles: Zacharias, Mary, Joseph, the genealogy, the praises, shepherds and wise men, Simeon and Anna, and more, each with a myth buster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0d1530; --night2:#16214a; --ink:#1d2333; --muted:#5b6275;
+  --parch:#fbf7ee; --card:#ffffff; --line:#e6dfcf;
+  --gold:#c99a2e; --gold2:#f2d27a; --red:#a63d40; --green:#3f7d5c; --blue:#3b5ba5; --plum:#6b4a8b;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--parch);line-height:1.6;font-size:16px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.2;margin:0 0 .4em}
+a{color:var(--blue)}
+button{font-family:inherit}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(13,21,48,.96);backdrop-filter:blur(6px);color:#fff}
+.bar-in{max-width:1080px;margin:auto;display:flex;align-items:center;gap:8px;padding:8px 12px}
+.home-link{flex:none;color:var(--gold);text-decoration:none;font-size:13px;font-weight:600;padding:6px 10px 6px 2px;border-right:1px solid rgba(255,255,255,.18);white-space:nowrap}
+.bar nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav button{background:none;border:0;color:#cfd6f3;font-size:13px;padding:6px 11px;border-radius:20px;white-space:nowrap;cursor:pointer}
+.bar nav button.active{background:var(--gold);color:var(--night);font-weight:600}
+.progress{height:3px;background:var(--gold);width:0;transition:width .3s}
+
+/* hero */
+.hero{background:radial-gradient(ellipse at 70% 10%,#2b3a78 0%,var(--night) 60%);color:#fff;padding:52px 18px 58px;position:relative;overflow:hidden}
+.hero-in{max-width:860px;margin:auto;position:relative;z-index:2}
+.kicker{color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.hero h1{font-size:clamp(38px,7vw,62px);color:#fff}
+.hero .sub{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,3.4vw,27px);color:var(--gold2);margin-bottom:20px}
+.thesis{background:rgba(255,255,255,.07);border-left:3px solid var(--gold);padding:14px 18px;border-radius:0 10px 10px 0;font-size:17px}
+.thesis b{color:var(--gold2)}
+#stars{position:absolute;inset:0;z-index:1}
+
+/* layout */
+.wrap{max-width:1080px;margin:auto;padding:34px 16px 30px}
+.view{display:none;animation:fade .35s}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.intro{color:var(--muted);max-width:760px}
+.ref{font-size:12px;font-weight:600;text-decoration:none;background:#eef1fa;color:var(--blue);padding:1px 7px;border-radius:12px;white-space:nowrap}
+.ref:hover{background:var(--blue);color:#fff}
+.note{display:block;background:#fff8e3;border:1px dashed #d9bd6a;border-radius:10px;padding:8px 12px;font-size:13.5px;margin:8px 0;color:#5a4a1e}
+.note:before{content:"Outside Scripture · ";font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a0802a}
+
+/* overview */
+.arc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 10px;position:relative}
+@media(max-width:820px){.arc{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.arc{grid-template-columns:1fr}}
+.scard{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:var(--radius);padding:16px;cursor:pointer;text-align:left;transition:transform .15s,box-shadow .15s}
+.scard:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(13,21,48,.1)}
+.scard .n{font-family:"Cormorant Garamond",serif;font-size:40px;font-weight:700;color:var(--c);line-height:1}
+.scard h3{font-size:24px;margin:.2em 0 .1em}
+.scard .q{font-size:14px;color:var(--muted)}
+.scard .verb{display:inline-block;margin-top:10px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--c);border-radius:10px;padding:2px 9px}
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--night);margin:18px 0}
+.flow i{color:var(--gold);font-style:normal}
+
+/* thread */
+.thread-box{background:var(--night);color:#fff;border-radius:var(--radius);padding:20px;margin-top:26px}
+.thread-box h2{color:var(--gold2);font-size:28px}
+.tabs3{display:flex;gap:6px;margin:12px 0}
+.tabs3 button{flex:1;border:1px solid rgba(255,255,255,.25);background:transparent;color:#dfe4f7;border-radius:10px;padding:8px;font-size:14px;cursor:pointer}
+.tabs3 button.on{background:var(--gold);color:var(--night);border-color:var(--gold);font-weight:600}
+.tcols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:700px){.tcols{grid-template-columns:1fr}}
+.tcol{background:rgba(255,255,255,.07);border-radius:10px;padding:12px;font-size:14.5px}
+.tcol .lab{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);margin-bottom:4px}
+.tcol .ref{background:rgba(255,255,255,.14);color:#fff}
+
+/* session */
+.shead{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+.shead .badge{flex:none;width:56px;height:56px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700}
+.shead .tag{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--c);font-weight:600}
+.shead h2{font-size:clamp(30px,5vw,44px);margin:0}
+.shead .st{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--muted)}
+.big{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;font-size:18px;margin:16px 0}
+.big b{color:var(--c)}
+.verse{background:var(--night);color:#fff;border-radius:var(--radius);padding:18px 20px;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;line-height:1.45;margin:14px 0}
+.verse cite{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:12px;color:var(--gold2);margin-top:6px;letter-spacing:.06em}
+.opening{color:var(--muted);font-size:16px;margin:12px 0 18px}
+.opening b{color:var(--ink)}
+.tools{display:flex;justify-content:space-between;align-items:center;margin:22px 0 8px;gap:8px;flex-wrap:wrap}
+.tools h3{font-size:26px;margin:0}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--c,var(--gold))}
+details.pt{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:10px 0;overflow:hidden}
+details.pt summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;gap:12px;align-items:center}
+details.pt summary::-webkit-details-marker{display:none}
+details.pt summary .pn{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--c);color:var(--c);display:grid;place-items:center;font-weight:600;font-size:14px}
+details.pt summary .ph{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;flex:1;line-height:1.2}
+details.pt summary .chev{transition:transform .2s;color:var(--muted)}
+details.pt[open] summary .chev{transform:rotate(90deg)}
+details.pt .body{padding:0 18px 14px 58px}
+@media(max-width:560px){details.pt .body{padding:0 14px 14px 16px}}
+.body ul{margin:.3em 0;padding-left:18px}
+.body li{margin:.35em 0}
+.home{background:#f4efe2;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+.home b:first-child{color:var(--c)}
+table.t{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px;background:var(--card);border-radius:10px;overflow:hidden}
+table.t th{background:var(--night);color:var(--gold2);text-align:left;padding:8px 10px;font-weight:600;font-size:13px}
+table.t td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+
+/* world vs scripture */
+.ws{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.wsc{border-radius:var(--radius);padding:16px;cursor:pointer;min-height:130px;transition:background .3s,color .3s;border:2px solid #e3c9c9;background:#fdeeee;position:relative}
+.wsc .lab{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.wsc .txt{font-size:16px;margin-top:6px}
+.wsc .tap{position:absolute;bottom:8px;right:12px;font-size:11px;color:var(--muted)}
+.wsc.on{background:#eaf5ef;border-color:#a9d2bb}
+.wsc.on .lab{color:var(--green)}
+
+/* myths */
+.myths{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.flip{perspective:1000px;height:260px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;overflow:auto}
+.front{background:var(--night);color:#fff}
+.front .lab{color:#f19a9c;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.front h3{font-size:25px;color:#fff;margin-top:8px}
+.front .tapx{margin-top:auto;font-size:12px;color:var(--gold2)}
+.back{background:var(--card);border:2px solid var(--green);transform:rotateY(180deg);font-size:14px}
+.back .lab{color:var(--green);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.back .note{font-size:12.5px}
+
+/* responses */
+.resp{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.rc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:12px;font-size:14px}
+.rc.neg{border-left-color:var(--red)}
+.rc b{font-family:"Cormorant Garamond",serif;font-size:20px;display:block}
+
+/* takeaways */
+.take{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+@media(max-width:760px){.take{grid-template-columns:1fr}}
+.tk{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:var(--radius);padding:14px;font-size:15px}
+.tk .lab{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.close{background:radial-gradient(ellipse at 80% 0%,#2b3a78 0%,var(--night) 70%);color:#fff;border-radius:var(--radius);padding:22px;margin:22px 0 10px;font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.4}
+.close .ref{background:rgba(255,255,255,.14);color:#fff;font-family:Inter,sans-serif}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.pager button{flex:1;max-width:48%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;cursor:pointer;text-align:left;font-size:14px}
+.pager button.nx{text-align:right;margin-left:auto}
+.pager button small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.pager button span{font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600}
+.related{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.related a{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:13.5px;text-decoration:none;font-weight:600}
+/* verse popup */
+.pop{position:fixed;z-index:100;max-width:420px;width:calc(100vw - 24px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;box-shadow:0 14px 40px rgba(13,21,48,.25);padding:14px 16px 12px;display:none}
+.pop.on{display:block;animation:fade .18s}
+.pop h4{margin:0 0 6px;font-family:Inter,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);display:flex;justify-content:space-between;gap:8px}
+.pop h4 button{background:none;border:0;font-size:20px;line-height:1;cursor:pointer;color:var(--muted);padding:0 2px}
+.pop .vt{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.45;max-height:46vh;overflow:auto}
+.pop .vt sup{font-family:Inter,sans-serif;font-size:10px;color:var(--gold);font-weight:600;margin-right:3px}
+.pop .ft{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--muted)}
+.pop .ft a{font-weight:600;text-decoration:none}
+@media(max-width:600px){.pop{left:12px!important;right:12px;bottom:12px;top:auto!important;max-width:none}}
+.summary{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:22px}
+.summary img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.summary h3{font-size:26px}
+.summary p{color:var(--muted);margin:.3em 0 .8em}
+@media(max-width:600px){.summary{grid-template-columns:1fr}}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:20px 16px 40px}
+.kbd{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+.think{background:#f4efe2;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:16px}
+.think b{color:var(--c)}
+.ponder{background:var(--card);border:1px dashed var(--c);border-radius:var(--radius);padding:14px 16px;font-size:16px}
+.ponder b{color:var(--c);display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.grp{font-family:"Cormorant Garamond",serif;font-size:26px;margin:26px 0 0;color:var(--night)}
+.arc.alt .scard{border-top-width:3px}
+.flip{height:230px}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="home-link" href="../">← All studies</a>
+    <nav id="nav"></nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</div>
+
+<header class="hero">
+  <canvas id="stars"></canvas>
+  <div class="hero-in">
+    <div class="kicker">Short messages · Matthew 1–2 · Luke 1–2</div>
+    <h1>Born of a Woman</h1>
+    <div class="sub">“When the fulness of the time was come, God sent forth his Son, made of a woman” (Galatians 4:4)</div>
+    <div class="thesis">Thirteen short messages from the birth accounts and the apostles. Each one asks a question to think about, walks through the text, <b>busts a common myth with Scripture</b>, and ends with something to ponder.</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="views"></div>
+  <div class="kbd">Tip: tap any reference to read the verse here · use the ← → arrow keys to move between messages.</div>
+</div>
+
+<div class="pop" id="pop" role="dialog" aria-live="polite"></div>
+<footer>Quotations from the KJV. Tap a reference to read the verse. Notes marked “Outside Scripture” are history or interpretation, kept separate from the text itself.</footer>
+
+<script>
+const BG = r => "https://www.biblegateway.com/passage/?search=" + encodeURIComponent(r) + "&version=KJV";
+const BOOKS = "2 John|Malachi|Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|1 Samuel|2 Samuel|1 Kings|2 Kings|1 Chronicles|2 Chronicles|Job|Psalms?|Proverbs|Isaiah|Jeremiah|Daniel|Hosea|Micah|Matthew|Mark|Luke|John|Acts|Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|Colossians|1 Thessalonians|1 Timothy|2 Timothy|Titus|Hebrews|1 Peter|2 Peter|1 John|Revelation";
+const REF_RE = new RegExp("\\b(" + BOOKS + ") (\\d+(?::\\d+(?:[–-]\\d+)?(?:, ?\\d+(?:[–-]\\d+)?)*)?(?:[–-]\\d+)?)", "g");
+// Format: *italic*, **bold**, [[note]] = outside Scripture; Bible references become links.
+function fmt(s){
+  s = s
+    .replace(/\[\[(.+?)\]\]/g,'<span class="note">$1</span>')
+    .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+    .replace(/\*(.+?)\*/g,'<i>$1</i>');
+  // link references, but never inside a link that is already there
+  return s.split(/(<a [^>]*>.*?<\/a>)/).map(part => part.startsWith("<a ") ? part :
+    part.replace(REF_RE,(m,b,c)=>`<a class="ref" target="_blank" rel="noopener" data-b="${b}" data-c="${c}" href="${BG(b+" "+c.replace(/–/g,"-"))}">${m}</a>`)).join("");
+}
+const L = a => "<ul>" + a.map(x=>"<li>"+fmt(x)+"</li>").join("") + "</ul>";
+const S = [
+{ id:"silence", n:"1", title:"The silence breaks", st:"Zacharias and Elizabeth", reading:"Luke 1:5–25, 57–80",
+  big:"God's silence is not God's absence. After about 400 years without a prophet, He spoke again, exactly as Malachi said He would.",
+  verse:["Fear not, Zacharias: for thy prayer is heard.","Luke 1:13"],
+  think:"Have you ever waited so long for an answer that you stopped expecting one?",
+  points:[
+   ["Righteous, and still waiting","They were “both righteous before God… blameless. And they had no child” (Luke 1:6–7). Faithfulness did not shorten their wait. A long wait is not proof that God has forgotten you."],
+   ["God speaks in the place of prayer","At the altar of incense, while the people prayed outside, Gabriel said, *“Fear not, Zacharias: for thy prayer is heard”* (Luke 1:10–13)."],
+   ["The last word of the Old Testament comes true","Malachi ended with Elijah, sent “to turn the heart of the fathers to the children” (Malachi 4:5–6). Gabriel picks up the same words for John (Luke 1:17). Four hundred years did not make God forget a word."],
+   ["Unbelief silences; obedience opens the mouth","“Whereby shall I know this?” left Zacharias unable to speak (Luke 1:18–20). When he wrote “His name is John,” his mouth was opened and he praised God (Luke 1:63–64)."],
+   ["The Dayspring visits","“The dayspring from on high hath visited us, to give light to them that sit in darkness” (Luke 1:78–79). After the long night, the dawn."]],
+  myths:[["Zacharias was the high priest.","He was “a certain priest… of the course of Abia” (Luke 1:5), one of many serving in turns; his lot fell to burn incense (Luke 1:8–9)."],
+   ["God punished Zacharias for asking a question.","Mary asked a question too (Luke 1:34). Zacharias was silenced “because thou believest not my words” (Luke 1:20)."],
+   ["A long wait means you did something wrong.","They were “righteous before God… blameless” and still waited (Luke 1:6–7)."]],
+  ponder:"Read Malachi 4:5–6, then Luke 1:17. Which words match? What does it tell you about God that He picked up His sentence after 400 years?",
+  take:"God keeps His word in His time. Keep praying in the waiting, and when He answers, let your first words be praise." },
+{ id:"mary", n:"2", title:"“Be it unto me”", st:"Mary's yes", reading:"Luke 1:26–45",
+  big:"Faith can ask honest questions, and then it surrenders to God's word, whatever it costs.",
+  verse:["Behold the handmaid of the Lord; be it unto me according to thy word.","Luke 1:38"],
+  think:"What is the hardest “yes” you have ever said to God?",
+  points:[
+   ["Chosen in obscurity","Gabriel went to Nazareth (Luke 1:26), a town people asked about, “Can there any good thing come out of Nazareth?” (John 1:46). “Thou hast found favour with God” (Luke 1:30): favour given, not earned."],
+   ["Troubled, and asking","*“How shall this be, seeing I know not a man?”* (Luke 1:34). She asked how, not whether. Faith brings its honest questions to God."],
+   ["God's answer is God Himself","“The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee” (Luke 1:35). “With God nothing shall be impossible” (Luke 1:37; Genesis 18:14)."],
+   ["Surrender, at a cost","*“Be it unto me according to thy word”* (Luke 1:38), knowing Joseph might put her away (Matthew 1:19)."],
+   ["Blessed because she believed","“Blessed is she that believed: for there shall be a performance of those things which were told her” (Luke 1:45)."]],
+  myths:[["Mary was sinless.","She called God “my Saviour” (Luke 1:47), and brought the offering that included “a sin offering” (Luke 2:24; Leviticus 12:8)."],
+   ["Mary was chosen because she earned it.","“Thou hast found favour with God” (Luke 1:30). Favour is grace, given."],
+   ["“Hail Mary” is a prayer to Mary.","“Hail” was Gabriel's greeting (Luke 1:28), not a prayer. “There is one God, and one mediator between God and men, the man Christ Jesus” (1 Timothy 2:5)."],
+   ["We know Mary was a young teenager.","Scripture never gives her age. [[Ages like fourteen come from later tradition.]]"]],
+  ponder:"Compare two questions: “Whereby shall I know this?” (Luke 1:18) and “How shall this be?” (Luke 1:34). Why was one rebuked and the other not?",
+  take:"Bring God your honest “how,” then give Him your “be it unto me.”" },
+{ id:"joseph", n:"3", title:"The righteous man", st:"Joseph", reading:"Matthew 1:18–25; 2:13–23",
+  big:"God protected His Son through a quiet man who obeyed at once.",
+  verse:["Then Joseph being raised from sleep did as the angel of the Lord had bidden him.","Matthew 1:24"],
+  think:"Can you remember a single word Joseph says in the Bible? (None is recorded.)",
+  points:[
+   ["Just and merciful","“Being a just man, and not willing to make her a publick example, was minded to put her away privily” (Matthew 1:19). Righteousness and mercy together."],
+   ["Four dreams, four instructions","Take Mary as your wife (Matthew 1:20). Flee into Egypt (Matthew 2:13). Return to Israel (Matthew 2:19–20). Turn aside into Galilee (Matthew 2:22)."],
+   ["Immediate obedience, even by night","“He arose, he took the young child and his mother by night” (Matthew 2:14). No argument, no delay."],
+   ["He gave the name","“Thou shalt call his name JESUS: for he shall save his people from their sins” (Matthew 1:21, 25). Joseph was “of the house and lineage of David” (Luke 2:4)."]],
+  myths:[["Joseph was an old widower with children.","Scripture never gives his age or an earlier marriage. [[That picture comes from a 2nd-century writing outside the Bible.]]"],
+   ["Joseph was a minor figure.","God spoke to him four times and had him name Jesus (Matthew 1:20–25; 2:13–22)."],
+   ["Joseph and Mary had no other children.","He “knew her not till” the birth (Matthew 1:25); Jesus had brothers and sisters (Matthew 13:55–56)."]],
+  ponder:"Trace Joseph's journeys: Nazareth → Bethlehem (Luke 2:4) → Egypt (Matthew 2:14) → Nazareth (Matthew 2:23). What did each move cost him?",
+  take:"Obey quickly and quietly. God's plan often moves forward through people whose words we never hear." },
+{ id:"family", n:"4", title:"The family tree of grace", st:"The genealogy", reading:"Matthew 1:1–17",
+  big:"God wrote sinners and outsiders into the family line of the Saviour.",
+  verse:["The book of the generation of Jesus Christ, the son of David, the son of Abraham.","Matthew 1:1"],
+  think:"Is there anyone in your family tree you would rather leave out?",
+  points:[
+   ["Son of David, son of Abraham","The King promised to David (2 Samuel 7:12–13) and the Seed in whom all nations are blessed (Genesis 22:18)."],
+   ["Four surprising women","Tamar (Matthew 1:3; Genesis 38), Rahab the harlot (Matthew 1:5; Joshua 2:1), Ruth the Moabitess (Matthew 1:5; Deuteronomy 23:3), and “her that had been the wife of Urias” (Matthew 1:6; 2 Samuel 11). Matthew named them on purpose."],
+   ["Good kings and evil kings","Manasses (Matthew 1:10; 2 Kings 21) and Jechonias (Matthew 1:11; Jeremiah 22:30) are in the line. Their failures did not stop God's plan."],
+   ["Three sets of fourteen","Abraham to David, David to the exile, the exile to Christ (Matthew 1:17): the rise, the fall, the long wait."],
+   ["The pattern breaks at the end","Thirty-nine times the list says “begat,” then: “Joseph the husband of Mary, of whom was born Jesus” (Matthew 1:16)."]],
+  myths:[["The two genealogies contradict each other.","Matthew follows Solomon (Matthew 1:6), Luke follows Nathan (Luke 3:31). [[That Luke's is Mary's line is the widely held understanding.]]"],
+   ["Matthew lists every generation.","He skips Ahaziah, Joash and Amaziah between Joram and Ozias (Matthew 1:8; 1 Chronicles 3:11–12)."],
+   ["Rahab was just an innkeeper.","Scripture calls her “an harlot” (Joshua 2:1), even in Hebrews 11:31."]],
+  ponder:"Read Matthew 1:1–16 slowly and count the women. What was each one's story?",
+  take:"No past is beyond the reach of His grace. He came through a family like ours, to save families like ours." },
+{ id:"praises", n:"5", title:"The praises of His birth", st:"Mary, Zacharias, the angels, Simeon", reading:"Luke 1:46–55, 67–79; 2:13–14, 28–32",
+  big:"Four times people praised God at His coming, and every time they praised Him for keeping His word.",
+  verse:["My soul doth magnify the Lord, and my spirit hath rejoiced in God my Saviour.","Luke 1:46–47"],
+  think:"These passages are often called songs. What does the text say each person did? (Mary “said,” Zacharias “prophesied, saying,” the angels were “praising God, and saying,” Simeon “blessed God, and said.”)",
+  points:[
+   ["Mary: God lifts the lowly","“He hath put down the mighty from their seats, and exalted them of low degree” (Luke 1:52), echoing Hannah (1 Samuel 2:8)."],
+   ["Zacharias: the oath to Abraham is kept","God remembered “his holy covenant; the oath which he sware to our father Abraham” (Luke 1:72–73)."],
+   ["The angels: glory and peace","*“Glory to God in the highest, and on earth peace, good will toward men”* (Luke 2:14)."],
+   ["Simeon: salvation for all nations","“Mine eyes have seen thy salvation… a light to lighten the Gentiles” (Luke 2:30–32)."],
+   ["The common thread","None of them praised their circumstances. Each praised what God had promised and was now doing."]],
+  myths:[["The angels sang to the shepherds.","They were “praising God, and saying” (Luke 2:13). The morning stars “sang together” at creation (Job 38:7)."],
+   ["Mary's praise is about Mary's greatness.","“My soul doth magnify the Lord… holy is his name” (Luke 1:46, 49)."],
+   ["“Peace on earth” means an end to all wars.","“I came not to send peace, but a sword” (Matthew 10:34). His peace is first peace with God (Romans 5:1)."]],
+  ponder:"Name one promise God has kept for you this year, and thank Him for it.",
+  take:"True praise starts from God's promises, not our circumstances." },
+{ id:"nearfar", n:"6", title:"Near and far", st:"Shepherds and wise men", reading:"Luke 2:8–20; Matthew 2:1–12",
+  big:"God called the poor who were near and the learned who were far. Distance was never the problem; the response was.",
+  verse:["Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him.","Matthew 2:2"],
+  think:"Who was closer to Bethlehem, the scribes in Jerusalem or the wise men in the east? Who actually arrived?",
+  points:[
+   ["The near and lowly","Shepherds “keeping watch over their flock by night” (Luke 2:8) in the fields where David once kept sheep (1 Samuel 16:11)."],
+   ["The far and learned","“There came wise men from the east” (Matthew 2:1): Gentiles seeking Israel's King."],
+   ["Each given what they could understand","An angel's word for shepherds (Luke 2:12), a star for star-watchers (Matthew 2:2). But Scripture, Micah 5:2, finished the journey (Matthew 2:5–6, 9)."],
+   ["Both came and worshipped","The shepherds “came with haste” (Luke 2:16); the wise men “fell down, and worshipped him” (Matthew 2:11)."],
+   ["Both went back changed","The shepherds returned “glorifying and praising God” (Luke 2:20); the wise men went “another way” (Matthew 2:12)."]],
+  myths:[["Three kings came.","“Wise men from the east” (Matthew 2:1); only the gifts are counted (Matthew 2:11)."],
+   ["The wise men were named Caspar, Melchior and Balthasar.","Scripture gives no names. [[The names come from much later tradition.]]"],
+   ["The wise men knelt at the manger with the shepherds.","The wise men came “into the house” and saw “the young child” (Matthew 2:11)."],
+   ["Shepherds were despised outcasts.","Scripture doesn't say so: Jacob, Moses and David were shepherds, and God calls Himself one (Psalm 23:1). [[The outcast idea comes from later writings.]]"]],
+  ponder:"Are you more like the near ones, so familiar with the story you could miss Him, or the far ones who had to search?",
+  take:"Come and worship, then go home another way." },
+{ id:"wait", n:"7", title:"Worth the wait", st:"Simeon and Anna", reading:"Luke 2:22–38",
+  big:"Those who wait on God's promise, in prayer and in His presence, see it fulfilled.",
+  verse:["Lord, now lettest thou thy servant depart in peace, according to thy word: for mine eyes have seen thy salvation.","Luke 2:29–30"],
+  think:"What is the longest you have ever waited for something?",
+  points:[
+   ["Waiting with a promise","Simeon was “just and devout, waiting for the consolation of Israel” (Luke 2:25), promised he would see “the Lord's Christ” (Luke 2:26)."],
+   ["Led at the right moment","“He came by the Spirit into the temple” as the child was brought in (Luke 2:27)."],
+   ["Salvation is a Person","Holding Him: *“Mine eyes have seen thy salvation”* (Luke 2:30), “a light to lighten the Gentiles” (Luke 2:32)."],
+   ["The joy and the sword","“A sword shall pierce through thy own soul also” (Luke 2:35). The cross is already in view (John 19:25)."],
+   ["Anna: from waiting to telling","She “served God with fastings and prayers night and day” and “spake of him to all them that looked for redemption” (Luke 2:37–38)."]],
+  myths:[["Simeon was a temple priest.","Luke calls him “just and devout” (Luke 2:25), not a priest."],
+   ["They were the only faithful people left.","Anna spoke “to all them that looked for redemption in Jerusalem” (Luke 2:38)."],
+   ["“A sword shall pierce” was about Jesus being stabbed.","It was said to Mary: “through thy own soul” (Luke 2:35)."]],
+  ponder:"What are you waiting on God for? Name it before Him, then pray Luke 2:29–30.",
+  take:"Waiting is not wasted when it is spent in prayer and in His presence. And when you see Him at work, tell others." },
+{ id:"names", n:"A1", title:"The names of the Child", st:"Jesus, Emmanuel, and more", reading:"Matthew 1:18–25; Luke 1:30–35",
+  big:"Every name given at His birth tells us who He is and what He came to do.",
+  verse:["Thou shalt call his name JESUS: for he shall save his people from their sins.","Matthew 1:21"],
+  think:"What does your name mean, and who chose it? Heaven chose every one of His.",
+  points:[
+   ["Jesus: His mission","“He shall save his people from their sins” (Matthew 1:21)."],
+   ["Emmanuel: His nature","“God with us” (Matthew 1:23; Isaiah 7:14)."],
+   ["Son of the Highest, Son of God","“He shall be great, and shall be called the Son of the Highest” (Luke 1:32); “that holy thing… shall be called the Son of God” (Luke 1:35). Son of David by birth, Son of God by nature."],
+   ["Saviour, Christ the Lord, and Governor","“A Saviour, which is Christ the Lord” (Luke 2:11); “a Governor, that shall rule my people Israel” (Matthew 2:6). He saves, He is anointed, He rules."],
+   ["The Dayspring and the Light","“The dayspring from on high hath visited us” (Luke 1:78); “a light to lighten the Gentiles” (Luke 2:32). The sunrise after the long night."]],
+  myths:[["“Christ” is Jesus' surname.","It is a title, the Anointed: “the Lord's Christ” (Luke 2:26); “Thou art the Christ” (Matthew 16:16)."],
+   ["Emmanuel was His given name.","Joseph “called his name JESUS” (Matthew 1:25). Emmanuel describes who He is (Matthew 1:23)."],
+   ["No one else was ever called Jesus.","Joshua is called “Jesus” in Hebrews 4:8 (KJV), and Paul mentions “Jesus, which is called Justus” (Colossians 4:11). What makes His unique is that He saves."],
+   ["The Son began to exist at Bethlehem.","“In the beginning was the Word” (John 1:1); “from of old, from everlasting” (Micah 5:2)."]],
+  ponder:"Which of His names means the most to you this season, and why?",
+  take:"Call Him by His names: He saves, He is with us, He rules, and He lights the way." },
+{ id:"fearnot", n:"A2", title:"“Fear not”", st:"The angels' message", reading:"Luke 1:11–13, 26–30; 2:8–11; Matthew 1:20–21",
+  big:"Four times in the birth accounts an angel says “Fear not,” and every time it comes with a reason: what God is doing.",
+  verse:["Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people.","Luke 2:10"],
+  think:"What do people fear most at this time of year?",
+  points:[
+   ["To Zacharias: God hears","“Fear not, Zacharias: for thy prayer is heard” (Luke 1:13)."],
+   ["To Mary: God's grace","“Fear not, Mary: for thou hast found favour with God” (Luke 1:30)."],
+   ["To Joseph: God at work","“Fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost” (Matthew 1:20)."],
+   ["To the shepherds: a Saviour born","“Fear not… unto you is born this day… a Saviour” (Luke 2:10–11)."],
+   ["The pattern","God never answers fear with “don't worry” alone. He answers it with Himself."]],
+  myths:[["Angels look like cute babies or gentle winged women.","They often appeared as men (Genesis 18:2; Mark 16:5), and people were terrified (Luke 1:12; Luke 2:9)."],
+   ["People become angels when they die.","Angels are “ministering spirits” (Hebrews 1:14), listed apart from “the spirits of just men made perfect” (Hebrews 12:22–23)."],
+   ["“Fear not” means nothing hard will happen.","Joseph still fled by night (Matthew 2:14); Mary was told of a sword (Luke 2:35)."]],
+  ponder:"Which reason speaks to your fear tonight: God hears, God's grace, God at work, or a Saviour born?",
+  take:"Hand your fear to the One whose coming was announced with “Fear not.”" },
+{ id:"fulfilled", n:"A3", title:"“That it might be fulfilled”", st:"Five prophecies in Matthew", reading:"Matthew 1:18–2:23",
+  big:"The birth was written before it happened, and read in context, each prophecy says more than a single prediction.",
+  verse:["Now all this was done, that it might be fulfilled which was spoken of the Lord by the prophet.","Matthew 1:22"],
+  think:"If someone wrote your life story 700 years before you were born, how would you feel reading it?",
+  points:[
+   ["Born of a virgin","Isaiah 7:14 → Matthew 1:22–23: a sign to the house of David (Isaiah 7:13)."],
+   ["Born in Bethlehem","Micah 5:2 → Matthew 2:5–6: quoted by the scribes, who stayed home."],
+   ["Called out of Egypt","Hosea 11:1 → Matthew 2:15. In Hosea “my son” is Israel (Exodus 4:22); Jesus is the true Son who relives Israel's story."],
+   ["Rachel weeping","Jeremiah 31:15 → Matthew 2:17–18, followed in Jeremiah by comfort (Jeremiah 31:16) and the new covenant (Jeremiah 31:31)."],
+   ["Called a Nazarene","Matthew 2:23, “by the prophets” with no single verse quoted: His lowly origin (John 1:46; Isaiah 53:3)."]],
+  myths:[["Matthew made the prophecies fit.","They were written centuries earlier and well known: the scribes quoted Micah 5:2 at once (Matthew 2:4–6)."],
+   ["“Fulfilled” always means one verse, one event.","Hosea 11:1 looks back on the Exodus; Matthew sees Israel's story completed in Jesus (Matthew 2:15)."],
+   ["“Nazarene” means a Nazirite vow.","A Nazirite drank no wine and touched no dead (Numbers 6:3, 6); Jesus did both (Luke 7:34; Luke 8:54)."]],
+  ponder:"Read each Old Testament verse and match it to the part of the birth story it fits.",
+  take:"The God who wrote the story before it happened can be trusted with the chapters of yours you cannot yet read." },
+{ id:"law", n:"A4", title:"Born under the law", st:"The eighth day and the temple", reading:"Luke 2:21–24, 39; Galatians 4:4–5",
+  big:"The Lawgiver was born under His own law and kept it from His eighth day, so that He could redeem those under it.",
+  verse:["God sent forth his Son, made of a woman, made under the law, to redeem them that were under the law.","Galatians 4:4–5"],
+  think:"Why would the One who gave the law choose to keep it?",
+  points:[
+   ["Circumcised and named on the eighth day","As the law required (Luke 2:21; Leviticus 12:3; Genesis 17:12), He entered the covenant as one of His people, and received the name Jesus."],
+   ["Mary's purification","Two birds, the poor family's offering (Luke 2:22–24; Leviticus 12:6–8). Too poor for a lamb, they carried the Lamb."],
+   ["Presented as the firstborn","“Every male that openeth the womb shall be called holy to the Lord” (Luke 2:23; Exodus 13:2)."],
+   ["Made under the law, to redeem","He was “made under the law, to redeem them that were under the law” (Galatians 4:4–5). “I am not come to destroy, but to fulfil” (Matthew 5:17)."],
+   ["Everything done","“When they had performed all things according to the law of the Lord” (Luke 2:39)."]],
+  myths:[["The presentation was a baby dedication or christening.","It was obedience to the law of the firstborn (Luke 2:23; Exodus 13:2) and Mary's purification (Luke 2:22)."],
+   ["Jesus came to abolish the law.","“I am not come to destroy, but to fulfil” (Matthew 5:17)."],
+   ["Jesus was born into comfort.","His family brought the poor family's offering (Luke 2:24; Leviticus 12:8; 2 Corinthians 8:9)."]],
+  ponder:"List what the law required in Luke 2:21–24. What does each point to in Jesus?",
+  take:"He kept the law perfectly for us, so we receive “the adoption of sons” as a gift, not a wage (Galatians 4:5)." },
+{ id:"business", n:"A5", title:"“My Father's business”", st:"Jesus at twelve", reading:"Luke 2:41–52",
+  big:"In His first recorded words, the twelve-year-old Jesus shows He knew exactly who His Father was.",
+  verse:["How is it that ye sought me? wist ye not that I must be about my Father's business?","Luke 2:49"],
+  think:"What were Jesus' first recorded words? Guess before you read Luke 2:49.",
+  points:[
+   ["A faithful family","They went up to Jerusalem “every year at the feast of the passover” (Luke 2:41–42)."],
+   ["Lost, and found in the temple","After three days they found Him “hearing them, and asking them questions” (Luke 2:46–47)."],
+   ["His first recorded words","Mary said “thy father”; Jesus said “my Father's business” (Luke 2:48–49)."],
+   ["Subject to them","“He went down with them… and was subject unto them” (Luke 2:51)."],
+   ["Growing whole","“Jesus increased in wisdom and stature, and in favour with God and man” (Luke 2:52)."]],
+  myths:[["Jesus spent His “lost years” in India or Tibet.","He was brought up in Nazareth (Luke 4:16), known as “the carpenter, the son of Mary” (Mark 6:3). [[The India claims come from 19th-century writings.]]"],
+   ["Jesus did miracles as a boy.","At Cana: “This beginning of miracles did Jesus” (John 2:11)."],
+   ["Mary and Joseph were careless parents.","They supposed Him “to have been in the company” (Luke 2:44) and searched three days."]],
+  ponder:"If someone looked for you “about your Father's business,” where would they find you?",
+  take:"Know whose child you are and whose business you are about, and honour those God has placed over you." },
+{ id:"apostles", n:"A6", title:"Through the apostles' eyes", st:"The birth outside the Gospels", reading:"Galatians 4:4–5; Philippians 2:5–8; 1 John 1:1–3",
+  big:"Outside the Gospels, the apostles never retell the manger, the shepherds or the star. They preach what the birth means: God came in real flesh, from David's line, in humility, to redeem.",
+  verse:["And without controversy great is the mystery of godliness: God was manifest in the flesh.","1 Timothy 3:16"],
+  think:"If you had only the letters of the New Testament, what would you know about His birth?",
+  points:[
+   ["Paul: born of a woman, from David's line","“Made of a woman, made under the law” (Galatians 4:4); “of the seed of David according to the flesh” (Romans 1:3; 2 Timothy 2:8). Peter and Paul preached the same (Acts 2:30; Acts 13:23)."],
+   ["Paul: the humility and the mystery","“Made himself of no reputation” (Philippians 2:7); “became poor” (2 Corinthians 8:9); “God was manifest in the flesh” (1 Timothy 3:16)."],
+   ["Hebrews: the Firstbegotten","“Let all the angels of God worship him” (Hebrews 1:6); “a body hast thou prepared me” (Hebrews 10:5; Hebrews 2:14)."],
+   ["John: seen, heard and handled","“Our hands have handled, of the Word of life” (1 John 1:1). Confessing He came in the flesh is the test of truth (1 John 4:2; 2 John 7)."],
+   ["Revelation: the view from heaven","The man child and the dragon (Revelation 12:4–5)."]],
+  myths:[["The letters never mention His birth.","They do: Galatians 4:4, Romans 1:3, Philippians 2:7, 1 Timothy 3:16, Hebrews 1:6, 1 John 4:2."],
+   ["The apostles celebrated His birthday.","No record or command; they proclaimed His death “till he come” (1 Corinthians 11:26)."],
+   ["Jesus only seemed to have a body.","“Our hands have handled” Him (1 John 1:1); denying He came in the flesh is antichrist (1 John 4:3)."]],
+  ponder:"Read Galatians 4:4, Philippians 2:7, 1 Timothy 3:16, Hebrews 1:6 and 1 John 4:2. What does each tell you that a manger scene can't?",
+  take:"The apostles never fixed a date to celebrate. They proclaimed a fact to believe: God came in the flesh to save us." }
+];
+
+const COLORS = ["#6b4a8b","#3b5ba5","#a63d40","#3f7d5c","#b07a1a","#2f7a86","#7a4a2e","#5b4fa0","#3b6ea5","#8a3d6b","#4d7a3f","#9a5a1e","#2e5e7a"];
+S.forEach((s,i)=>s.c=COLORS[i%COLORS.length]);
+const views = document.getElementById("views"), nav = document.getElementById("nav");
+const ORDER = ["overview", ...S.map(s=>s.id)];
+const card = s => `<button class="scard" style="--c:${s.c}" data-go="${s.id}"><div class="n">${s.n}</div><h3>${s.title}</h3><div class="q">${s.st}</div></button>`;
+function overview(){
+  return `<section class="view" id="v-overview">
+    <h2 style="font-size:36px">The messages</h2>
+    <p class="intro">Seven messages follow the birth story in order; six more look at it from other angles, including what the apostles say about His birth outside the Gospels. Choose one to open it.</p>
+    <h3 class="grp">The story in seven messages</h3>
+    <div class="arc">${S.filter(s=>!s.n.startsWith("A")).map(card).join("")}</div>
+    <h3 class="grp">More from the birth accounts</h3>
+    <div class="arc alt">${S.filter(s=>s.n.startsWith("A")).map(card).join("")}</div>
+    <div class="related">
+      <a href="../word-made-flesh/">The Word Made Flesh: purpose, circumstances, myths, blessings →</a>
+      <a href="../fullness-of-time/">The Fullness of Time →</a>
+    </div>
+  </section>`;
+}
+function session(s,i){
+  const prev = ORDER[i], next = ORDER[i+2];
+  const lab = id => id==="overview" ? "Overview" : (x=>`${x.n}. ${x.title}`)(S.find(x=>x.id===id));
+  return `<section class="view" id="v-${s.id}" style="--c:${s.c}">
+    <div class="shead"><div class="badge" style="font-size:${s.n.length>1?22:30}px">${s.n}</div><div>
+      <div class="tag">${s.st}</div><h2>${s.title}</h2></div></div>
+    <div class="big">${fmt(s.big)}</div>
+    <p class="opening"><b>Scripture reading:</b> ${fmt(s.reading)}</p>
+    <div class="verse">“${s.verse[0]}”<cite>${s.verse[1].toUpperCase()} · KJV</cite></div>
+    <div class="think"><b>Think first:</b> ${fmt(s.think)}</div>
+    <div class="tools"><h3>The message</h3><button class="btn" data-all="${s.id}">Expand all</button></div>
+    ${s.points.map((p,j)=>`<details class="pt"${j===0?" open":""}><summary><span class="pn">${j+1}</span><span class="ph">${p[0]}</span><span class="chev">›</span></summary><div class="body"><p style="margin:0">${fmt(p[1])}</p></div></details>`).join("")}
+    <div class="tools"><h3>Myth buster</h3><span class="kbd" style="margin:0">Tap a card to see what Scripture says</span></div>
+    <div class="myths">${s.myths.map(m=>`<div class="flip"><div class="flip-in">
+      <div class="face front"><div class="lab">People often say</div><h3>${m[0]}</h3><div class="tapx">Tap to see what Scripture says ↻</div></div>
+      <div class="face back"><div class="lab">Scripture says</div><div>${fmt(m[1])}</div></div></div></div>`).join("")}</div>
+    <div class="tools"><h3>Pause and ponder</h3></div>
+    <div class="ponder"><b>For you</b>${fmt(s.ponder)}</div>
+    <div class="close">${fmt(s.take)}</div>
+    <div class="pager">
+      ${prev?`<button data-go="${prev}"><small>← Previous</small><span>${lab(prev)}</span></button>`:""}
+      ${next?`<button class="nx" data-go="${next}"><small>Next →</small><span>${lab(next)}</span></button>`:`<button class="nx" data-go="overview"><small>Back to</small><span>Overview</span></button>`}
+    </div>
+  </section>`;
+}
+views.innerHTML = overview() + S.map(session).join("");
+nav.innerHTML = ORDER.map(id=>`<button data-go="${id}">${id==="overview"?"Overview":(s=>`${s.n}. ${s.title}`)(S.find(x=>x.id===id))}</button>`).join("");
+/* ---------- navigation ---------- */
+function show(id, push){
+  if(!ORDER.includes(id)) id="overview";
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+id));
+  nav.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.go===id));
+  document.getElementById("progress").style.width = (ORDER.indexOf(id)/(ORDER.length-1)*100)+"%";
+  if(push!==false){ try{ history.replaceState(null,"","#"+id); }catch(e){} }
+  const a = nav.querySelector(".active"); if(a) a.scrollIntoView({inline:"center",block:"nearest"});
+}
+document.addEventListener("click",e=>{
+  const g = e.target.closest("[data-go]");
+  if(g){ show(g.dataset.go); window.scrollTo({top:document.querySelector(".wrap").offsetTop-60,behavior:"smooth"}); return; }
+  if(e.target.closest("a")) return;
+  const f = e.target.closest(".flip"); if(f){ f.classList.toggle("on"); return; }
+  const w = e.target.closest(".wsc");
+  if(w){ const on = w.classList.toggle("on");
+    w.querySelector(".lab").textContent = on ? "Scripture says" : "The world says";
+    w.querySelector(".txt").innerHTML = on ? fmt(decodeURIComponent(w.dataset.s)) : decodeURIComponent(w.dataset.w); return; }
+  const all = e.target.closest("[data-all]");
+  if(all){ const ds = document.querySelectorAll(`#v-${all.dataset.all} details.pt`);
+    const open = all.textContent==="Expand all"; ds.forEach(d=>d.open=open);
+    all.textContent = open ? "Collapse all" : "Expand all"; }
+});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input,textarea")) return;
+  const cur = ORDER.indexOf((location.hash||"#overview").slice(1));
+  if(e.key==="ArrowRight" && cur<ORDER.length-1) show(ORDER[cur+1]);
+  if(e.key==="ArrowLeft" && cur>0) show(ORDER[cur-1]);
+});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1),false));
+show((location.hash||"#overview").slice(1),false);
+
+/* ---------- verse popups (KJV text embedded below) ---------- */
+const KJV = {"Galatians":{"4":{"4":"But when the fulness of the time was come, God sent forth his Son, made of a woman, made under the law,","5":"To redeem them that were under the law, that we might receive the adoption of sons."}},"Luke":{"1":{"5":"There was in the days of Herod, the king of Judæa, a certain priest named Zacharias, of the course of Abia: and his wife was of the daughters of Aaron, and her name was Elisabeth.","6":"And they were both righteous before God, walking in all the commandments and ordinances of the Lord blameless.","7":"And they had no child, because that Elisabeth was barren, and they both were now well stricken in years.","8":"And it came to pass, that while he executed the priest’s office before God in the order of his course,","9":"According to the custom of the priest’s office, his lot was to burn incense when he went into the temple of the Lord.","10":"And the whole multitude of the people were praying without at the time of incense.","11":"And there appeared unto him an angel of the Lord standing on the right side of the altar of incense.","12":"And when Zacharias saw him, he was troubled, and fear fell upon him.","13":"But the angel said unto him, Fear not, Zacharias: for thy prayer is heard; and thy wife Elisabeth shall bear thee a son, and thou shalt call his name John.","14":"And thou shalt have joy and gladness; and many shall rejoice at his birth.","15":"For he shall be great in the sight of the Lord, and shall drink neither wine nor strong drink; and he shall be filled with the Holy Ghost, even from his mother’s womb.","16":"And many of the children of Israel shall he turn to the Lord their God.","17":"And he shall go before him in the spirit and power of Elias, to turn the hearts of the fathers to the children, and the disobedient to the wisdom of the just; to make ready a people prepared for the Lord.","18":"And Zacharias said unto the angel, Whereby shall I know this? for I am an old man, and my wife well stricken in years.","19":"And the angel answering said unto him, I am Gabriel, that stand in the presence of God; and am sent to speak unto thee, and to shew thee these glad tidings.","20":"And, behold, thou shalt be dumb, and not able to speak, until the day that these things shall be performed, because thou believest not my words, which shall be fulfilled in their season.","63":"And he asked for a writing table, and wrote, saying, His name is John. And they marvelled all.","64":"And his mouth was opened immediately, and his tongue loosed, and he spake, and praised God.","78":"Through the tender mercy of our God; whereby the dayspring from on high hath visited us,","79":"To give light to them that sit in darkness and in the shadow of death, to guide our feet into the way of peace.","34":"Then said Mary unto the angel, How shall this be, seeing I know not a man?","26":"And in the sixth month the angel Gabriel was sent from God unto a city of Galilee, named Nazareth,","27":"To a virgin espoused to a man whose name was Joseph, of the house of David; and the virgin’s name was Mary.","28":"And the angel came in unto her, and said, Hail, thou that art highly favoured, the Lord is with thee: blessed art thou among women.","29":"And when she saw him, she was troubled at his saying, and cast in her mind what manner of salutation this should be.","30":"And the angel said unto her, Fear not, Mary: for thou hast found favour with God.","31":"And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name JESUS.","32":"He shall be great, and shall be called the Son of the Highest: and the Lord God shall give unto him the throne of his father David:","33":"And he shall reign over the house of Jacob for ever; and of his kingdom there shall be no end.","35":"And the angel answered and said unto her, The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God.","36":"And, behold, thy cousin Elisabeth, she hath also conceived a son in her old age: and this is the sixth month with her, who was called barren.","37":"For with God nothing shall be impossible.","38":"And Mary said, Behold the handmaid of the Lord; be it unto me according to thy word. And the angel departed from her.","39":"And Mary arose in those days, and went into the hill country with haste, into a city of Juda;","40":"And entered into the house of Zacharias, and saluted Elisabeth.","41":"And it came to pass, that, when Elisabeth heard the salutation of Mary, the babe leaped in her womb; and Elisabeth was filled with the Holy Ghost:","45":"And blessed is she that believed: for there shall be a performance of those things which were told her from the Lord.","47":"And my spirit hath rejoiced in God my Saviour.","46":"And Mary said, My soul doth magnify the Lord,","48":"For he hath regarded the low estate of his handmaiden: for, behold, from henceforth all generations shall call me blessed.","49":"For he that is mighty hath done to me great things; and holy is his name.","50":"And his mercy is on them that fear him from generation to generation.","51":"He hath shewed strength with his arm; he hath scattered the proud in the imagination of their hearts.","52":"He hath put down the mighty from their seats, and exalted them of low degree.","53":"He hath filled the hungry with good things; and the rich he hath sent empty away.","54":"He hath holpen his servant Israel, in remembrance of his mercy;","55":"As he spake to our fathers, to Abraham, and to his seed for ever.","67":"And his father Zacharias was filled with the Holy Ghost, and prophesied, saying,","68":"Blessed be the Lord God of Israel; for he hath visited and redeemed his people,","69":"And hath raised up an horn of salvation for us in the house of his servant David;","70":"As he spake by the mouth of his holy prophets, which have been since the world began:","71":"That we should be saved from our enemies, and from the hand of all that hate us;","72":"To perform the mercy promised to our fathers, and to remember his holy covenant;","73":"The oath which he sware to our father Abraham,"},"2":{"24":"And to offer a sacrifice according to that which is said in the law of the Lord, A pair of turtledoves, or two young pigeons.","4":"And Joseph also went up from Galilee, out of the city of Nazareth, into Judæa, unto the city of David, which is called Bethlehem; (because he was of the house and lineage of David:)","14":"Glory to God in the highest, and on earth peace, good will toward men.","30":"For mine eyes have seen thy salvation,","31":"Which thou hast prepared before the face of all people;","32":"A light to lighten the Gentiles, and the glory of thy people Israel.","13":"And suddenly there was with the angel a multitude of the heavenly host praising God, and saying,","8":"And there were in the same country shepherds abiding in the field, keeping watch over their flock by night.","9":"And, lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them: and they were sore afraid.","10":"And the angel said unto them, Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people.","11":"For unto you is born this day in the city of David a Saviour, which is Christ the Lord.","12":"And this shall be a sign unto you; Ye shall find the babe wrapped in swaddling clothes, lying in a manger.","15":"And it came to pass, as the angels were gone away from them into heaven, the shepherds said one to another, Let us now go even unto Bethlehem, and see this thing which is come to pass, which the Lord hath made known unto us.","16":"And they came with haste, and found Mary, and Joseph, and the babe lying in a manger.","17":"And when they had seen it, they made known abroad the saying which was told them concerning this child.","18":"And all they that heard it wondered at those things which were told them by the shepherds.","19":"But Mary kept all these things, and pondered them in her heart.","20":"And the shepherds returned, glorifying and praising God for all the things that they had heard and seen, as it was told unto them.","22":"And when the days of her purification according to the law of Moses were accomplished, they brought him to Jerusalem, to present him to the Lord;","23":"(As it is written in the law of the Lord, Every male that openeth the womb shall be called holy to the Lord;)","25":"And, behold, there was a man in Jerusalem, whose name was Simeon; and the same man was just and devout, waiting for the consolation of Israel: and the Holy Ghost was upon him.","26":"And it was revealed unto him by the Holy Ghost, that he should not see death, before he had seen the Lord’s Christ.","27":"And he came by the Spirit into the temple: and when the parents brought in the child Jesus, to do for him after the custom of the law,","28":"Then took he him up in his arms, and blessed God, and said,","29":"Lord, now lettest thou thy servant depart in peace, according to thy word:","33":"And Joseph and his mother marvelled at those things which were spoken of him.","34":"And Simeon blessed them, and said unto Mary his mother, Behold, this child is set for the fall and rising again of many in Israel; and for a sign which shall be spoken against;","35":"(Yea, a sword shall pierce through thy own soul also,) that the thoughts of many hearts may be revealed.","36":"And there was one Anna, a prophetess, the daughter of Phanuel, of the tribe of Aser: she was of a great age, and had lived with an husband seven years from her virginity;","37":"And she was a widow of about fourscore and four years, which departed not from the temple, but served God with fastings and prayers night and day.","38":"And she coming in that instant gave thanks likewise unto the Lord, and spake of him to all them that looked for redemption in Jerusalem.","21":"And when eight days were accomplished for the circumcising of the child, his name was called JESUS, which was so named of the angel before he was conceived in the womb.","39":"And when they had performed all things according to the law of the Lord, they returned into Galilee, to their own city Nazareth.","41":"Now his parents went to Jerusalem every year at the feast of the passover.","42":"And when he was twelve years old, they went up to Jerusalem after the custom of the feast.","43":"And when they had fulfilled the days, as they returned, the child Jesus tarried behind in Jerusalem; and Joseph and his mother knew not of it.","44":"But they, supposing him to have been in the company, went a day’s journey; and they sought him among their kinsfolk and acquaintance.","45":"And when they found him not, they turned back again to Jerusalem, seeking him.","46":"And it came to pass, that after three days they found him in the temple, sitting in the midst of the doctors, both hearing them, and asking them questions.","47":"And all that heard him were astonished at his understanding and answers.","48":"And when they saw him, they were amazed: and his mother said unto him, Son, why hast thou thus dealt with us? behold, thy father and I have sought thee sorrowing.","49":"And he said unto them, How is it that ye sought me? wist ye not that I must be about my Father’s business?","50":"And they understood not the saying which he spake unto them.","51":"And he went down with them, and came to Nazareth, and was subject unto them: but his mother kept all these sayings in her heart.","52":"And Jesus increased in wisdom and stature, and in favour with God and man."},"3":{"31":"Which was the son of Melea, which was the son of Menan, which was the son of Mattatha, which was the son of Nathan, which was the son of David,"},"7":{"34":"The Son of man is come eating and drinking; and ye say, Behold a gluttonous man, and a winebibber, a friend of publicans and sinners!"},"8":{"54":"And he put them all out, and took her by the hand, and called, saying, Maid, arise."},"4":{"16":"And he came to Nazareth, where he had been brought up: and, as his custom was, he went into the synagogue on the sabbath day, and stood up for to read."}},"Malachi":{"4":{"5":"Behold, I will send you Elijah the prophet before the coming of the great and dreadful day of the LORD:","6":"And he shall turn the heart of the fathers to the children, and the heart of the children to their fathers, lest I come and smite the earth with a curse."}},"John":{"1":{"46":"And Nathanael said unto him, Can there any good thing come out of Nazareth? Philip saith unto him, Come and see.","1":"In the beginning was the Word, and the Word was with God, and the Word was God."},"19":{"25":"Now there stood by the cross of Jesus his mother, and his mother’s sister, Mary the wife of Cleophas, and Mary Magdalene."},"2":{"11":"This beginning of miracles did Jesus in Cana of Galilee, and manifested forth his glory; and his disciples believed on him."},"4":{"2":"(Though Jesus himself baptized not, but his disciples,)"}},"Genesis":{"18":{"14":"Is any thing too hard for the LORD? At the time appointed I will return unto thee, according to the time of life, and Sarah shall have a son.","2":"And he lift up his eyes and looked, and, lo, three men stood by him: and when he saw them, he ran to meet them from the tent door, and bowed himself toward the ground,"},"22":{"18":"And in thy seed shall all the nations of the earth be blessed; because thou hast obeyed my voice."},"17":{"12":"And he that is eight days old shall be circumcised among you, every man child in your generations, he that is born in the house, or bought with money of any stranger, which is not of thy seed."}},"Matthew":{"1":{"19":"Then Joseph her husband, being a just man, and not willing to make her a publick example, was minded to put her away privily.","18":"Now the birth of Jesus Christ was on this wise: When as his mother Mary was espoused to Joseph, before they came together, she was found with child of the Holy Ghost.","20":"But while he thought on these things, behold, the angel of the Lord appeared unto him in a dream, saying, Joseph, thou son of David, fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost.","21":"And she shall bring forth a son, and thou shalt call his name JESUS: for he shall save his people from their sins.","22":"Now all this was done, that it might be fulfilled which was spoken of the Lord by the prophet, saying,","23":"Behold, a virgin shall be with child, and shall bring forth a son, and they shall call his name Emmanuel, which being interpreted is, God with us.","24":"Then Joseph being raised from sleep did as the angel of the Lord had bidden him, and took unto him his wife:","25":"And knew her not till she had brought forth her firstborn son: and he called his name JESUS.","1":"The book of the generation of Jesus Christ, the son of David, the son of Abraham.","2":"Abraham begat Isaac; and Isaac begat Jacob; and Jacob begat Judas and his brethren;","3":"And Judas begat Phares and Zara of Thamar; and Phares begat Esrom; and Esrom begat Aram;","4":"And Aram begat Aminadab; and Aminadab begat Naasson; and Naasson begat Salmon;","5":"And Salmon begat Booz of Rachab; and Booz begat Obed of Ruth; and Obed begat Jesse;","6":"And Jesse begat David the king; and David the king begat Solomon of her that had been the wife of Urias;","7":"And Solomon begat Roboam; and Roboam begat Abia; and Abia begat Asa;","8":"And Asa begat Josaphat; and Josaphat begat Joram; and Joram begat Ozias;","9":"And Ozias begat Joatham; and Joatham begat Achaz; and Achaz begat Ezekias;","10":"And Ezekias begat Manasses; and Manasses begat Amon; and Amon begat Josias;","11":"And Josias begat Jechonias and his brethren, about the time they were carried away to Babylon:","12":"And after they were brought to Babylon, Jechonias begat Salathiel; and Salathiel begat Zorobabel;","13":"And Zorobabel begat Abiud; and Abiud begat Eliakim; and Eliakim begat Azor;","14":"And Azor begat Sadoc; and Sadoc begat Achim; and Achim begat Eliud;","15":"And Eliud begat Eleazar; and Eleazar begat Matthan; and Matthan begat Jacob;","16":"And Jacob begat Joseph the husband of Mary, of whom was born Jesus, who is called Christ.","17":"So all the generations from Abraham to David are fourteen generations; and from David until the carrying away into Babylon are fourteen generations; and from the carrying away into Babylon unto Christ are fourteen generations."},"2":{"13":"And when they were departed, behold, the angel of the Lord appeareth to Joseph in a dream, saying, Arise, and take the young child and his mother, and flee into Egypt, and be thou there until I bring thee word: for Herod will seek the young child to destroy him.","19":"But when Herod was dead, behold, an angel of the Lord appeareth in a dream to Joseph in Egypt,","20":"Saying, Arise, and take the young child and his mother, and go into the land of Israel: for they are dead which sought the young child’s life.","22":"But when he heard that Archelaus did reign in Judaea in the room of his father Herod, he was afraid to go thither: notwithstanding, being warned of God in a dream, he turned aside into the parts of Galilee:","14":"When he arose, he took the young child and his mother by night, and departed into Egypt:","23":"And he came and dwelt in a city called Nazareth: that it might be fulfilled which was spoken by the prophets, He shall be called a Nazarene.","1":"Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,","2":"Saying, Where is he that is born King of the Jews? for we have seen his star in the east, and are come to worship him.","3":"When Herod the king had heard these things, he was troubled, and all Jerusalem with him.","4":"And when he had gathered all the chief priests and scribes of the people together, he demanded of them where Christ should be born.","5":"And they said unto him, In Bethlehem of Judaea: for thus it is written by the prophet,","6":"And thou Bethlehem, in the land of Juda, art not the least among the princes of Juda: for out of thee shall come a Governor, that shall rule my people Israel.","7":"Then Herod, when he had privily called the wise men, enquired of them diligently what time the star appeared.","8":"And he sent them to Bethlehem, and said, Go and search diligently for the young child; and when ye have found him, bring me word again, that I may come and worship him also.","9":"When they had heard the king, they departed; and, lo, the star, which they saw in the east, went before them, till it came and stood over where the young child was.","10":"When they saw the star, they rejoiced with exceeding great joy.","11":"And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him: and when they had opened their treasures, they presented unto him gifts; gold, and frankincense, and myrrh.","12":"And being warned of God in a dream that they should not return to Herod, they departed into their own country another way.","15":"And was there until the death of Herod: that it might be fulfilled which was spoken of the Lord by the prophet, saying, Out of Egypt have I called my son.","17":"Then was fulfilled that which was spoken by Jeremy the prophet, saying,","18":"In Rama was there a voice heard, lamentation, and weeping, and great mourning, Rachel weeping for her children, and would not be comforted, because they are not."},"13":{"55":"Is not this the carpenter’s son? is not his mother called Mary? and his brethren, James, and Joses, and Simon, and Judas?","56":"And his sisters, are they not all with us? Whence then hath this man all these things?"},"10":{"34":"Think not that I am come to send peace on earth: I came not to send peace, but a sword."},"16":{"16":"And Simon Peter answered and said, Thou art the Christ, the Son of the living God."},"5":{"17":"Think not that I am come to destroy the law, or the prophets: I am not come to destroy, but to fulfil."}},"Leviticus":{"12":{"8":"And if she be not able to bring a lamb, then she shall bring two turtles, or two young pigeons; the one for the burnt offering, and the other for a sin offering: and the priest shall make an atonement for her, and she shall be clean.","3":"And in the eighth day the flesh of his foreskin shall be circumcised.","6":"And when the days of her purifying are fulfilled, for a son, or for a daughter, she shall bring a lamb of the first year for a burnt offering, and a young pigeon, or a turtledove, for a sin offering, unto the door of the tabernacle of the congregation, unto the priest:","7":"Who shall offer it before the LORD, and make an atonement for her; and she shall be cleansed from the issue of her blood. This is the law for her that hath born a male or a female."}},"1 Timothy":{"2":{"5":"For there is one God, and one mediator between God and men, the man Christ Jesus;"},"3":{"16":"And without controversy great is the mystery of godliness: God was manifest in the flesh, justified in the Spirit, seen of angels, preached unto the Gentiles, believed on in the world, received up into glory."}},"2 Samuel":{"7":{"12":"And when thy days be fulfilled, and thou shalt sleep with thy fathers, I will set up thy seed after thee, which shall proceed out of thy bowels, and I will establish his kingdom.","13":"He shall build an house for my name, and I will stablish the throne of his kingdom for ever."}},"Joshua":{"2":{"1":"And Joshua the son of Nun sent out of Shittim two men to spy secretly, saying, Go view the land, even Jericho. And they went, and came into an harlot’s house, named Rahab, and lodged there."}},"Deuteronomy":{"23":{"3":"An Ammonite or Moabite shall not enter into the congregation of the LORD; even to their tenth generation shall they not enter into the congregation of the LORD for ever:"}},"Jeremiah":{"22":{"30":"Thus saith the LORD, Write ye this man childless, a man that shall not prosper in his days: for no man of his seed shall prosper, sitting upon the throne of David, and ruling any more in Judah."},"31":{"15":"Thus saith the LORD; A voice was heard in Ramah, lamentation, and bitter weeping; Rahel weeping for her children refused to be comforted for her children, because they were not.","16":"Thus saith the LORD; Refrain thy voice from weeping, and thine eyes from tears: for thy work shall be rewarded, saith the LORD; and they shall come again from the land of the enemy.","31":"Behold, the days come, saith the LORD, that I will make a new covenant with the house of Israel, and with the house of Judah:"}},"1 Chronicles":{"3":{"11":"Joram his son, Ahaziah his son, Joash his son,","12":"Amaziah his son, Azariah his son, Jotham his son,"}},"Hebrews":{"11":{"31":"By faith the harlot Rahab perished not with them that believed not, when she had received the spies with peace."},"4":{"8":"For if Jesus had given them rest, then would he not afterward have spoken of another day."},"1":{"14":"Are they not all ministering spirits, sent forth to minister for them who shall be heirs of salvation?","6":"And again, when he bringeth in the firstbegotten into the world, he saith, And let all the angels of God worship him.","1":"God, who at sundry times and in divers manners spake in time past unto the fathers by the prophets,"},"12":{"22":"But ye are come unto mount Sion, and unto the city of the living God, the heavenly Jerusalem, and to an innumerable company of angels,","23":"To the general assembly and church of the firstborn, which are written in heaven, and to God the Judge of all, and to the spirits of just men made perfect,"},"10":{"5":"Wherefore when he cometh into the world, he saith, Sacrifice and offering thou wouldest not, but a body hast thou prepared me:"},"2":{"14":"Forasmuch then as the children are partakers of flesh and blood, he also himself likewise took part of the same; that through death he might destroy him that had the power of death, that is, the devil;"}},"1 Samuel":{"2":{"8":"He raiseth up the poor out of the dust, and lifteth up the beggar from the dunghill, to set them among princes, and to make them inherit the throne of glory: for the pillars of the earth are the LORD’s, and he hath set the world upon them."},"16":{"11":"And Samuel said unto Jesse, Are here all thy children? And he said, There remaineth yet the youngest, and, behold, he keepeth the sheep. And Samuel said unto Jesse, Send and fetch him: for we will not sit down till he come hither."}},"Job":{"38":{"7":"When the morning stars sang together, and all the sons of God shouted for joy?"}},"Romans":{"5":{"1":"Therefore being justified by faith, we have peace with God through our Lord Jesus Christ:"},"1":{"3":"Concerning his Son Jesus Christ our Lord, which was made of the seed of David according to the flesh;"}},"Micah":{"5":{"2":"But thou, Beth-lehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting."}},"Psalms":{"23":{"1":"The LORD is my shepherd; I shall not want."}},"Isaiah":{"7":{"14":"Therefore the Lord himself shall give you a sign; Behold, a virgin shall conceive, and bear a son, and shall call his name Immanuel.","13":"And he said, Hear ye now, O house of David; Is it a small thing for you to weary men, but will ye weary my God also?"},"53":{"3":"He is despised and rejected of men; a man of sorrows, and acquainted with grief: and we hid as it were our faces from him; he was despised, and we esteemed him not."}},"Colossians":{"4":{"11":"And Jesus, which is called Justus, who are of the circumcision. These only are my fellowworkers unto the kingdom of God, which have been a comfort unto me."}},"Mark":{"16":{"5":"And entering into the sepulchre, they saw a young man sitting on the right side, clothed in a long white garment; and they were affrighted."},"6":{"3":"Is not this the carpenter, the son of Mary, the brother of James, and Joses, and of Juda, and Simon? and are not his sisters here with us? And they were offended at him."}},"Hosea":{"11":{"1":"When Israel was a child, then I loved him, and called my son out of Egypt."}},"Exodus":{"4":{"22":"And thou shalt say unto Pharaoh, Thus saith the LORD, Israel is my son, even my firstborn:"},"13":{"2":"Sanctify unto me all the firstborn, whatsoever openeth the womb among the children of Israel, both of man and of beast: it is mine."}},"Numbers":{"6":{"3":"He shall separate himself from wine and strong drink, and shall drink no vinegar of wine, or vinegar of strong drink, neither shall he drink any liquor of grapes, nor eat moist grapes, or dried.","6":"All the days that he separateth himself unto the LORD he shall come at no dead body."}},"2 Corinthians":{"8":{"9":"For ye know the grace of our Lord Jesus Christ, that, though he was rich, yet for your sakes he became poor, that ye through his poverty might be rich."}},"Philippians":{"2":{"5":"Let this mind be in you, which was also in Christ Jesus:","6":"Who, being in the form of God, thought it not robbery to be equal with God:","7":"But made himself of no reputation, and took upon him the form of a servant, and was made in the likeness of men:","8":"And being found in fashion as a man, he humbled himself, and became obedient unto death, even the death of the cross.","1":"If there be therefore any consolation in Christ, if any comfort of love, if any fellowship of the Spirit, if any bowels and mercies,"}},"1 John":{"1":{"1":"That which was from the beginning, which we have heard, which we have seen with our eyes, which we have looked upon, and our hands have handled, of the Word of life;","2":"(For the life was manifested, and we have seen it, and bear witness, and shew unto you that eternal life, which was with the Father, and was manifested unto us;)","3":"That which we have seen and heard declare we unto you, that ye also may have fellowship with us: and truly our fellowship is with the Father, and with his Son Jesus Christ."},"4":{"2":"Hereby know ye the Spirit of God: Every spirit that confesseth that Jesus Christ is come in the flesh is of God:","3":"And every spirit that confesseth not that Jesus Christ is come in the flesh is not of God: and this is that spirit of antichrist, whereof ye have heard that it should come; and even now already is it in the world."}},"2 Timothy":{"2":{"8":"Remember that Jesus Christ of the seed of David was raised from the dead according to my gospel:"}},"Acts":{"2":{"30":"Therefore being a prophet, and knowing that God had sworn with an oath to him, that of the fruit of his loins, according to the flesh, he would raise up Christ to sit on his throne;"},"13":{"23":"Of this man’s seed hath God according to his promise raised unto Israel a Saviour, Jesus:"}},"Revelation":{"12":{"4":"And his tail drew the third part of the stars of heaven, and did cast them to the earth: and the dragon stood before the woman which was ready to be delivered, for to devour her child as soon as it was born.","5":"And she brought forth a man child, who was to rule all nations with a rod of iron: and her child was caught up unto God, and to his throne."}},"1 Corinthians":{"11":{"26":"For as often as ye eat this bread, and drink this cup, ye do shew the Lord’s death till he come."}}};
+const pop = document.getElementById("pop");
+function expand(spec){
+  if(!spec.includes(":")) return null;
+  const out=[]; let ch=null;
+  for(let part of spec.replace(/–/g,"-").split(/,\s*/)){
+    if(part.includes(":")){ const [c,r]=part.split(":"); ch=+c; part=r; }
+    const [a,b]=part.split("-"); for(let v=+a; v<=+(b||a); v++) out.push([ch,v]);
+  }
+  return out;
+}
+function openPop(a){
+  const book = a.dataset.b.startsWith("Psalm") ? "Psalms" : a.dataset.b, spec = a.dataset.c;
+  const vs = expand(spec), shown = vs ? vs.slice(0,16) : [];
+  let body = "", multiCh = vs && new Set(vs.map(x=>x[0])).size>1;
+  for(const [c,v] of shown){ const t = KJV[book]?.[c]?.[v]; if(t) body += `<sup>${multiCh?c+":":""}${v}</sup>${t} `; }
+  if(!body) body = `<span style="font-family:Inter,sans-serif;font-size:15px">${vs?"Verse text not available here.":"This reference covers whole chapters."} Open it on BibleGateway to read it in full.</span>`;
+  else if(vs.length>16) body += "…";
+  pop.innerHTML = `<h4><span>${a.textContent}</span><button aria-label="Close">×</button></h4><div class="vt">${body}</div>
+    <div class="ft"><span>KJV</span><a href="${a.href}" target="_blank" rel="noopener">Open on BibleGateway ↗</a></div>`;
+  pop.classList.add("on");
+  popAnchor = a; pop.dataset.for = a.textContent; placePop();
+}
+let popAnchor = null;
+function placePop(){
+  if(!popAnchor || innerWidth<=600) return;
+  const r = popAnchor.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  if(r.bottom < 0 || r.top > innerHeight){ closePop(); return; }
+  let left = Math.min(Math.max(12, r.left + r.width/2 - w/2), innerWidth - w - 12);
+  let top = r.bottom + 8; if(top + h > innerHeight - 12) top = Math.max(12, r.top - h - 8);
+  pop.style.left = left+"px"; pop.style.top = top+"px";
+}
+function closePop(){ pop.classList.remove("on"); popAnchor = null; }
+document.addEventListener("click", e=>{
+  const a = e.target.closest("a.ref[data-c]");
+  if(a && !e.metaKey && !e.ctrlKey){ e.preventDefault(); e.stopImmediatePropagation();
+    (pop.classList.contains("on") && pop.dataset.for===a.textContent) ? closePop() : openPop(a); return; }
+  if(e.target.closest(".pop h4 button") || (!e.target.closest(".pop") && pop.classList.contains("on"))) closePop();
+}, true);
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closePop(); });
+addEventListener("scroll", placePop, {passive:true}); addEventListener("resize", placePop);
+
+/* ---------- stars ---------- */
+const cv=document.getElementById("stars"),cx=cv.getContext("2d");let st=[];
+function size(){cv.width=cv.offsetWidth*devicePixelRatio;cv.height=cv.offsetHeight*devicePixelRatio;st=Array.from({length:110},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4*devicePixelRatio,p:Math.random()*6}))}
+function draw(t){cx.clearRect(0,0,cv.width,cv.height);for(const s of st){cx.globalAlpha=.35+.65*Math.abs(Math.sin(t/1400+s.p));cx.fillStyle="#fff";cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()}requestAnimationFrame(draw)}
+size();addEventListener("resize",size);
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)requestAnimationFrame(draw);else draw(0);
+</script>
+</body>
+</html>
